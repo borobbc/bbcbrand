@@ -46,7 +46,9 @@ export async function onRequestPost({ request, env }) {
   try {
     const st = await load(env);
     const p = st.products[o.color];
-    if (eff(p) !== "in_stock") return json({ error: "Этот цвет сейчас недоступен для заказа", state: publicState(st) }, 409);
+    const pe = eff(p);
+    if (pe !== "in_stock" && pe !== "preorder") return json({ error: "Этот цвет сейчас недоступен для заказа", state: publicState(st) }, 409);
+    if (pe === "preorder") { o.preorder = true; o.pre_note = String(p.pre_note || "").slice(0, 80); }
     if (!(await rateOk(env, request.headers.get("CF-Connecting-IP"))))
       return json({ error: "Слишком много заказов подряд. Попробуй позже или напиши нам в Telegram." }, 429);
 

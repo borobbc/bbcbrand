@@ -17,6 +17,8 @@ export async function onRequestPost({ request, env }) {
       const p = st.products[b.color];
       if (!p) return json({ error: "bad color" }, 400);
       if (b.status === "in" || b.status === "out") { p.status = b.status === "in" ? "in_stock" : "out"; p.drop_at = null; }
+      if (b.status === "preorder") { p.status = "preorder"; p.drop_at = null; }
+      if ("pre_note" in b) p.pre_note = String(b.pre_note || "").replace(/[<>]/g, "").trim().slice(0, 80);
       if ("drop_at" in b) { p.drop_at = b.drop_at ? Number(b.drop_at) : null; if (p.drop_at) p.status = "out"; }
       if ("price" in b) p.price = b.price ? Math.max(0, parseInt(b.price, 10)) || null : null;
       changed = true;

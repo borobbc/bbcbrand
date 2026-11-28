@@ -49,16 +49,35 @@ async function tagAction(env, b) {
   const code = normCode(b.code);
   const t = code ? tags.items[code] : null;
   let tag = null;
+  const taken = (n, except) => Object.entries(tags.items).some(([c, v]) => v.n === n && c !== except);
+  const parseN = (v) => { const n = parseInt(String(v ?? "").replace(/\D/g, ""), 10); return n >= 1 && n <= 9999999 ? n : null; };
+  const cleanNote = (v) => String(v ?? "").replace(/[\u0000-\u001f<>]/g, "").trim().slice(0, 40);
   if (b.action === "tag_new") {
     if (!COLORS[b.color]) return json({ error: "bad color" }, 400);
+    let n;
+    if (b.n !== undefined && b.n !== null && b.n !== "") {
+      n = parseN(b.n);
+      if (!n) return json({ error: "номер должен быть от 1 до 9999999" }, 400);
+      if (taken(n)) return json({ error: `номер ${n} уже занят` }, 409);
+    } else {
+      n = tags.seq + 1;
+      while (taken(n)) n += 1;
+      tags.seq = n;
+    }
     const c = newCode(tags.items);
-    tags.seq += 1;
-    tags.items[c] = { n: tags.seq, color: b.color, created: now(), first_scan: null, last_scan: null, scans: 0 };
+    tags.items[c] = { n, color: b.color, note: cleanNote(b.note), created: now(), first_scan: null, last_scan: null, scans: 0 };
     tag = { code: c, ...tags.items[c] };
   } else if (b.action === "tag_total") {
     tags.total = Math.max(1, Math.min(100000, parseInt(b.total, 10) || 500));
-  } else if (["tag_color", "tag_reset", "tag_del", "tag_get"].includes(b.action)) {
+  } else if (["tag_color", "tag_reset", "tag_del", "tag_get", "tag_num", "tag_note"].includes(b.action)) {
     if (!t) return json({ error: "tag not found" }, 404);
+    if (b.action === "tag_num") {
+      const n = parseN(b.n);
+      if (!n) return json({ error: "номер должен быть от 1 до 9999999" }, 400);
+      if (taken(n, code)) return json({ error: `номер ${n} уже занят` }, 409);
+      t.n = n;
+    }
+    if (b.action === "tag_note") t.note = cleanNote(b.note);
     if (b.action === "tag_color") {
       if (!COLORS[b.color]) return json({ error: "bad color" }, 400);
       t.color = b.color;

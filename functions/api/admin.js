@@ -51,7 +51,7 @@ async function tagAction(env, b) {
   let tag = null;
   const taken = (n, except) => Object.entries(tags.items).some(([c, v]) => v.n === n && c !== except);
   const parseN = (v) => { const n = parseInt(String(v ?? "").replace(/\D/g, ""), 10); return n >= 1 && n <= 9999999 ? n : null; };
-  const cleanNote = (v) => String(v ?? "").replace(/[\u0000-\u001f<>]/g, "").trim().slice(0, 40);
+  const cleanNote = (v) => String(v ?? "").replace(/[\u0000-\u001f<>]/g, "").trim().slice(0, 60);
   if (b.action === "tag_new") {
     if (!COLORS[b.color]) return json({ error: "bad color" }, 400);
     let n;

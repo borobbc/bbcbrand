@@ -1,4 +1,4 @@
-import { load, save, getKey, setKey, eff, publicState, json, CORS, priceTxt, COLORS, tg, adminIds, orderText, orderKeyboard, now, newToken } from "../../lib/common.js";
+import { load, save, getKey, setKey, eff, publicState, json, CORS, priceTxt, COLORS, ORDER, tg, adminIds, orderText, orderKeyboard, now, newToken } from "../../lib/common.js";
 
 const clean = (s, n) => String(s ?? "").replace(/\s+/g, " ").trim().slice(0, n);
 
@@ -35,7 +35,7 @@ export async function onRequestPost({ request, env }) {
     o.np = clean(d.np, 60);
   }
   o.prepay = o.delivery === "eu" ? 390 : 150;
-  if (!COLORS[o.color]) return json({ error: "Неизвестный цвет" }, 400);
+  if (!ORDER.includes(o.color)) return json({ error: "Неизвестный цвет" }, 400);
   const need = o.delivery === "eu"
     ? [["last_name", "фамилию"], ["first_name", "имя"], ["country", "страну"], ["city", "город"], ["zip", "индекс"], ["address", "адрес"]]
     : [["last_name", "фамилию"], ["first_name", "имя"], ["city", "город"], ["np", "отделение НП"]];

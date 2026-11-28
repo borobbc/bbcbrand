@@ -84,14 +84,14 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #d6d7
 
   <section id="app" hidden>
     <h1>NFC-метки</h1>
-    <p class="sub">Создавай метки со своим номером и подписью «for:», меняй и удаляй их. Ссылку записывай на метку через NFC Tools.</p>
+    <p class="sub">Создавай метки со своим номером и любой подписью, меняй и удаляй их. Ссылку записывай на метку через NFC Tools.</p>
 
     <form class="panel" id="newForm">
       <span class="label">Новая метка</span>
       <div class="seg" id="newColor" role="group" aria-label="Цвет"></div>
       <div class="grid" style="margin-top:14px">
         <div><label class="label" for="newN">Номер</label><input id="newN" inputmode="numeric" placeholder="авто"><div class="hint">Пусто — следующий по порядку. Можно любой, например 100000.</div></div>
-        <div><label class="label" for="newNote">Подпись for:</label><input id="newNote" maxlength="40" placeholder="например, svoars"><div class="hint">Покажется на странице проверки. Можно оставить пустым.</div></div>
+        <div><label class="label" for="newNote">Подпись</label><input id="newNote" maxlength="60" placeholder="например, for: svoars"><div class="hint">Любой текст — покажется под номером на странице проверки. Можно оставить пустым.</div></div>
       </div>
       <div class="err" id="newErr"></div>
       <button class="btn main" type="submit" id="newBtn">Создать метку</button>
@@ -106,8 +106,8 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #d6d7
 <script>
 {
 const $ = (s, r = document) => r.querySelector(s);
-const COLORS = { black: ['Чёрный', '#141414'], red: ['Бордовый', '#8e0b0b'], white: ['Белый', '#f3f1ee'] };
-const ORDER = ['black', 'red', 'white'];
+const COLORS = { black: ['Чёрный', '#141414'], white: ['Белый', '#f3f1ee'], navy: ['Тёмно-синий', '#1f2a48'], red: ['Бордовый', '#8e0b0b'] };
+const ORDER = ['black', 'white', 'navy'];
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 let secret = '', data = null, newColor = 'black', editing = null, confirmDel = null, fresh = null;
 try { secret = localStorage.getItem('bbc_adm') || ''; } catch (e) {}
@@ -144,12 +144,12 @@ function render() {
     const c = COLORS[t.color] || ['?', '#555'];
     let h = '<article class="tag' + (t.code === fresh ? ' fresh' : '') + '" data-code="' + esc(t.code) + '"><div class="top"><span class="n">№ ' + esc(pad(t.n, T.total)) + '</span><div class="meta">' +
       '<div><span class="dot" style="background:' + c[1] + ';vertical-align:-1px;margin-right:6px"></span>' + c[0] + ' · <span class="code">' + esc(fcode(t.code)) + '</span></div>' +
-      (t.note ? '<div class="for">for: ' + esc(t.note) + '</div>' : '') +
+      (t.note ? '<div class="for">' + esc(t.note) + '</div>' : '') +
       '<div>' + (t.first_scan ? '👁 ' + esc(fmt(t.first_scan)) + ' · проверок ' + (t.scans || 0) : 'ещё не сканировали') + '</div></div></div>';
     if (t.code === fresh) h += '<div class="link">' + esc(link(t.code)) + '</div>';
     if (editing === t.code) {
       h += '<div class="edit"><div><label class="label" for="eN">Номер</label><input id="eN" inputmode="numeric" value="' + esc(t.n) + '"></div>' +
-        '<div><label class="label" for="eNote">Подпись for:</label><input id="eNote" maxlength="40" value="' + esc(t.note || '') + '" placeholder="пусто — без подписи"></div>' +
+        '<div><label class="label" for="eNote">Подпись</label><input id="eNote" maxlength="60" value="' + esc(t.note || '') + '" placeholder="пусто — без подписи"></div>' +
         '<div class="seg">' + segHTML(t.color, 'data-ec') + '</div>' +
         '<div class="row"><button class="btn main sm" type="button" data-a="save" style="width:auto">Сохранить</button><button class="btn ghost sm" type="button" data-a="cancel">Отмена</button></div>' +
         '<div class="err" id="eErr" style="grid-column:1/-1"></div></div>';

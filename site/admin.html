@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>NFC-метки — BBC BRAND</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: тихая админка бренда, чёрный оникс, ничего лишнего
+IDEA: реестр паспортов — каждая метка как строка в журнале выпуска
+PICTURE: список меток с крупным номером слева
+COLOUR and TYPE: оникс-чёрный, серебро, Montserrat
+LAYOUT: одна колонка до 760px: форма создания, затем журнал
+*/
+:root{--bg:#0a0a0a;--bg2:#111213;--card:#161718;--line:#26282a;--onyx:#353839;--text:#f2f2f3;--muted:#9a9ca0;--dim:#6d6f73;--ok:#6fd38b;--bad:#ff6b6b;
+--silver:linear-gradient(180deg,#f4f4f5 0%,#bfc1c4 55%,#e7e8ea 100%)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Montserrat,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.page{max-width:760px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 18px calc(40px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
+.brand{font-weight:800;letter-spacing:.2em;font-size:13px;color:var(--text);text-decoration:none}
+h1{margin:0 0 4px;font-size:clamp(28px,6vw,40px);font-weight:800;line-height:1.05}
+.sub{color:var(--muted);font-size:13.5px;margin:0 0 22px}
+.panel{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:18px}
+.label{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:0 0 8px;display:block}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+input{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-size:16px;padding:0 14px;outline:none}
+input:focus{border-color:#8d8f93}
+.seg{display:flex;gap:8px}
+.seg button{flex:1;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-weight:700;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.seg button[aria-pressed="true"]{border-color:#d6d7d9;background:#202123}
+.dot{width:12px;height:12px;border-radius:50%;border:1px solid rgba(255,255,255,.25);flex:none;display:inline-block}
+.btn{min-height:48px;border-radius:12px;border:0;font:inherit;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;padding:0 18px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn.main{background:var(--silver);color:#0b0b0c;width:100%}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn.sm{min-height:38px;font-size:11px;padding:0 12px;border-radius:10px}
+.btn.danger{color:var(--bad);border-color:rgba(255,107,107,.35)}
+.btn:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #d6d7d9;outline-offset:2px}
+.hint{font-size:12px;color:var(--dim);margin-top:6px}
+.err{color:var(--bad);font-size:13px;min-height:18px;margin-top:10px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 12px;align-items:center}
+.chip{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12.5px;color:var(--muted);background:var(--bg2)}
+.chip b{color:var(--text)}
+.chip button{background:none;border:0;color:var(--text);font:inherit;font-weight:700;cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:3px}
+.list{display:grid;gap:10px}
+.tag{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.top{display:flex;align-items:center;gap:14px}
+.n{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;background:var(--silver);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+.meta{flex:1;font-size:13px;color:var(--muted)}
+.meta .for{color:var(--text);font-weight:600}
+.code{font-family:ui-monospace,Menlo,monospace;letter-spacing:.06em;color:var(--text)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.edit{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.edit .seg{grid-column:1/-1}
+.edit .row{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:560px){.edit{grid-template-columns:1fr}}
+.fresh{border-color:#d6d7d9}
+.link{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:var(--muted);word-break:break-all;margin-top:8px}
+.empty{color:var(--muted);text-align:center;padding:30px 10px;border:1px dashed var(--line);border-radius:16px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#f2f2f3;color:#0b0b0c;font-weight:700;font-size:13px;padding:10px 16px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="page">
+  <header><a class="brand" href="/">BBC BRAND</a><button class="btn ghost sm" id="logout" type="button" hidden>Выйти</button></header>
+
+  <section id="login" hidden>
+    <h1>NFC-метки</h1>
+    <p class="sub">Вход для владельца. Введи ADMIN_SECRET — тот же, что в боте.</p>
+    <form class="panel" id="loginForm">
+      <label class="label" for="secret">Секретный ключ</label>
+      <input id="secret" type="password" autocomplete="current-password" required>
+      <div class="err" id="loginErr"></div>
+      <button class="btn main" type="submit">Войти</button>
+    </form>
+  </section>
+
+  <section id="app" hidden>
+    <h1>NFC-метки</h1>
+    <p class="sub">Создавай метки со своим номером и подписью «for:», меняй и удаляй их. Ссылку записывай на метку через NFC Tools.</p>
+
+    <form class="panel" id="newForm">
+      <span class="label">Новая метка</span>
+      <div class="seg" id="newColor" role="group" aria-label="Цвет"></div>
+      <div class="grid" style="margin-top:14px">
+        <div><label class="label" for="newN">Номер</label><input id="newN" inputmode="numeric" placeholder="авто"><div class="hint">Пусто — следующий по порядку. Можно любой, например 100000.</div></div>
+        <div><label class="label" for="newNote">Подпись for:</label><input id="newNote" maxlength="40" placeholder="например, svoars"><div class="hint">Покажется на странице проверки. Можно оставить пустым.</div></div>
+      </div>
+      <div class="err" id="newErr"></div>
+      <button class="btn main" type="submit" id="newBtn">Создать метку</button>
+    </form>
+
+    <div class="stats" id="stats"></div>
+    <input id="q" type="search" placeholder="Поиск: номер, код или подпись" aria-label="Поиск меток">
+    <div class="list" id="list" style="margin-top:12px"></div>
+  </section>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s);
+const COLORS = { black: ['Чёрный', '#141414'], red: ['Бордовый', '#8e0b0b'], white: ['Белый', '#f3f1ee'] };
+const ORDER = ['black', 'red', 'white'];
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let secret = '', data = null, newColor = 'black', editing = null, confirmDel = null, fresh = null;
+try { secret = localStorage.getItem('bbc_adm') || ''; } catch (e) {}
+
+function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 1800); }
+const link = (code) => location.origin + '/id?c=' + code;
+const pad = (n, total) => String(n).padStart(Math.max(3, String(total).length), '0');
+const fcode = (c) => c.length === 8 ? c.slice(0, 4) + '-' + c.slice(4) : c;
+const fmt = (ms) => { try { return new Date(ms).toLocaleString('ru-RU', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Kyiv' }); } catch (e) { return ''; } };
+
+async function api(action, body = {}) {
+  const r = await fetch('/api/admin', { method: 'POST', headers: { 'content-type': 'application/json', 'x-admin-secret': secret }, body: JSON.stringify({ action, ...body }) });
+  let j = {}; try { j = await r.json(); } catch (e) {}
+  if (r.status === 401 || r.status === 403) { const e = new Error('Неверный ключ'); e.auth = true; throw e; }
+  if (!r.ok || j.error) throw new Error(j.error || ('Ошибка ' + r.status));
+  return j;
+}
+function show(which) { $('#login').hidden = which !== 'login'; $('#app').hidden = which !== 'app'; $('#logout').hidden = which !== 'app'; }
+
+function segHTML(active, attr) {
+  return ORDER.map((k) => '<button type="button" ' + attr + '="' + k + '" aria-pressed="' + (k === active) + '"><span class="dot" style="background:' + COLORS[k][1] + '"></span>' + COLORS[k][0] + '</button>').join('');
+}
+function renderNew() { $('#newColor').innerHTML = segHTML(newColor, 'data-nc'); }
+
+function render() {
+  if (!data) return;
+  const T = data.tags, q = $('#q').value.trim().toLowerCase();
+  const scanned = T.items.filter((t) => t.first_scan).length;
+  $('#stats').innerHTML = '<span class="chip">Меток: <b>' + T.count + '</b></span><span class="chip">Сканировали: <b>' + scanned + '</b></span>' +
+    '<span class="chip">Тираж: <b>' + T.total + '</b> · <button type="button" id="totalBtn">изменить</button></span>';
+  const items = T.items.filter((t) => !q || String(t.n).includes(q) || t.code.toLowerCase().includes(q.replace('-', '')) || (t.note || '').toLowerCase().includes(q));
+  if (!items.length) { $('#list').innerHTML = '<div class="empty">' + (T.items.length ? 'Ничего не найдено' : 'Меток пока нет — создай первую выше') + '</div>'; return; }
+  $('#list').innerHTML = items.map((t) => {
+    const c = COLORS[t.color] || ['?', '#555'];
+    let h = '<article class="tag' + (t.code === fresh ? ' fresh' : '') + '" data-code="' + esc(t.code) + '"><div class="top"><span class="n">№ ' + esc(pad(t.n, T.total)) + '</span><div class="meta">' +
+      '<div><span class="dot" style="background:' + c[1] + ';vertical-align:-1px;margin-right:6px"></span>' + c[0] + ' · <span class="code">' + esc(fcode(t.code)) + '</span></div>' +
+      (t.note ? '<div class="for">for: ' + esc(t.note) + '</div>' : '') +
+      '<div>' + (t.first_scan ? '👁 ' + esc(fmt(t.first_scan)) + ' · проверок ' + (t.scans || 0) : 'ещё не сканировали') + '</div></div></div>';
+    if (t.code === fresh) h += '<div class="link">' + esc(link(t.code)) + '</div>';
+    if (editing === t.code) {
+      h += '<div class="edit"><div><label class="label" for="eN">Номер</label><input id="eN" inputmode="numeric" value="' + esc(t.n) + '"></div>' +
+        '<div><label class="label" for="eNote">Подпись for:</label><input id="eNote" maxlength="40" value="' + esc(t.note || '') + '" placeholder="пусто — без подписи"></div>' +
+        '<div class="seg">' + segHTML(t.color, 'data-ec') + '</div>' +
+        '<div class="row"><button class="btn main sm" type="button" data-a="save" style="width:auto">Сохранить</button><button class="btn ghost sm" type="button" data-a="cancel">Отмена</button></div>' +
+        '<div class="err" id="eErr" style="grid-column:1/-1"></div></div>';
+    } else if (confirmDel === t.code) {
+      h += '<div class="acts"><span style="font-size:13px;align-self:center">Удалить метку навсегда? Ссылка перестанет работать.</span>' +
+        '<button class="btn ghost sm danger" type="button" data-a="delyes">Да, удалить</button><button class="btn ghost sm" type="button" data-a="cancel">Нет</button></div>';
+    } else {
+      h += '<div class="acts"><button class="btn ghost sm" type="button" data-a="copy">Копировать ссылку</button>' +
+        '<a class="btn ghost sm" href="/id?c=' + esc(t.code) + '&peek=1" target="_blank" rel="noopener">Открыть</a>' +
+        '<button class="btn ghost sm" type="button" data-a="edit">Изменить</button>' +
+        '<button class="btn ghost sm" type="button" data-a="reset">Сбросить проверки</button>' +
+        '<button class="btn ghost sm danger" type="button" data-a="del">Удалить</button></div>';
+    }
+    return h + '</article>';
+  }).join('');
+}
+
+async function load() {
+  try { data = await api('tags'); show('app'); render(); }
+  catch (e) { if (e.auth) { try { localStorage.removeItem('bbc_adm'); } catch (x) {} secret = ''; show('login'); $('#loginErr').textContent = secret ? '' : ''; } else { show('app'); $('#list').innerHTML = '<div class="empty">' + esc(e.message) + '</div>'; } }
+}
+
+$('#loginForm').addEventListener('submit', async (ev) => {
+  ev.preventDefault(); secret = $('#secret').value.trim(); $('#loginErr').textContent = '';
+  try { data = await api('tags'); try { localStorage.setItem('bbc_adm', secret); } catch (e) {} show('app'); render(); }
+  catch (e) { $('#loginErr').textContent = e.message; }
+});
+$('#logout').addEventListener('click', () => { try { localStorage.removeItem('bbc_adm'); } catch (e) {} secret = ''; data = null; $('#secret').value = ''; show('login'); });
+$('#newColor').addEventListener('click', (e) => { const b = e.target.closest('[data-nc]'); if (b) { newColor = b.dataset.nc; renderNew(); } });
+$('#newForm').addEventListener('submit', async (ev) => {
+  ev.preventDefault(); const btn = $('#newBtn'); $('#newErr').textContent = ''; btn.disabled = true;
+  const n = $('#newN').value.replace(/\D/g, ''), note = $('#newNote').value.trim();
+  try {
+    const r = await api('tag_new', { color: newColor, note, ...(n ? { n } : {}) });
+    data = r; fresh = r.tag.code; editing = confirmDel = null; $('#newN').value = ''; $('#newNote').value = ''; $('#q').value = '';
+    render(); toast('Метка № ' + pad(r.tag.n, r.tags.total) + ' создана');
+    try { await navigator.clipboard.writeText(link(r.tag.code)); toast('Создана, ссылка скопирована'); } catch (e) {}
+  } catch (e) { $('#newErr').textContent = e.message; }
+  btn.disabled = false;
+});
+$('#q').addEventListener('input', render);
+$('#stats').addEventListener('click', async (e) => {
+  if (e.target.id !== 'totalBtn') return;
+  const chip = e.target.parentElement;
+  chip.innerHTML = 'Тираж: <input id="totIn" inputmode="numeric" value="' + data.tags.total + '" style="width:110px;min-height:32px;display:inline-block;padding:0 8px;font-size:14px"> <button type="button" id="totSave">ок</button>';
+  $('#totIn').focus();
+});
+document.addEventListener('click', async (e) => {
+  if (e.target.id === 'totSave') {
+    try { data = await api('tag_total', { total: $('#totIn').value.replace(/\D/g, '') }); render(); toast('Тираж обновлён'); } catch (x) { toast(x.message); }
+    return;
+  }
+  const card = e.target.closest('.tag'); if (!card) return;
+  const code = card.dataset.code, t = data.tags.items.find((x) => x.code === code);
+  const ec = e.target.closest('[data-ec]');
+  if (ec) { card.querySelectorAll('[data-ec]').forEach((b) => b.setAttribute('aria-pressed', String(b === ec))); return; }
+  const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return;
+  try {
+    if (a === 'copy') { try { await navigator.clipboard.writeText(link(code)); toast('Ссылка скопирована'); } catch (x) { fresh = code; render(); toast('Скопируй ссылку вручную'); } }
+    if (a === 'edit') { editing = code; confirmDel = null; render(); }
+    if (a === 'cancel') { editing = confirmDel = null; render(); }
+    if (a === 'del') { confirmDel = code; editing = null; render(); }
+    if (a === 'delyes') { data = await api('tag_del', { code }); confirmDel = null; render(); toast('Метка удалена'); }
+    if (a === 'reset') { data = await api('tag_reset', { code }); render(); toast('Проверки сброшены'); }
+    if (a === 'save') {
+      const n = $('#eN').value.replace(/\D/g, ''), note = $('#eNote').value.trim();
+      const color = card.querySelector('[data-ec][aria-pressed="true"]')?.dataset.ec || t.color;
+      if (!n) { $('#eErr').textContent = 'Укажи номер'; return; }
+      if (Number(n) !== t.n) data = await api('tag_num', { code, n });
+      if (note !== (t.note || '')) data = await api('tag_note', { code, note });
+      if (color !== t.color) data = await api('tag_color', { code, color });
+      editing = null; render(); toast('Сохранено');
+    }
+  } catch (x) { const er = $('#eErr'); if (er && editing) er.textContent = x.message; else toast(x.message); }
+});
+renderNew();
+if (secret) load(); else show('login');
+}
+</script>
+</body>
+</html>

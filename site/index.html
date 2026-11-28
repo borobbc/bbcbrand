@@ -96,6 +96,8 @@ section{padding:84px 0}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--dim)}
 .st-in .dot{background:var(--ok);box-shadow:0 0 0 4px rgba(127,217,154,.15)}
 .st-out .dot{background:var(--bad)}
+.st-pre .dot{background:#7aa7ff;box-shadow:0 0 0 4px rgba(122,167,255,.15)}
+.prenote{margin:-6px 0 0;font-size:14px;color:var(--text);font-weight:600}
 .st-drop .dot{background:var(--warn);animation:pulse 1.4s infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 6px rgba(231,196,106,.12)}}
 .tnum{font-variant-numeric:tabular-nums}
@@ -663,7 +665,7 @@ var I18N = {
   tg_t:'Дропы и новинки — первыми в канале', tg_s:'Анонсы, таймеры и новые товары BBC BRAND', tg_btn:'Подписаться @bbcbrand',
   close:'Закрыть', open3d:'Открыть 3D-модель', aria_3d:'3D-модель картхолдера', drag:'Тяни, чтобы покрутить', rules:'Правила магазина',
   c_black:'Чёрный', c_red:'Бордовый', c_white:'Белый', c_navy:'Тёмно-синий', product:'MagSafe-картхолдер',
-  in_stock:'В наличии', out:'Нет в наличии', drop_in:'Дроп через', price_soon:'Цена скоро', days_short:'д',
+  in_stock:'В наличии', out:'Нет в наличии', preorder:'Предзаказ', preorder_btn:'Оформить предзаказ', preorder_def:'Предзаказ — отправим, как только партия приедет', drop_in:'Дроп через', price_soon:'Цена скоро', days_short:'д',
   cd:['дн','час','мин','сек'],
   desc:'MagSafe-картхолдер из эко-кожи с УФ-печатью BIG BUCKS CLUB. Цепляется на магните к iPhone или чехлу с MagSafe.',
   color:'Цвет', specs:'Характеристики',
@@ -714,7 +716,7 @@ var I18N = {
   tg_t:'Drops and new items — first in our channel', tg_s:'Announcements, timers and new BBC BRAND products', tg_btn:'Follow @bbcbrand',
   close:'Close', open3d:'Open 3D model', aria_3d:'3D model of the cardholder', drag:'Drag to rotate', rules:'Store rules',
   c_black:'Black', c_red:'Burgundy', c_white:'White', c_navy:'Navy', product:'MagSafe cardholder',
-  in_stock:'In stock', out:'Sold out', drop_in:'Drop in', price_soon:'Price soon', days_short:'d',
+  in_stock:'In stock', out:'Sold out', preorder:'Pre-order', preorder_btn:'Pre-order now', preorder_def:'Pre-order — we ship as soon as the batch arrives', drop_in:'Drop in', price_soon:'Price soon', days_short:'d',
   cd:['days','hrs','min','sec'],
   desc:'Eco-leather MagSafe cardholder with a BIG BUCKS CLUB UV print. Snaps magnetically onto an iPhone or a MagSafe case.',
   color:'Colour', specs:'Details',
@@ -774,6 +776,7 @@ function demoState(){
 function eff(p){
   if(p.drop_at && now() < p.drop_at) return 'drop';
   if(p.drop_at && now() >= p.drop_at) return 'in_stock';
+  if(p.status === 'preorder') return 'preorder';
   return p.status === 'in_stock' ? 'in_stock' : 'out';
 }
 function fmtLeft(ms){
@@ -788,6 +791,7 @@ function statusHTML(p){
   var e = eff(p);
   if(e==='in_stock') return '<span class="st-in" style="display:inline-flex;align-items:center;gap:8px"><span class="dot"></span>'+T('in_stock')+'</span>';
   if(e==='drop') return '<span class="st-drop" style="display:inline-flex;align-items:center;gap:8px"><span class="dot"></span>'+T('drop_in')+' <span class="tnum" data-left="'+p.drop_at+'">'+fmtLeft(p.drop_at-now())+'</span></span>';
+  if(e==='preorder') return '<span class="st-pre" style="display:inline-flex;align-items:center;gap:8px"><span class="dot"></span>'+T('preorder')+'</span>';
   return '<span class="st-out" style="display:inline-flex;align-items:center;gap:8px"><span class="dot"></span>'+T('out')+'</span>';
 }
 
@@ -870,6 +874,7 @@ function renderProduct(){
   $('#pImg').src = 'img/'+k+'.jpg?v=3'; $('#pImg').alt = T('product')+', '+cname(k).toLowerCase();
   var btn;
   if(e==='in_stock') btn = '<button class="btn btn-silver" type="button" id="toOrder">'+T('order')+'</button>';
+  else if(e==='preorder') btn = '<button class="btn btn-silver" type="button" id="toOrder">'+T('preorder_btn')+'</button>';
   else if(e==='drop') btn = '<button class="btn btn-silver" type="button" disabled>'+T('after_timer')+'</button>';
   else btn = '<a class="btn btn-ghost" href="https://t.me/bbcbrand" target="_blank" rel="noopener">'+T('watch_tg')+'</a>';
   $('#pBody').innerHTML =
@@ -879,6 +884,7 @@ function renderProduct(){
     '<div class="pnfc"><div class="label">'+T('nfc_eyebrow')+'</div><span id="ndSlot"></span><p class="note" style="margin:0">'+T('nfc_modal')+'</p></div>'+
     '<div class="stline">'+statusHTML(p)+'</div>'+
     (e==='drop' ? countdownHTML(p.drop_at) : '')+
+    (e==='preorder' ? '<p class="prenote">🕓 '+esc(p.pre_note || T('preorder_def'))+'</p>' : '')+
     '<div class="bigprice">'+esc(priceText(p))+'</div>'+
     btn+
     '<p class="note">'+T('note')+'</p>'+
@@ -902,7 +908,7 @@ function renderForm(){
   var k = current, p = state.products[k];
   $('#pBody').innerHTML =
     '<div><div class="label">'+T('form_lbl')+'</div><h3 id="pTitle" style="margin-top:8px">'+T('form_title')+'</h3></div>'+
-    '<div class="summary"><img src="img/'+k+'-sm.jpg?v=3" alt=""><div><b>'+T('product')+'</b><div class="note">'+cname(k)+' · '+esc(priceText(p))+'</div></div></div>'+
+    '<div class="summary"><img src="img/'+k+'-sm.jpg?v=3" alt=""><div><b>'+T('product')+(eff(p)==='preorder' ? ' · '+T('preorder') : '')+'</b><div class="note">'+cname(k)+' · '+esc(priceText(p))+(eff(p)==='preorder' && p.pre_note ? ' · '+esc(p.pre_note) : '')+'</div></div></div>'+
     '<form id="oForm" novalidate>'+
       '<div class="row"><div class="field"><label for="f_last">'+T('f_last')+'</label><input id="f_last" name="last_name" autocomplete="family-name" required maxlength="60"></div>'+
       '<div class="field"><label for="f_first">'+T('f_first')+'</label><input id="f_first" name="first_name" autocomplete="given-name" required maxlength="60"></div></div>'+

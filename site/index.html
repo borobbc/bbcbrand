@@ -4,9 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BBC BRAND — магазин</title>
-<meta name="description" content="BBC BRAND — картхолдеры BIG BUCKS CLUB из эко-кожи под крокодила: чёрный, бордовый, белый. Доставка по Украине и Европе.">
+<meta name="description" content="BBC BRAND — MagSafe-картхолдеры BIG BUCKS CLUB: чёрный, белый, тёмно-синий. NFC-проверка на оригинал, доставка по Украине и Европе.">
 <meta name="theme-color" content="#0a0a0a">
 <link rel="icon" href="img/logo.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BBC">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <script>
 (function(){
   try{
@@ -1162,5 +1168,6 @@ var tt;
 function toast(t){ var el = $('#toast'); el.textContent = t; el.classList.add('show'); clearTimeout(tt); tt = setTimeout(function(){ el.classList.remove('show'); }, 4200); }
 })();
 </script>
+<script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});}</script>
 </body>
 </html>

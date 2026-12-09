@@ -47,8 +47,11 @@ export async function onRequestPost({ request, env }) {
     const st = await load(env);
     const p = st.products[o.color];
     const pe = eff(p);
-    if (pe !== "in_stock" && pe !== "preorder") return json({ error: "Этот цвет сейчас недоступен для заказа", state: publicState(st) }, 409);
-    if (pe === "preorder") { o.preorder = true; o.pre_note = String(p.pre_note || "").slice(0, 80); o.pay_mode = "full"; }
+    if (pe !== "in_stock" && pe !== "preorder" && pe !== "drop") return json({ error: "Этот цвет сейчас недоступен для заказа", state: publicState(st) }, 409);
+    if (pe === "preorder" || pe === "drop") {
+      o.preorder = true; o.pay_mode = "full";
+      o.pre_note = String(p.pre_note || (pe === "drop" ? "до дропа " + new Date(p.drop_at).toLocaleDateString("ru-RU", { timeZone: "Europe/Kyiv" }) : "")).slice(0, 80);
+    }
     let promo = null;
     if (String(d.promo || "").trim()) {
       promo = checkPromo(st, d.promo, o.phone, p.price);

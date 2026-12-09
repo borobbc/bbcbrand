@@ -703,7 +703,7 @@ var I18N = {
   f_dlv:'Доставка', d_ua:'Украина', d_eu:'Европа', f_country:'Страна', f_zip:'Индекс', f_addr:'Адрес (улица, дом, квартира)',
   dn_ua:'Новая Почта · 1–3 дня · предоплата ₴150, остаток при получении', dn_eu:'Nova Post по Европе · 5–10 дней · предоплата от ₴390 — точную сумму для твоей страны подтвердит менеджер',
   trk_btn:'Мои заказы', trk_lbl:'История и статус', trk_title:'Мои заказы', f_promo:'Промокод', promo_apply:'Применить', promo_check:'Проверяем…', promo_phone:'Сначала укажи телефон — промокод привязан к номеру', promo_first:'{c} работает со второй покупки', promo_noprice:'— скидка применится к цене заказа', h_orders:'Заказов', h_paid:'Оплачено', h_promo:'С промокодом', promo_ready:'Промокод {c} даёт −15% на каждый следующий заказ — введи его при оформлении.', promo_after:'После первой оплаченной покупки промокод {c} даст −15% на каждый следующий заказ.', trk_refresh:'Обновить статус', trk_loading:'Загружаем статус…', trk_err:'Не получилось загрузить статус. Попробуй ещё раз.',
-  note_pre:'Предзаказ: оплата 100% сразу · Украина — Новая Почта, Европа — доставку уточнит менеджер', pre_full_t:'По предзаказу отправляем вам первым!', pre_full_s:'Оплата 100% сразу — как только партия приедет, твой холдер уйдёт первым, без очереди.', pre_full_short:'Предзаказ: полная оплата сразу, отправим тебе самым первым',
+  pre_open:'предзаказ открыт', note_pre:'Предзаказ: оплата 100% сразу · Украина — Новая Почта, Европа — доставку уточнит менеджер', pre_full_t:'По предзаказу отправляем вам первым!', pre_full_s:'Оплата 100% сразу — как только партия приедет, твой холдер уйдёт первым, без очереди.', pre_full_short:'Предзаказ: полная оплата сразу, отправим тебе самым первым',
   pre_first_t:'По предзаказу отправляем вам первым! 🕓', pre_first_s:'Ты в списке первых: как только партия приедет, твой холдер уйдёт раньше обычных заказов. ТТН пришлём сюда же.',
   pre_tag:'Предзаказ · отправим первым', full_lbl:'Полная оплата {s}', full_hint:'Переведи полную сумму на карту ниже и прикрепи скрин. Доставку Новой Почты оплачиваешь при получении.', full_hint_eu:'Переведи полную сумму на карту ниже и прикрепи скрин. Стоимость доставки в твою страну менеджер напишет отдельно.',
   card_lbl:'Карта для оплаты', copy:'Скопировать', copied:'Скопировано ✓', pay_soon:'Реквизиты пришлёт менеджер в Telegram @bbcbrand.',
@@ -760,7 +760,7 @@ var I18N = {
   f_dlv:'Delivery', d_ua:'Ukraine', d_eu:'Europe', f_country:'Country', f_zip:'Postcode', f_addr:'Address (street, building, flat)',
   dn_ua:'Nova Poshta · 1–3 days · ₴150 prepayment, rest on receipt', dn_eu:'Nova Post across Europe · 5–10 days · prepayment from ₴390 — our manager confirms the exact amount for your country',
   trk_btn:'My orders', trk_lbl:'History & status', trk_title:'My orders', f_promo:'Promo code', promo_apply:'Apply', promo_check:'Checking…', promo_phone:'Enter your phone first — the code is linked to your number', promo_first:'{c} works from your second purchase', promo_noprice:'— the discount applies to the order price', h_orders:'Orders', h_paid:'Paid', h_promo:'With promo', promo_ready:'Code {c} gives −15% on every next order — enter it at checkout.', promo_after:'After your first paid purchase, code {c} gives −15% on every next order.', trk_refresh:'Refresh status', trk_loading:'Loading status…', trk_err:'Could not load the status. Please try again.',
-  note_pre:'Pre-order: 100% paid upfront · Ukraine — Nova Poshta, Europe — our manager confirms shipping', pre_full_t:'Pre-orders ship to you first!', pre_full_s:'100% paid upfront — as soon as the batch arrives, your cardholder ships first, no queue.', pre_full_short:'Pre-order: full payment now, you get it first',
+  pre_open:'pre-order open', note_pre:'Pre-order: 100% paid upfront · Ukraine — Nova Poshta, Europe — our manager confirms shipping', pre_full_t:'Pre-orders ship to you first!', pre_full_s:'100% paid upfront — as soon as the batch arrives, your cardholder ships first, no queue.', pre_full_short:'Pre-order: full payment now, you get it first',
   pre_first_t:'Pre-orders ship to you first! 🕓', pre_first_s:'As soon as the batch arrives, your cardholder ships first — before regular orders. We will post the tracking number here.',
   pre_tag:'Pre-order · ships first', full_lbl:'Full payment {s}', full_hint:'Send the full amount to the card below and attach the screenshot. Nova Poshta delivery is paid on receipt.', full_hint_eu:'Send the full amount to the card below and attach the screenshot. Our manager will tell you the shipping cost to your country separately.',
   card_lbl:'Card for payment', copy:'Copy', copied:'Copied ✓', pay_soon:'Our manager will send payment details on Telegram @bbcbrand.',
@@ -821,7 +821,7 @@ function priceText(p){ return p.price ? ((state.currency||'₴') + Number(p.pric
 function statusHTML(p){
   var e = eff(p);
   if(e==='in_stock') return '<span class="st-in" style="display:inline-flex;align-items:center;gap:8px"><span class="dot"></span>'+T('in_stock')+'</span>';
-  if(e==='drop') return '<span class="st-drop" style="display:inline-flex;align-items:center;gap:8px"><span class="dot"></span>'+T('drop_in')+' <span class="tnum" data-left="'+p.drop_at+'">'+fmtLeft(p.drop_at-now())+'</span></span>';
+  if(e==='drop') return '<span class="st-drop" style="display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap"><span class="dot"></span>'+T('drop_in')+' <span class="tnum" data-left="'+p.drop_at+'">'+fmtLeft(p.drop_at-now())+'</span><span style="opacity:.75">'+T('pre_open')+'</span></span>';
   if(e==='preorder') return '<span class="st-pre" style="display:inline-flex;align-items:center;gap:8px"><span class="dot"></span>'+T('preorder')+'</span>';
   return '<span class="st-out" style="display:inline-flex;align-items:center;gap:8px"><span class="dot"></span>'+T('out')+'</span>';
 }
@@ -906,7 +906,7 @@ function renderProduct(){
   var btn;
   if(e==='in_stock') btn = '<button class="btn btn-silver" type="button" id="toOrder">'+T('order')+'</button>';
   else if(e==='preorder') btn = '<button class="btn btn-silver" type="button" id="toOrder">'+T('preorder_btn')+'</button>';
-  else if(e==='drop') btn = '<button class="btn btn-silver" type="button" disabled>'+T('after_timer')+'</button>';
+  else if(e==='drop') btn = '<button class="btn btn-silver" type="button" id="toOrder">'+T('preorder_btn')+'</button>';
   else btn = '<a class="btn btn-ghost" href="https://t.me/bbcbrand" target="_blank" rel="noopener">'+T('watch_tg')+'</a>';
   $('#pBody').innerHTML =
     '<div><div class="label">BBC BRAND</div><h3 id="pTitle" style="margin-top:8px">'+T('product')+'<br>'+cname(k).toLowerCase()+'</h3></div>'+
@@ -915,10 +915,10 @@ function renderProduct(){
     '<div class="pnfc"><div class="label">'+T('nfc_eyebrow')+'</div><span id="ndSlot"></span><p class="note" style="margin:0">'+T('nfc_modal')+'</p></div>'+
     '<div class="stline">'+statusHTML(p)+'</div>'+
     (e==='drop' ? countdownHTML(p.drop_at) : '')+
-    (e==='preorder' ? '<p class="prenote">🕓 '+esc(p.pre_note || T('preorder_def'))+'</p><div class="prefull"><b>'+T('pre_full_t')+'</b><span>'+T('pre_full_s')+'</span></div>' : '')+
+    (e==='preorder' || e==='drop' ? (e==='preorder' ? '<p class="prenote">🕓 '+esc(p.pre_note || T('preorder_def'))+'</p>' : '')+'<div class="prefull"><b>'+T('pre_full_t')+'</b><span>'+T('pre_full_s')+'</span></div>' : '')+
     '<div class="bigprice">'+esc(priceText(p))+'</div>'+
     btn+
-    '<p class="note">'+T(e==='preorder' ? 'note_pre' : 'note')+'</p>'+
+    '<p class="note">'+T(e==='preorder' || e==='drop' ? 'note_pre' : 'note')+'</p>'+
     specsHTML();
   var slot = $('#ndSlot'); if(slot){ if(oldNd) slot.replaceWith(oldNd); else slot.outerHTML = nfcDemo(k); }
   $('#pBody').querySelectorAll('.sw button').forEach(function(b){ b.addEventListener('click', function(){ current = b.dataset.c; renderProduct(); }); });
@@ -939,7 +939,7 @@ function renderForm(){
   var k = current, p = state.products[k];
   $('#pBody').innerHTML =
     '<div><div class="label">'+T('form_lbl')+'</div><h3 id="pTitle" style="margin-top:8px">'+T('form_title')+'</h3></div>'+
-    '<div class="summary"><img src="img/'+k+'-sm.jpg?v=3" alt=""><div><b>'+T('product')+(eff(p)==='preorder' ? ' · '+T('preorder') : '')+'</b><div class="note">'+cname(k)+' · '+esc(priceText(p))+(eff(p)==='preorder' && p.pre_note ? ' · '+esc(p.pre_note) : '')+'</div>'+(eff(p)==='preorder' ? '<div class="note" style="margin-top:4px;color:var(--text)">💯 '+T('pre_full_short')+'</div>' : '')+'</div></div>'+
+    '<div class="summary"><img src="img/'+k+'-sm.jpg?v=3" alt=""><div><b>'+T('product')+(eff(p)==='preorder' || eff(p)==='drop' ? ' · '+T('preorder') : '')+'</b><div class="note">'+cname(k)+' · '+esc(priceText(p))+(eff(p)==='preorder' && p.pre_note ? ' · '+esc(p.pre_note) : '')+'</div>'+(eff(p)==='preorder' || eff(p)==='drop' ? '<div class="note" style="margin-top:4px;color:var(--text)">💯 '+T('pre_full_short')+'</div>' : '')+'</div></div>'+
     '<form id="oForm" novalidate>'+
       '<div class="row"><div class="field"><label for="f_last">'+T('f_last')+'</label><input id="f_last" name="last_name" autocomplete="family-name" required maxlength="60"></div>'+
       '<div class="field"><label for="f_first">'+T('f_first')+'</label><input id="f_first" name="first_name" autocomplete="given-name" required maxlength="60"></div></div>'+

@@ -1,4 +1,4 @@
-import { load, save, getKey, setKey, eff, publicState, json, CORS, priceTxt, COLORS, ORDER, tg, adminIds, orderText, orderKeyboard, now, newToken } from "../../lib/common.js";
+import { checkPromo, load, save, getKey, setKey, eff, publicState, json, CORS, priceTxt, COLORS, ORDER, tg, adminIds, orderText, orderKeyboard, now, newToken } from "../../lib/common.js";
 
 const clean = (s, n) => String(s ?? "").replace(/\s+/g, " ").trim().slice(0, n);
 
@@ -48,20 +48,30 @@ export async function onRequestPost({ request, env }) {
     const p = st.products[o.color];
     const pe = eff(p);
     if (pe !== "in_stock" && pe !== "preorder") return json({ error: "Этот цвет сейчас недоступен для заказа", state: publicState(st) }, 409);
-    if (pe === "preorder") { o.preorder = true; o.pre_note = String(p.pre_note || "").slice(0, 80); }
+    if (pe === "preorder") { o.preorder = true; o.pre_note = String(p.pre_note || "").slice(0, 80); o.pay_mode = "full"; }
+    let promo = null;
+    if (String(d.promo || "").trim()) {
+      promo = checkPromo(st, d.promo, o.phone, p.price);
+      if (promo.error) return json({ error: promo.error, promo_error: true }, 400);
+    }
     if (!(await rateOk(env, request.headers.get("CF-Connecting-IP"))))
       return json({ error: "Слишком много заказов подряд. Попробуй позже или напиши нам в Telegram." }, 429);
 
     st.seq = (st.seq || 0) + 1;
     o.id = `BBC-${String(st.seq).padStart(4, "0")}`;
     o.status = "new"; o.created = now(); o.token = newToken(); o.price = p.price ?? null; o.price_txt = priceTxt(p);
+    if (promo) {
+      o.promo = promo.code; o.discount = promo.pct;
+      if (promo.price) { o.price_full_txt = o.price_txt; o.price = promo.price; o.price_txt = priceTxt({ price: promo.price }); }
+    }
+    if (o.pay_mode === "full") o.pay_amount = o.price || null;
     st.orders = [...(st.orders || []), o].slice(-500);
     await save(env, st);
 
     await Promise.all(adminIds(env).map((id) =>
-      tg(env, "sendMessage", { chat_id: id, text: "🔔 Новый заказ с сайта!\n\n" + orderText(o), parse_mode: "HTML", reply_markup: orderKeyboard(o) })
+      tg(env, "sendMessage", { chat_id: id, text: (o.preorder ? "🕓 Новый ПРЕДЗАКАЗ с сайта (полная оплата)!\n\n" : "🔔 Новый заказ с сайта!\n\n") + orderText(o), parse_mode: "HTML", reply_markup: orderKeyboard(o) })
     ));
-    return json({ ok: true, id: o.id, token: o.token, delivery: o.delivery, prepay: o.prepay, payment: st.payment });
+    return json({ ok: true, id: o.id, promo: o.promo || null, discount: o.discount || 0, price_txt: o.price_txt, price_full_txt: o.price_full_txt || null, token: o.token, delivery: o.delivery, prepay: o.prepay, pay_mode: o.pay_mode || "prepay", pay_amount: o.pay_amount || null, preorder: !!o.preorder, payment: st.payment, card: st.card || null });
   } catch (e) {
     return json({ error: "Ошибка сервера. Попробуй ещё раз или напиши нам в Telegram." }, 500);
   }

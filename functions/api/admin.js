@@ -1,4 +1,4 @@
-import { load, save, json, CORS, now, loadTags, saveTags, newCode, normCode, COLORS } from "../../lib/common.js";
+import { cleanCard, load, save, json, CORS, now, loadTags, saveTags, newCode, normCode, COLORS } from "../../lib/common.js";
 
 // Пульт для бота: наличие, таймеры, цены, реквизиты и статусы заказов.
 export const onRequestOptions = () => new Response(null, { status: 204, headers: CORS });
@@ -10,6 +10,17 @@ export async function onRequestPost({ request, env }) {
 
   try {
     if (String(b.action || "").startsWith("tag")) return await tagAction(env, b);
+    if (b.action === "stats") {
+      const st = await load(env); const tg = await loadTags(env);
+      const items = Object.values((tg && tg.items) || {});
+      const orders = (st.orders || []).map((o) => ({
+        id: o.id, created: o.created, color: o.color, price: o.price ?? null, price_full: o.price_full_txt ? parseInt(String(o.price_full_txt).replace(/\D/g, ""), 10) || null : null,
+        status: o.status, pay: o.pay || null, promo: o.promo || null, discount: o.discount || 0, preorder: !!o.preorder,
+        delivery: o.delivery || "ua", city: String(o.city || o.country || "").slice(0, 40), receipts: o.receipts || 0,
+      }));
+      const products = Object.fromEntries(Object.entries(st.products || {}).map(([k, p]) => [k, { price: p.price ?? null, status: p.status }]));
+      return json({ ok: true, now: now(), currency: "₴", orders, products, tags: { total: items.length, checked: items.filter((t) => t.first_scan).length, scans: items.reduce((a, t) => a + (t.scans || 0), 0) } });
+    }
     const st = await load(env);
     let changed = false;
 
@@ -21,6 +32,10 @@ export async function onRequestPost({ request, env }) {
       if ("pre_note" in b) p.pre_note = String(b.pre_note || "").replace(/[<>]/g, "").trim().slice(0, 80);
       if ("drop_at" in b) { p.drop_at = b.drop_at ? Number(b.drop_at) : null; if (p.drop_at) p.status = "out"; }
       if ("price" in b) p.price = b.price ? Math.max(0, parseInt(b.price, 10)) || null : null;
+      changed = true;
+    } else if (b.action === "card") {
+      if (b.clear) st.card = null;
+      else { const c = cleanCard(b.num, b.holder); if (!c) return json({ error: "Проверь номер карты" }, 400); st.card = c; }
       changed = true;
     } else if (b.action === "payment") {
       st.payment = String(b.text || "").slice(0, 1500);
@@ -53,6 +68,8 @@ async function tagAction(env, b) {
   let tag = null;
   const taken = (n, except) => Object.entries(tags.items).some(([c, v]) => v.n === n && c !== except);
   const parseN = (v) => { const n = parseInt(String(v ?? "").replace(/\D/g, ""), 10); return n >= 1 && n <= 9999999 ? n : null; };
+  const TIERS = ["standard", "mentor", "elite"];
+  const cleanTier = (v) => (TIERS.includes(String(v || "").toLowerCase()) ? String(v).toLowerCase() : "");
   const cleanNote = (v) => String(v ?? "").replace(/[\u0000-\u001f<>]/g, "").trim().slice(0, 60);
   if (b.action === "tag_new") {
     if (!COLORS[b.color]) return json({ error: "bad color" }, 400);
@@ -67,11 +84,11 @@ async function tagAction(env, b) {
       tags.seq = n;
     }
     const c = newCode(tags.items);
-    tags.items[c] = { n, color: b.color, note: cleanNote(b.note), created: now(), first_scan: null, last_scan: null, scans: 0 };
+    tags.items[c] = { n, color: b.color, note: cleanNote(b.note), tier: cleanTier(b.tier), created: now(), first_scan: null, last_scan: null, scans: 0 };
     tag = { code: c, ...tags.items[c] };
   } else if (b.action === "tag_total") {
     tags.total = Math.max(1, Math.min(100000, parseInt(b.total, 10) || 500));
-  } else if (["tag_color", "tag_reset", "tag_del", "tag_get", "tag_num", "tag_note"].includes(b.action)) {
+  } else if (["tag_color", "tag_reset", "tag_del", "tag_get", "tag_num", "tag_note", "tag_tier"].includes(b.action)) {
     if (!t) return json({ error: "tag not found" }, 404);
     if (b.action === "tag_num") {
       const n = parseN(b.n);
@@ -80,6 +97,7 @@ async function tagAction(env, b) {
       t.n = n;
     }
     if (b.action === "tag_note") t.note = cleanNote(b.note);
+    if (b.action === "tag_tier") t.tier = cleanTier(b.tier);
     if (b.action === "tag_color") {
       if (!COLORS[b.color]) return json({ error: "bad color" }, 400);
       t.color = b.color;

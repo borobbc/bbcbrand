@@ -177,6 +177,17 @@ footer{border-top:1px solid var(--line);padding:36px 0 50px;color:var(--muted);f
 .foot button,.foot a{background:none;border:0;color:var(--muted);text-decoration:none;padding:10px;min-height:44px}
 .foot button:hover,.foot a:hover{color:var(--text)}
 
+/* preorder + card */
+.prefull{display:flex;flex-direction:column;gap:4px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:linear-gradient(135deg,rgba(255,255,255,.05),rgba(255,255,255,0))}.prefull b{font-size:14px}.prefull span{font-size:12.5px;color:var(--muted);line-height:1.45}
+.card{position:relative;border-radius:16px;padding:16px 16px 14px;background:linear-gradient(135deg,#1d1d20,#0c0c0d);border:1px solid var(--line);margin-bottom:10px}.card .cl{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.card .cn{font-size:20px;font-weight:700;margin-top:8px;letter-spacing:.1em}.card .ch{font-size:13px;color:var(--muted);margin-top:4px}.card .cp{position:absolute;right:12px;top:10px;min-height:0;padding:7px 12px;font-size:11px}
+.card.sm .cn{font-size:16px}.pwrap{margin:12px 0 4px}.pwrap .label{margin-bottom:8px}
+/* promo + history */
+.promo{display:flex;gap:8px}.promo input{flex:1;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase}.promo .btn{flex:none;min-height:0}
+.pmsg{margin:6px 0 0;font-size:12.5px;color:var(--muted);min-height:1em}.pmsg.ok{color:#6fd38b}.pmsg.bad{color:#ef6b6b}.pmsg s{opacity:.6}
+.ptag{display:inline-block;margin-top:6px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);font:700 11px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em}
+.hist{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}.hs{border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}.hs span{font-size:11px;color:var(--muted);letter-spacing:.06em}.hs b{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.pinfo{font-size:12.5px;color:var(--muted);margin:0 0 14px}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;color:var(--text)}
+.ocard s{opacity:.55}
 /* tracking */
 .trk{position:relative}
 .trk[hidden]{display:none!important}
@@ -516,6 +527,7 @@ html[lang="ru"] [data-lang="ru"],html[lang="en"] [data-lang="en"]{display:block}
       <h4>3. Оплата</h4>
       <ul>
         <li>Для подтверждения заказа по Украине вносится предоплата <b>₴150</b>. Реквизиты показываются сразу после оформления заказа на сайте.</li>
+        <li><b>Предзаказ</b> оплачивается полностью (100%) сразу. Такие заказы отправляются первыми, как только партия поступит на склад.</li>
         <li>Для заказа с доставкой в Европу предоплата — <b>от ₴390</b>: она покрывает международную доставку. Точную сумму для вашей страны и порядок оплаты остатка подтверждает менеджер в Telegram <b>@bbcbrand</b>.</li>
         <li>По Украине остаток суммы оплачивается при получении посылки на Новой Почте (наложенный платёж). Комиссию Новой Почты за наложенный платёж оплачивает покупатель.</li>
         <li>Предоплата не возвращается, если покупатель отказался от посылки или не забрал её в срок хранения: она покрывает стоимость отправки и возврата.</li>
@@ -587,6 +599,7 @@ html[lang="ru"] [data-lang="ru"],html[lang="en"] [data-lang="en"]{display:block}
       <h4>3. Payment</h4>
       <ul>
         <li>For orders within Ukraine, a prepayment of <b>₴150</b> is required to confirm the order. Payment details are shown right after you place the order on the website.</li>
+        <li><b>Pre-orders</b> are paid in full (100%) upfront. They ship first, as soon as the batch arrives at our warehouse.</li>
         <li>For delivery to Europe, the prepayment is <b>from ₴390</b>: it covers international shipping. The exact amount for your country and how the rest is paid are confirmed by our manager on Telegram <b>@bbcbrand</b>.</li>
         <li>In Ukraine, the rest is paid on receipt at Nova Poshta (cash on delivery). Nova Poshta's cash-on-delivery fee is paid by the customer.</li>
         <li>The prepayment is not refunded if the customer refuses the parcel or does not collect it within the storage period: it covers shipping and return costs.</li>
@@ -671,7 +684,7 @@ var I18N = {
   tg_t:'Дропы и новинки — первыми в канале', tg_s:'Анонсы, таймеры и новые товары BBC BRAND', tg_btn:'Подписаться @bbcbrand',
   close:'Закрыть', open3d:'Открыть 3D-модель', aria_3d:'3D-модель картхолдера', drag:'Тяни, чтобы покрутить', rules:'Правила магазина',
   c_black:'Чёрный', c_red:'Бордовый', c_white:'Белый', c_navy:'Тёмно-синий', product:'MagSafe-картхолдер',
-  in_stock:'В наличии', out:'Нет в наличии', preorder:'Предзаказ', preorder_btn:'Оформить предзаказ', preorder_def:'Предзаказ — отправим, как только партия приедет', drop_in:'Дроп через', price_soon:'Цена скоро', days_short:'д',
+  in_stock:'В наличии', out:'Нет в наличии', preorder:'Предзаказ', preorder_btn:'Оформить предзаказ', preorder_def:'Предзаказ — оплата 100%, отправим вам первым, как только партия приедет', drop_in:'Дроп через', price_soon:'Цена скоро', days_short:'д',
   cd:['дн','час','мин','сек'],
   desc:'MagSafe-картхолдер из эко-кожи с УФ-печатью BIG BUCKS CLUB. Цепляется на магните к iPhone или чехлу с MagSafe.',
   color:'Цвет', specs:'Характеристики',
@@ -689,7 +702,13 @@ var I18N = {
   f_tg:'Telegram для связи (необязательно)', f_cm:'Комментарий (необязательно)',
   f_dlv:'Доставка', d_ua:'Украина', d_eu:'Европа', f_country:'Страна', f_zip:'Индекс', f_addr:'Адрес (улица, дом, квартира)',
   dn_ua:'Новая Почта · 1–3 дня · предоплата ₴150, остаток при получении', dn_eu:'Nova Post по Европе · 5–10 дней · предоплата от ₴390 — точную сумму для твоей страны подтвердит менеджер',
-  trk_btn:'Мои заказы', trk_lbl:'Отслеживание', trk_title:'Мои заказы', trk_refresh:'Обновить статус', trk_loading:'Загружаем статус…', trk_err:'Не получилось загрузить статус. Попробуй ещё раз.',
+  trk_btn:'Мои заказы', trk_lbl:'История и статус', trk_title:'Мои заказы', f_promo:'Промокод', promo_apply:'Применить', promo_check:'Проверяем…', promo_phone:'Сначала укажи телефон — промокод привязан к номеру', promo_first:'{c} работает со второй покупки', promo_noprice:'— скидка применится к цене заказа', h_orders:'Заказов', h_paid:'Оплачено', h_promo:'С промокодом', promo_ready:'Промокод {c} даёт −15% на каждый следующий заказ — введи его при оформлении.', promo_after:'После первой оплаченной покупки промокод {c} даст −15% на каждый следующий заказ.', trk_refresh:'Обновить статус', trk_loading:'Загружаем статус…', trk_err:'Не получилось загрузить статус. Попробуй ещё раз.',
+  note_pre:'Предзаказ: оплата 100% сразу · Украина — Новая Почта, Европа — доставку уточнит менеджер', pre_full_t:'По предзаказу отправляем вам первым!', pre_full_s:'Оплата 100% сразу — как только партия приедет, твой холдер уйдёт первым, без очереди.', pre_full_short:'Предзаказ: полная оплата сразу, отправим тебе самым первым',
+  pre_first_t:'По предзаказу отправляем вам первым! 🕓', pre_first_s:'Ты в списке первых: как только партия приедет, твой холдер уйдёт раньше обычных заказов. ТТН пришлём сюда же.',
+  pre_tag:'Предзаказ · отправим первым', full_lbl:'Полная оплата {s}', full_hint:'Переведи полную сумму на карту ниже и прикрепи скрин. Доставку Новой Почты оплачиваешь при получении.', full_hint_eu:'Переведи полную сумму на карту ниже и прикрепи скрин. Стоимость доставки в твою страну менеджер напишет отдельно.',
+  card_lbl:'Карта для оплаты', copy:'Скопировать', copied:'Скопировано ✓', pay_soon:'Реквизиты пришлёт менеджер в Telegram @bbcbrand.',
+  st_wait_full:'Ожидаем оплату', st_wait_full_s:'Переведи полную сумму и прикрепи скрин ниже',
+  up_lbl_full:'Скрин полной оплаты', up_more:'Скрин оплаты за товар / доплаты', up_again:'Докинуть ещё скрин',
   st_created:'Заказ принят', st_wait:'Ожидаем предоплату', st_wait_s:'Переведи предоплату и прикрепи скрин ниже', st_review:'Скрин на проверке', st_review_s:'Проверяем оплату — обычно это быстро', st_ok:'Оплата подтверждена', st_bad:'Оплата отклонена', st_bad_s:'Проверь сумму и реквизиты и отправь скрин ещё раз или напиши @bbcbrand',
   st_pack:'Готовим к отправке', st_pack_s:'Упакуем и отправим в течение 1–3 рабочих дней', st_sent:'Отправлен', st_sent_s:'ТТН', track_np:'Отследить посылку', st_cancel:'Заказ отменён', st_missing:'Заказ не найден',
   up_lbl:'Скрин оплаты', up_pick:'Прикрепить скрин оплаты', up_change:'Выбрать другой файл', up_send:'Отправить скрин', up_sending:'Отправляем…', up_ok:'Скрин получен ✓ Проверим оплату и обновим статус', up_big:'Файл больше 10 МБ', up_type:'Нужен скрин (фото) или PDF', up_err:'Не получилось отправить. Попробуй ещё раз.', up_tg:'Не получается? Отправь в Telegram',
@@ -722,7 +741,7 @@ var I18N = {
   tg_t:'Drops and new items — first in our channel', tg_s:'Announcements, timers and new BBC BRAND products', tg_btn:'Follow @bbcbrand',
   close:'Close', open3d:'Open 3D model', aria_3d:'3D model of the cardholder', drag:'Drag to rotate', rules:'Store rules',
   c_black:'Black', c_red:'Burgundy', c_white:'White', c_navy:'Navy', product:'MagSafe cardholder',
-  in_stock:'In stock', out:'Sold out', preorder:'Pre-order', preorder_btn:'Pre-order now', preorder_def:'Pre-order — we ship as soon as the batch arrives', drop_in:'Drop in', price_soon:'Price soon', days_short:'d',
+  in_stock:'In stock', out:'Sold out', preorder:'Pre-order', preorder_btn:'Pre-order now', preorder_def:'Pre-order — 100% upfront, ships to you first as soon as the batch arrives', drop_in:'Drop in', price_soon:'Price soon', days_short:'d',
   cd:['days','hrs','min','sec'],
   desc:'Eco-leather MagSafe cardholder with a BIG BUCKS CLUB UV print. Snaps magnetically onto an iPhone or a MagSafe case.',
   color:'Colour', specs:'Details',
@@ -740,7 +759,13 @@ var I18N = {
   f_tg:'Telegram for contact (optional)', f_cm:'Comment (optional)',
   f_dlv:'Delivery', d_ua:'Ukraine', d_eu:'Europe', f_country:'Country', f_zip:'Postcode', f_addr:'Address (street, building, flat)',
   dn_ua:'Nova Poshta · 1–3 days · ₴150 prepayment, rest on receipt', dn_eu:'Nova Post across Europe · 5–10 days · prepayment from ₴390 — our manager confirms the exact amount for your country',
-  trk_btn:'My orders', trk_lbl:'Tracking', trk_title:'My orders', trk_refresh:'Refresh status', trk_loading:'Loading status…', trk_err:'Could not load the status. Please try again.',
+  trk_btn:'My orders', trk_lbl:'History & status', trk_title:'My orders', f_promo:'Promo code', promo_apply:'Apply', promo_check:'Checking…', promo_phone:'Enter your phone first — the code is linked to your number', promo_first:'{c} works from your second purchase', promo_noprice:'— the discount applies to the order price', h_orders:'Orders', h_paid:'Paid', h_promo:'With promo', promo_ready:'Code {c} gives −15% on every next order — enter it at checkout.', promo_after:'After your first paid purchase, code {c} gives −15% on every next order.', trk_refresh:'Refresh status', trk_loading:'Loading status…', trk_err:'Could not load the status. Please try again.',
+  note_pre:'Pre-order: 100% paid upfront · Ukraine — Nova Poshta, Europe — our manager confirms shipping', pre_full_t:'Pre-orders ship to you first!', pre_full_s:'100% paid upfront — as soon as the batch arrives, your cardholder ships first, no queue.', pre_full_short:'Pre-order: full payment now, you get it first',
+  pre_first_t:'Pre-orders ship to you first! 🕓', pre_first_s:'As soon as the batch arrives, your cardholder ships first — before regular orders. We will post the tracking number here.',
+  pre_tag:'Pre-order · ships first', full_lbl:'Full payment {s}', full_hint:'Send the full amount to the card below and attach the screenshot. Nova Poshta delivery is paid on receipt.', full_hint_eu:'Send the full amount to the card below and attach the screenshot. Our manager will tell you the shipping cost to your country separately.',
+  card_lbl:'Card for payment', copy:'Copy', copied:'Copied ✓', pay_soon:'Our manager will send payment details on Telegram @bbcbrand.',
+  st_wait_full:'Waiting for payment', st_wait_full_s:'Send the full amount and attach the screenshot below',
+  up_lbl_full:'Full payment screenshot', up_more:'Item payment / extra payment screenshot', up_again:'Add another screenshot',
   st_created:'Order placed', st_wait:'Waiting for prepayment', st_wait_s:'Send the prepayment and attach the screenshot below', st_review:'Screenshot under review', st_review_s:'We are checking your payment — usually quick', st_ok:'Payment confirmed', st_bad:'Payment declined', st_bad_s:'Check the amount and details and send the screenshot again, or message @bbcbrand',
   st_pack:'Preparing to ship', st_pack_s:'We pack and ship within 1–3 business days', st_sent:'Shipped', st_sent_s:'Tracking number', track_np:'Track parcel', st_cancel:'Order cancelled', st_missing:'Order not found',
   up_lbl:'Payment screenshot', up_pick:'Attach payment screenshot', up_change:'Choose another file', up_send:'Send screenshot', up_sending:'Sending…', up_ok:'Screenshot received ✓ We will check the payment and update the status', up_big:'File is larger than 10 MB', up_type:'Please attach a screenshot (image) or PDF', up_err:'Could not send. Please try again.', up_tg:'Not working? Send it on Telegram',
@@ -890,10 +915,10 @@ function renderProduct(){
     '<div class="pnfc"><div class="label">'+T('nfc_eyebrow')+'</div><span id="ndSlot"></span><p class="note" style="margin:0">'+T('nfc_modal')+'</p></div>'+
     '<div class="stline">'+statusHTML(p)+'</div>'+
     (e==='drop' ? countdownHTML(p.drop_at) : '')+
-    (e==='preorder' ? '<p class="prenote">🕓 '+esc(p.pre_note || T('preorder_def'))+'</p>' : '')+
+    (e==='preorder' ? '<p class="prenote">🕓 '+esc(p.pre_note || T('preorder_def'))+'</p><div class="prefull"><b>'+T('pre_full_t')+'</b><span>'+T('pre_full_s')+'</span></div>' : '')+
     '<div class="bigprice">'+esc(priceText(p))+'</div>'+
     btn+
-    '<p class="note">'+T('note')+'</p>'+
+    '<p class="note">'+T(e==='preorder' ? 'note_pre' : 'note')+'</p>'+
     specsHTML();
   var slot = $('#ndSlot'); if(slot){ if(oldNd) slot.replaceWith(oldNd); else slot.outerHTML = nfcDemo(k); }
   $('#pBody').querySelectorAll('.sw button').forEach(function(b){ b.addEventListener('click', function(){ current = b.dataset.c; renderProduct(); }); });
@@ -914,7 +939,7 @@ function renderForm(){
   var k = current, p = state.products[k];
   $('#pBody').innerHTML =
     '<div><div class="label">'+T('form_lbl')+'</div><h3 id="pTitle" style="margin-top:8px">'+T('form_title')+'</h3></div>'+
-    '<div class="summary"><img src="img/'+k+'-sm.jpg?v=3" alt=""><div><b>'+T('product')+(eff(p)==='preorder' ? ' · '+T('preorder') : '')+'</b><div class="note">'+cname(k)+' · '+esc(priceText(p))+(eff(p)==='preorder' && p.pre_note ? ' · '+esc(p.pre_note) : '')+'</div></div></div>'+
+    '<div class="summary"><img src="img/'+k+'-sm.jpg?v=3" alt=""><div><b>'+T('product')+(eff(p)==='preorder' ? ' · '+T('preorder') : '')+'</b><div class="note">'+cname(k)+' · '+esc(priceText(p))+(eff(p)==='preorder' && p.pre_note ? ' · '+esc(p.pre_note) : '')+'</div>'+(eff(p)==='preorder' ? '<div class="note" style="margin-top:4px;color:var(--text)">💯 '+T('pre_full_short')+'</div>' : '')+'</div></div>'+
     '<form id="oForm" novalidate>'+
       '<div class="row"><div class="field"><label for="f_last">'+T('f_last')+'</label><input id="f_last" name="last_name" autocomplete="family-name" required maxlength="60"></div>'+
       '<div class="field"><label for="f_first">'+T('f_first')+'</label><input id="f_first" name="first_name" autocomplete="given-name" required maxlength="60"></div></div>'+
@@ -927,6 +952,7 @@ function renderForm(){
       '<div class="field eu-only"><label for="f_addr">'+T('f_addr')+'</label><input id="f_addr" name="address" autocomplete="street-address" maxlength="160"></div>'+
       '<div class="field"><label for="f_tg">'+T('f_tg')+'</label><input id="f_tg" name="telegram" placeholder="@username" maxlength="40"></div>'+
       '<div class="field"><label for="f_cm">'+T('f_cm')+'</label><textarea id="f_cm" name="comment" rows="2" maxlength="300"></textarea></div>'+
+      '<div class="field"><label for="f_promo">'+T('f_promo')+'</label><div class="promo"><input id="f_promo" name="promo" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="BBC15" maxlength="20"><button class="btn btn-ghost" type="button" id="promoBtn">'+T('promo_apply')+'</button></div><p class="pmsg" id="promoMsg"></p></div>'+
       '<label class="check"><input type="checkbox" id="f_agree" required><span>'+T('agree_html')+'</span></label>'+
       '<div class="formerr" id="ferr" role="alert"></div>'+
       '<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-silver" type="submit" id="fsub" style="flex:1">'+T('submit')+'</button><button class="btn btn-ghost" type="button" id="fback">'+T('back')+'</button></div>'+
@@ -938,26 +964,67 @@ function renderForm(){
   $('#oForm [data-r]').addEventListener('click', function(e){ e.preventDefault(); openModal('rModal'); });
   $('#f_phone').addEventListener('blur', function(){ if(dlv !== 'ua') return; var d = this.value.replace(/\D/g,''); if(d.length===10 && d[0]==='0') this.value = '+38'+d; else if(d.length===12 && d.indexOf('380')===0) this.value = '+'+d; });
   $('#oForm').addEventListener('submit', submitOrder);
+  $('#promoBtn').addEventListener('click', applyPromo);
+  $('#f_promo').addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); applyPromo(); } });
+  $('#f_promo').addEventListener('input', function(){ promoOk = null; $('#promoMsg').textContent = ''; $('#promoMsg').className = 'pmsg'; });
+  promoOk = null;
   $('#oForm').addEventListener('input', function(){ var f = $('#oForm'); formData = {}; ['last_name','first_name','phone','country','city','np','zip','address','telegram','comment'].forEach(function(n){ formData[n] = f.elements[n].value; }); });
   $('#f_last').focus();
 }
-var lastOrder = null;
+var lastOrder = null, promoOk = null;
+function money(n){ return (state.currency||'₴') + Number(n).toLocaleString(lang==='en'?'en-US':'ru-RU'); }
+function applyPromo(){
+  var code = ($('#f_promo').value||'').trim().toUpperCase(), msg = $('#promoMsg'), phone = ($('#f_phone').value||'').trim();
+  $('#f_promo').value = code; promoOk = null; msg.className = 'pmsg';
+  if(!code){ msg.textContent = ''; return; }
+  if(phone.replace(/\D/g,'').length < 8){ msg.className = 'pmsg bad'; msg.textContent = T('promo_phone'); $('#f_phone').focus(); return; }
+  msg.textContent = T('promo_check');
+  if(demo){ msg.className = 'pmsg bad'; msg.textContent = T('promo_first').replace('{c}', code); return; }
+  fetch(API + '/promo', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({code:code, phone:phone, color:current})})
+    .then(function(r){ return r.json(); })
+    .then(function(j){
+      if(j.error){ msg.className = 'pmsg bad'; msg.textContent = j.error; return; }
+      promoOk = j; msg.className = 'pmsg ok';
+      msg.innerHTML = '−' + j.pct + '% · ' + esc(j.code) + (j.price ? ' · <b>' + esc(money(j.price)) + '</b> <s>' + esc(money(j.price_full)) + '</s>' : ' ' + esc(T('promo_noprice')));
+    })
+    .catch(function(){ msg.className = 'pmsg bad'; msg.textContent = T('err_net'); });
+}
+function cardHTML(compact){
+  var c = state && state.card, pay = (lastOrder && lastOrder.payment) || (state && state.payment) || '';
+  var h = '';
+  if(c && c.num) h += '<div class="card'+(compact?' sm':'')+'"><div class="cl">'+T('card_lbl')+'</div><div class="cn mono">'+esc(c.num)+'</div>'+(c.holder ? '<div class="ch">'+esc(c.holder)+'</div>' : '')+'<button class="btn btn-ghost cp" type="button" data-copy="'+esc(c.num.replace(/\s/g,''))+'">'+T('copy')+'</button></div>';
+  if(!compact && pay && !(c && c.num && /^Реквизиты для оплаты пришл/.test(pay))) h += '<div class="pay">'+esc(pay)+'</div>';
+  if(!h && !compact) h = '<div class="pay">'+esc(T('pay_soon'))+'</div>';
+  return h;
+}
+document.addEventListener('click', function(e){
+  var b = e.target.closest('[data-copy]'); if(!b) return;
+  var v = b.getAttribute('data-copy');
+  (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(function(){ b.textContent = T('copied'); setTimeout(function(){ b.textContent = T('copy'); }, 1600); }).catch(function(){});
+});
+function payHead(o){
+  if(o.pay_mode === 'full') return {l: T('full_lbl').replace('{s}', o.price_txt || ''), h: T(o.delivery==='eu' ? 'full_hint_eu' : 'full_hint')};
+  return {l: T(o.delivery==='eu'?'prepay_eu':'prepay'), h: T(o.delivery==='eu'?'prepay_hint_eu':'prepay_hint')};
+}
 function renderDone(){
   var res = lastOrder, tg = (state.contact||'@bbcbrand'), tgu = tg.replace('@','');
   $('#pBody').innerHTML =
     '<div class="ok-box"><div class="label">'+T('ok_lbl')+'</div><div class="num silver">№ '+esc(res.id)+'</div>'+
-    '<p class="desc">'+T('product')+' · '+cname(res.color).toLowerCase()+' · '+esc(priceText(state.products[res.color]))+'</p></div>'+
-    '<div><div class="label" style="margin-bottom:8px">'+T(res.delivery==='eu'?'prepay_eu':'prepay')+'</div><p class="note" style="margin:0 0 10px">'+T(res.delivery==='eu'?'prepay_hint_eu':'prepay_hint')+'</p><div class="pay">'+esc(res.payment || state.payment || '')+'</div></div>'+
+    '<p class="desc">'+T('product')+' · '+cname(res.color).toLowerCase()+' · '+(res.promo ? esc(res.price_txt||'')+(res.price_full_txt ? ' <s>'+esc(res.price_full_txt)+'</s>' : '')+' · −'+res.discount+'% '+esc(res.promo) : esc(priceText(state.products[res.color])))+'</p></div>'+
+    (res.preorder ? '<div class="prefull"><b>'+T('pre_first_t')+'</b><span>'+T('pre_first_s')+'</span></div>' : '')+
+    '<div><div class="label" style="margin-bottom:8px">'+payHead(res).l+'</div><p class="note" style="margin:0 0 10px">'+payHead(res).h+'</p>'+cardHTML(false)+'</div>'+
     '<p class="note">'+T(res.token ? 'after_pay_up' : 'after_pay_html').replace('{tg}','<a href="https://t.me/'+esc(tgu)+'" target="_blank" rel="noopener">'+esc(tg)+'</a>')+'</p>'+
     (res.demo ? '<p class="note">'+T('demo_note')+'</p>' : '')+
-    (res.token ? uploadHTML() + '<p class="note">'+T('done_track')+'</p>' : '<a class="btn btn-silver" href="https://t.me/'+esc(tgu)+'" target="_blank" rel="noopener">'+T('send_screen')+'</a>');
+    (res.token ? uploadHTML(res.pay_mode==='full' ? T('up_lbl_full') : '') + '<p class="note">'+T('done_track')+'</p>' : '<a class="btn btn-silver" href="https://t.me/'+esc(tgu)+'" target="_blank" rel="noopener">'+T('send_screen')+'</a>');
   if(res.token) bindUpload($('#pBody .upl'), {id:res.id, t:res.token}, function(){ refreshTrack(true); });
 }
+function syncCard(j){ if(j && 'card' in j && state) state.card = j.card; }
 function submitOrder(e){
   e.preventDefault();
   var f = e.target, err = $('#ferr'), bad = [];
   var data = {color: current, delivery: dlv};
   ['last_name','first_name','phone','country','city','np','zip','address','telegram','comment'].forEach(function(n){ data[n] = (f.elements[n].value||'').trim(); });
+  data.promo = (f.elements.promo.value||'').trim().toUpperCase();
   f.querySelectorAll('input').forEach(function(i){ i.classList.remove('err'); });
   var need = dlv === 'eu' ? ['last_name','first_name','country','city','zip','address'] : ['last_name','first_name','city','np'];
   need.forEach(function(n){ if(data[n].length < 2 && !((n==='np' || n==='zip') && data[n].length)) bad.push(n); });
@@ -973,8 +1040,8 @@ function submitOrder(e){
   fetch(API + '/order', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data)})
     .then(function(r){ return r.json().then(function(j){ return {ok:r.ok, j:j}; }); })
     .then(function(x){
-      if(!x.ok){ err.textContent = x.j.error || T('err_fail'); sb.disabled=false; sb.textContent=T('submit'); if(x.j.state){ state = x.j.state; renderGrid(); } return; }
-      done(x.j);
+      if(!x.ok){ if(x.j.promo_error){ var pm = $('#promoMsg'); pm.className = 'pmsg bad'; pm.textContent = x.j.error; } err.textContent = x.j.error || T('err_fail'); sb.disabled=false; sb.textContent=T('submit'); if(x.j.state){ state = x.j.state; renderGrid(); } return; }
+      syncCard(x.j); done(x.j);
     })
     .catch(function(){ err.textContent = T('err_net'); sb.disabled=false; sb.textContent=T('submit'); });
 }
@@ -1005,22 +1072,30 @@ function fmtD(ms){ try{ return new Date(ms).toLocaleString(lang==='en'?'en-GB':'
 function step(cls, title, sub){ return '<li class="'+cls+'"><span class="ic">'+(cls==='done'?IC_OK:cls==='err'?IC_X:'')+'</span><span class="tx"><b>'+title+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</span></li>'; }
 function renderTrack(){
   var a = getOrders(), box = $('#tList');
-  box.innerHTML = a.map(function(x){
+  var got = a.map(function(x){ return trackCache[x.id]; }).filter(function(o){ return o && !o.missing; });
+  var paid = got.filter(function(o){ return o.status !== 'cancel' && (o.pay === 'ok' || o.status === 'paid' || o.status === 'sent'); }).length;
+  var promoUsed = got.filter(function(o){ return o.promo && o.status !== 'cancel'; }).length;
+  var head = '<div class="hist"><div class="hs"><span>'+T('h_orders')+'</span><b>'+a.length+'</b></div><div class="hs"><span>'+T('h_paid')+'</span><b>'+paid+'</b></div><div class="hs"><span>'+T('h_promo')+'</span><b>'+promoUsed+'</b></div></div>'+
+    '<p class="pinfo">'+(paid ? T('promo_ready') : T('promo_after')).replace('{c}','<b class="mono">BBC15</b>')+'</p>';
+  box.innerHTML = head + a.map(function(x){
     var o = trackCache[x.id];
     if(!o) return '<div class="ocard"><p class="note" style="margin:0">'+T('trk_loading')+'</p></div>';
     if(o.missing) return '<div class="ocard"><b>№ '+esc(x.id)+'</b><p class="note" style="margin:0">'+T('st_missing')+'</p></div>';
     var sent = o.status === 'sent', pay = o.pay, ok = pay === 'ok' || sent;
-    var h = '<div class="ocard" data-id="'+esc(o.id)+'"><div class="top"><img src="img/'+esc(o.color)+'-sm.jpg?v=3" alt=""><div><b>№ '+esc(o.id)+'</b><p class="note">'+T('product')+' · '+cname(o.color).toLowerCase()+' · '+esc(o.price_txt||'')+' · '+(o.delivery==='eu'?'🇪🇺':'🇺🇦')+'</p></div></div>';
+    var h = '<div class="ocard" data-id="'+esc(o.id)+'"><div class="top"><img src="img/'+esc(o.color)+'-sm.jpg?v=3" alt=""><div><b>№ '+esc(o.id)+'</b><p class="note">'+T('product')+' · '+cname(o.color).toLowerCase()+' · '+esc(o.price_txt||'')+(o.price_full_txt ? ' <s>'+esc(o.price_full_txt)+'</s>' : '')+' · '+(o.delivery==='eu'?'🇪🇺':'🇺🇦')+'</p>'+(o.promo ? '<span class="ptag">−'+o.discount+'% · '+esc(o.promo)+'</span> ' : '')+(o.preorder ? '<span class="ptag">🕓 '+T('pre_tag')+'</span>' : '')+'</div></div>';
     if(o.status === 'cancel') return h + '<div class="cancelled">'+T('st_cancel')+'</div></div>';
     h += '<ol class="tl">' + step('done', T('st_created'), fmtD(o.created));
     if(ok) h += step('done', T('st_ok'), o.paid_at ? fmtD(o.paid_at) : '');
     else if(pay === 'bad') h += step('err', T('st_bad'), T('st_bad_s'));
     else if(pay === 'review') h += step('cur', T('st_review'), T('st_review_s'));
-    else h += step('cur', T('st_wait'), T('st_wait_s'));
+    else h += step('cur', T(o.pay_mode==='full'?'st_wait_full':'st_wait'), T(o.pay_mode==='full'?'st_wait_full_s':'st_wait_s'));
     h += step(sent ? 'done' : ok ? 'cur' : '', T('st_pack'), ok && !sent ? T('st_pack_s') : '');
     h += step(sent ? 'done' : '', T('st_sent'), sent && o.ttn ? T('st_sent_s')+': '+esc(o.ttn)+' · <a href="https://novaposhta.ua/tracking/?cargo_number='+encodeURIComponent(o.ttn)+'" target="_blank" rel="noopener">'+T('track_np')+' →</a>' : '');
     h += '</ol>';
-    if(o.status === 'new' && (pay == null || pay === 'bad')) h += uploadHTML();
+    if(!sent){
+      if(!ok) h += '<div class="pwrap"><div class="label">'+payHead(o).l+'</div>'+cardHTML(true)+'</div>';
+      h += uploadHTML(ok ? T('up_more') : pay === 'review' ? T('up_again') : T(o.pay_mode==='full' ? 'up_lbl_full' : 'up_lbl'));
+    }
     return h + '</div>';
   }).join('');
   box.querySelectorAll('.ocard .upl').forEach(function(u){
@@ -1028,9 +1103,9 @@ function renderTrack(){
     if(ord) bindUpload(u, ord, function(o){ if(o) trackCache[o.id] = o; setTimeout(renderTrack, 1600); });
   });
 }
-function uploadHTML(){
+function uploadHTML(lbl){
   var tg = (state && state.contact) || '@bbcbrand';
-  return '<div class="upl"><div class="label">'+T('up_lbl')+'</div>'+
+  return '<div class="upl"><div class="label">'+(lbl || T('up_lbl'))+'</div>'+
     '<label class="pick"><input type="file" accept="image/*,application/pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.5 12.6 21a5.5 5.5 0 0 1-7.8-7.8l9-9a3.7 3.7 0 0 1 5.2 5.2l-9 9a1.8 1.8 0 0 1-2.6-2.6l8.3-8.3"/></svg><span class="pt">'+T('up_pick')+'</span></label>'+
     '<div class="prev" hidden></div><button class="btn btn-silver send" type="button" hidden>'+T('up_send')+'</button>'+
     '<div class="msg" role="status"></div>'+

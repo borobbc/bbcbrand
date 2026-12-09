@@ -69,7 +69,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #d6d7
 </head>
 <body>
 <div class="page">
-  <header><a class="brand" href="/">BBC BRAND</a><button class="btn ghost sm" id="logout" type="button" hidden>Выйти</button></header>
+  <header><a class="brand" href="/">BBC BRAND</a><div style="display:flex;gap:8px"><a class="btn ghost sm" href="/stats">📊 Аналитика</a><button class="btn ghost sm" id="logout" type="button" hidden>Выйти</button></div></header>
 
   <section id="login" hidden>
     <h1>NFC-метки</h1>
@@ -89,6 +89,8 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #d6d7
     <form class="panel" id="newForm">
       <span class="label">Новая метка</span>
       <div class="seg" id="newColor" role="group" aria-label="Цвет"></div>
+      <span class="label" style="margin-top:14px">Тариф холдера</span>
+      <div class="seg" id="newTier" role="group" aria-label="Тариф"></div>
       <div class="grid" style="margin-top:14px">
         <div><label class="label" for="newN">Номер</label><input id="newN" inputmode="numeric" placeholder="авто"><div class="hint">Пусто — следующий по порядку. Можно любой, например 100000.</div></div>
         <div><label class="label" for="newNote">Подпись</label><input id="newNote" maxlength="60" placeholder="например, for: svoars"><div class="hint">Любой текст — покажется под номером на странице проверки. Можно оставить пустым.</div></div>
@@ -109,6 +111,8 @@ const $ = (s, r = document) => r.querySelector(s);
 const COLORS = { black: ['Чёрный', '#141414'], white: ['Белый', '#f3f1ee'], navy: ['Тёмно-синий', '#1f2a48'], red: ['Бордовый', '#8e0b0b'] };
 const ORDER = ['black', 'white', 'navy'];
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const TIERS = { '': 'Без тарифа', standard: 'STANDARD', mentor: 'MENTOR', elite: 'ELITE' };
+let newTier = '';
 let secret = '', data = null, newColor = 'black', editing = null, confirmDel = null, fresh = null;
 try { secret = localStorage.getItem('bbc_adm') || ''; } catch (e) {}
 
@@ -130,7 +134,10 @@ function show(which) { $('#login').hidden = which !== 'login'; $('#app').hidden 
 function segHTML(active, attr) {
   return ORDER.map((k) => '<button type="button" ' + attr + '="' + k + '" aria-pressed="' + (k === active) + '"><span class="dot" style="background:' + COLORS[k][1] + '"></span>' + COLORS[k][0] + '</button>').join('');
 }
-function renderNew() { $('#newColor').innerHTML = segHTML(newColor, 'data-nc'); }
+function tierHTML(active, attr) {
+  return Object.keys(TIERS).map((k) => '<button type="button" ' + attr + '="' + k + '" aria-pressed="' + (k === (active || '')) + '"' + (k ? ' style="font-family:ui-monospace,Menlo,monospace;letter-spacing:.08em"' : '') + '>' + TIERS[k] + '</button>').join('');
+}
+function renderNew() { $('#newColor').innerHTML = segHTML(newColor, 'data-nc'); $('#newTier').innerHTML = tierHTML(newTier, 'data-nt'); }
 
 function render() {
   if (!data) return;
@@ -143,7 +150,7 @@ function render() {
   $('#list').innerHTML = items.map((t) => {
     const c = COLORS[t.color] || ['?', '#555'];
     let h = '<article class="tag' + (t.code === fresh ? ' fresh' : '') + '" data-code="' + esc(t.code) + '"><div class="top"><span class="n">№ ' + esc(pad(t.n, T.total)) + '</span><div class="meta">' +
-      '<div><span class="dot" style="background:' + c[1] + ';vertical-align:-1px;margin-right:6px"></span>' + c[0] + ' · <span class="code">' + esc(fcode(t.code)) + '</span></div>' +
+      '<div><span class="dot" style="background:' + c[1] + ';vertical-align:-1px;margin-right:6px"></span>' + c[0] + (t.tier ? ' · <b class="code">' + esc(TIERS[t.tier] || t.tier) + '</b>' : '') + ' · <span class="code">' + esc(fcode(t.code)) + '</span></div>' +
       (t.note ? '<div class="for">' + esc(t.note) + '</div>' : '') +
       '<div>' + (t.first_scan ? '👁 ' + esc(fmt(t.first_scan)) + ' · проверок ' + (t.scans || 0) : 'ещё не сканировали') + '</div></div></div>';
     if (t.code === fresh) h += '<div class="link">' + esc(link(t.code)) + '</div>';
@@ -151,6 +158,7 @@ function render() {
       h += '<div class="edit"><div><label class="label" for="eN">Номер</label><input id="eN" inputmode="numeric" value="' + esc(t.n) + '"></div>' +
         '<div><label class="label" for="eNote">Подпись</label><input id="eNote" maxlength="60" value="' + esc(t.note || '') + '" placeholder="пусто — без подписи"></div>' +
         '<div class="seg">' + segHTML(t.color, 'data-ec') + '</div>' +
+        '<div class="seg">' + tierHTML(t.tier, 'data-et') + '</div>' +
         '<div class="row"><button class="btn main sm" type="button" data-a="save" style="width:auto">Сохранить</button><button class="btn ghost sm" type="button" data-a="cancel">Отмена</button></div>' +
         '<div class="err" id="eErr" style="grid-column:1/-1"></div></div>';
     } else if (confirmDel === t.code) {
@@ -178,12 +186,13 @@ $('#loginForm').addEventListener('submit', async (ev) => {
   catch (e) { $('#loginErr').textContent = e.message; }
 });
 $('#logout').addEventListener('click', () => { try { localStorage.removeItem('bbc_adm'); } catch (e) {} secret = ''; data = null; $('#secret').value = ''; show('login'); });
+$('#newTier').addEventListener('click', (e) => { const b = e.target.closest('[data-nt]'); if (b) { newTier = b.dataset.nt; renderNew(); } });
 $('#newColor').addEventListener('click', (e) => { const b = e.target.closest('[data-nc]'); if (b) { newColor = b.dataset.nc; renderNew(); } });
 $('#newForm').addEventListener('submit', async (ev) => {
   ev.preventDefault(); const btn = $('#newBtn'); $('#newErr').textContent = ''; btn.disabled = true;
   const n = $('#newN').value.replace(/\D/g, ''), note = $('#newNote').value.trim();
   try {
-    const r = await api('tag_new', { color: newColor, note, ...(n ? { n } : {}) });
+    const r = await api('tag_new', { color: newColor, tier: newTier, note, ...(n ? { n } : {}) });
     data = r; fresh = r.tag.code; editing = confirmDel = null; $('#newN').value = ''; $('#newNote').value = ''; $('#q').value = '';
     render(); toast('Метка № ' + pad(r.tag.n, r.tags.total) + ' создана');
     try { await navigator.clipboard.writeText(link(r.tag.code)); toast('Создана, ссылка скопирована'); } catch (e) {}
@@ -206,6 +215,8 @@ document.addEventListener('click', async (e) => {
   const code = card.dataset.code, t = data.tags.items.find((x) => x.code === code);
   const ec = e.target.closest('[data-ec]');
   if (ec) { card.querySelectorAll('[data-ec]').forEach((b) => b.setAttribute('aria-pressed', String(b === ec))); return; }
+  const et = e.target.closest('[data-et]');
+  if (et) { card.querySelectorAll('[data-et]').forEach((b) => b.setAttribute('aria-pressed', String(b === et))); return; }
   const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return;
   try {
     if (a === 'copy') { try { await navigator.clipboard.writeText(link(code)); toast('Ссылка скопирована'); } catch (x) { fresh = code; render(); toast('Скопируй ссылку вручную'); } }
@@ -221,6 +232,8 @@ document.addEventListener('click', async (e) => {
       if (Number(n) !== t.n) data = await api('tag_num', { code, n });
       if (note !== (t.note || '')) data = await api('tag_note', { code, note });
       if (color !== t.color) data = await api('tag_color', { code, color });
+      const tierSel = card.querySelector('[data-et][aria-pressed="true"]'); const tier = tierSel ? tierSel.dataset.et : (t.tier || '');
+      if (tier !== (t.tier || '')) data = await api('tag_tier', { code, tier });
       editing = null; render(); toast('Сохранено');
     }
   } catch (x) { const er = $('#eErr'); if (er && editing) er.textContent = x.message; else toast(x.message); }

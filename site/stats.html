@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0a0a0a">
+<title>Аналитика — BBC BRAND</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0a;--bg2:#111213;--card:#161718;--line:#232527;--text:#f2f2f3;--muted:#9a9ca0;--dim:#66686c;--ok:#6fd38b;--bad:#ff6b6b;
+--silver:linear-gradient(180deg,#f4f4f5 0%,#bfc1c4 55%,#e7e8ea 100%);--mono:ui-monospace,SFMono-Regular,Menlo,monospace}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Montserrat,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.page{max-width:1080px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 18px calc(40px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
+.brand{font-weight:800;letter-spacing:.2em;font-size:13px;color:var(--text);text-decoration:none}
+.hl{display:flex;gap:8px}
+h1{margin:0;font-size:clamp(28px,6vw,40px);font-weight:800;line-height:1.05}
+.sub{color:var(--muted);font-size:13px;margin:6px 0 0}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.seg{display:flex;gap:4px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:4px}
+.seg button{border:0;background:transparent;color:var(--muted);font:inherit;font-weight:700;font-size:12.5px;padding:8px 12px;border-radius:9px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:#232426;color:var(--text)}
+.btn{min-height:40px;border-radius:11px;border:1px solid var(--line);background:transparent;color:var(--text);font:inherit;font-weight:800;font-size:11px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;padding:0 14px;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.btn.main{background:var(--silver);color:#0b0b0c;border:0;width:100%;min-height:48px}
+.panel{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:18px}
+.label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:0 0 6px;display:block}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:12px}
+@media(max-width:860px){.kpis{grid-template-columns:1fr 1fr}}
+.kpi .v{font-size:clamp(22px,4vw,30px);font-weight:800;font-variant-numeric:tabular-nums;line-height:1.15}
+.kpi .d{font-size:12px;font-weight:700;margin-top:4px;color:var(--muted)}
+.d.up{color:var(--ok)}.d.down{color:var(--bad)}
+.kpi svg{display:block;width:100%;height:34px;margin-top:10px}
+.row{display:grid;grid-template-columns:1.6fr 1fr;gap:12px;margin-bottom:12px}
+@media(max-width:860px){.row{grid-template-columns:1fr}}
+.chead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}.seg button{white-space:nowrap}
+#last{min-width:520px}td.mono{white-space:nowrap}
+.big{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
+#chart{width:100%;height:260px;display:block}
+.tip{position:absolute;pointer-events:none;background:#f2f2f3;color:#0b0b0c;border-radius:10px;padding:7px 10px;font-size:12px;font-weight:700;white-space:nowrap;transform:translate(-50%,-110%);opacity:0;transition:opacity .12s}
+.cwrap{position:relative}
+.prod{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.prod:first-of-type{border-top:0}
+.prod img{width:52px;height:52px;border-radius:12px;object-fit:cover;background:#1b1c1e}
+.prod b{display:block;font-size:14px}
+.prod small{color:var(--muted);font-size:12px}
+.bar{height:6px;border-radius:6px;background:#202123;margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--silver);border-radius:6px}
+.rev{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.best{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;border:1px solid #d6d7d9;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:2px}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:12px}
+@media(max-width:860px){.mini{grid-template-columns:1fr}}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:13.5px}
+.kv:first-of-type{border-top:0}.kv span{color:var(--muted)}.kv b{font-variant-numeric:tabular-nums}
+.stack{display:flex;height:10px;border-radius:8px;overflow:hidden;background:#202123;margin:12px 0 8px}
+.stack i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--muted)}.legend em{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;vertical-align:0}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:0 8px 8px}
+td{padding:10px 8px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+td.r,th.r{text-align:right}
+.pill{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:3px 9px;border:1px solid var(--line);white-space:nowrap}
+.pill.paid{color:var(--ok);border-color:rgba(111,211,139,.35)}.pill.sent{color:#cfd2d6}.pill.cancel{color:var(--bad);border-color:rgba(255,107,107,.3)}.pill.new{color:#e9c46a;border-color:rgba(233,196,106,.3)}
+.scroll{overflow-x:auto}
+.login{max-width:420px;margin:12vh auto 0}
+input{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-size:16px;padding:0 14px;outline:none;margin-bottom:12px}
+.err{color:var(--bad);font-size:13px;min-height:18px;margin-top:10px}
+.empty{color:var(--muted);text-align:center;padding:26px 10px;font-size:13px}
+.mono{font-family:var(--mono)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #d6d7d9;outline-offset:2px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="page">
+  <header><a class="brand" href="/">BBC BRAND</a><div class="hl"><a class="btn" href="/admin">NFC-метки</a><button class="btn" id="logout" type="button" hidden>Выйти</button></div></header>
+
+  <section class="login panel" id="login" hidden>
+    <h1 style="font-size:28px;margin-bottom:6px">Аналитика</h1>
+    <p class="sub" style="margin-bottom:16px">Вход по ключу админки (тот же, что в боте).</p>
+    <form id="lf"><input id="secret" type="password" autocomplete="current-password" placeholder="Ключ" required><button class="btn main" type="submit">Войти</button></form>
+    <div class="err" id="lerr"></div>
+  </section>
+
+  <main id="app" hidden>
+    <div class="head">
+      <div><span class="label">Магазин · MagSafe-картхолдеры</span><h1>Аналитика</h1><p class="sub" id="upd"></p></div>
+      <div class="seg" id="range" role="group" aria-label="Период">
+        <button type="button" data-r="7">7 дней</button><button type="button" data-r="30" aria-pressed="true">30 дней</button><button type="button" data-r="90">90 дней</button><button type="button" data-r="0">Всё время</button>
+      </div>
+    </div>
+
+    <div class="kpis" id="kpis"></div>
+
+    <div class="row">
+      <div class="panel">
+        <div class="chead">
+          <div><span class="label" id="chTitle">Выручка по дням</span><div class="big" id="chTotal">—</div></div>
+          <div class="seg" id="mode" role="group" aria-label="Вид графика"><button type="button" data-m="day" aria-pressed="true">По дням</button><button type="button" data-m="cum">Как росло</button></div>
+        </div>
+        <div class="cwrap"><svg id="chart" viewBox="0 0 640 260" preserveAspectRatio="none" role="img" aria-label="График выручки"></svg><div class="tip" id="tip"></div></div>
+      </div>
+      <div class="panel">
+        <span class="label">Лучший товар</span>
+        <div id="prods"></div>
+      </div>
+    </div>
+
+    <div class="mini">
+      <div class="panel"><span class="label">Статусы заказов</span><div class="stack" id="stStack"></div><div class="legend" id="stLeg"></div><div id="stKv" style="margin-top:10px"></div></div>
+      <div class="panel"><span class="label">Предзаказ и промокод</span><div id="pp"></div></div>
+      <div class="panel"><span class="label">Доставка и NFC</span><div id="dl"></div></div>
+    </div>
+
+    <div class="row">
+      <div class="panel"><span class="label">Последние заказы</span><div class="scroll"><table id="last"></table></div></div>
+      <div class="panel"><span class="label">Топ городов</span><div id="cities"></div></div>
+    </div>
+  </main>
+</div>
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const CN = { black: 'Чёрный', white: 'Белый', navy: 'Тёмно-синий', red: 'Красный' };
+const ST = { new: 'Новый', paid: 'Оплачен', sent: 'Отправлен', cancel: 'Отменён' };
+const STC = { paid: '#6fd38b', sent: '#d6d7d9', new: '#e9c46a', cancel: '#ff6b6b' };
+const DAY = 86400000;
+let secret = '', D = null, range = 30, mode = 'day';
+try { secret = localStorage.getItem('bbc_adm') || ''; } catch (e) {}
+const money = (n) => '₴' + Math.round(n || 0).toLocaleString('ru-RU');
+const isPaid = (o) => o.status !== 'cancel' && (o.status === 'paid' || o.status === 'sent' || o.pay === 'ok');
+const dayKey = (t) => { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); };
+const fmtD = (t) => new Date(t).toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' });
+
+async function load() {
+  const r = await fetch('/api/admin', { method: 'POST', headers: { 'content-type': 'application/json', 'x-admin-secret': secret }, body: JSON.stringify({ action: 'stats' }) });
+  if (r.status === 403) { const e = new Error('Неверный ключ'); e.auth = true; throw e; }
+  const j = await r.json(); if (!r.ok) throw new Error(j.error || 'Ошибка'); return j;
+}
+function show(w) { $('#login').hidden = w !== 'login'; $('#app').hidden = w !== 'app'; $('#logout').hidden = w !== 'app'; }
+
+function period(from, to) {
+  const os = D.orders.filter((o) => o.created >= from && o.created < to);
+  const paid = os.filter(isPaid);
+  const rev = paid.reduce((a, o) => a + (o.price || 0), 0);
+  const live = os.filter((o) => o.status !== 'cancel');
+  return { os, paid, rev, live, aov: paid.length ? rev / paid.length : 0, rate: live.length ? paid.length / live.length : 0 };
+}
+function delta(a, b, pct) {
+  if (!b) return a ? '<div class="d up">▲ новое</div>' : '<div class="d">— без изменений</div>';
+  const x = pct ? (a - b) * 100 : (a - b) / b * 100;
+  const s = (x >= 0 ? '▲ ' : '▼ ') + Math.abs(x).toFixed(Math.abs(x) < 10 ? 1 : 0) + (pct ? ' п.п.' : '%');
+  return '<div class="d ' + (x >= 0 ? 'up' : 'down') + '">' + s + ' к прошлому периоду</div>';
+}
+function series(from, to, fn) {
+  const a = []; for (let d = new Date(dayKey(from)); d.getTime() < to; d.setDate(d.getDate() + 1)) a.push({ t: d.getTime(), v: 0 });
+  const idx = new Map(a.map((x, i) => [x.t, i]));
+  D.orders.forEach((o) => { if (o.created >= from && o.created < to) { const i = idx.get(dayKey(o.created)); if (i != null) a[i].v += fn(o); } });
+  return a;
+}
+function spark(vals) {
+  const m = Math.max(1, ...vals), n = vals.length;
+  const pts = vals.map((v, i) => (n === 1 ? 50 : i / (n - 1) * 100).toFixed(2) + ',' + (32 - v / m * 28).toFixed(2)).join(' ');
+  return '<svg viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true"><polyline points="' + pts + '" fill="none" stroke="#cfd1d4" stroke-width="1.6" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>';
+}
+function bounds() {
+  const now = D.now, first = D.orders.length ? Math.min(...D.orders.map((o) => o.created)) : now;
+  const from = range ? dayKey(now - (range - 1) * DAY) : dayKey(first);
+  const to = dayKey(now) + DAY; return { from, to, len: to - from };
+}
+function render() {
+  const { from, to, len } = bounds();
+  const cur = period(from, to), prev = range ? period(from - len, from) : null;
+  const rs = series(from, to, (o) => isPaid(o) ? (o.price || 0) : 0), cs = series(from, to, (o) => o.status !== 'cancel' ? 1 : 0);
+  const k = [
+    ['Выручка', money(cur.rev), prev ? delta(cur.rev, prev.rev) : '<div class="d">за всё время</div>', rs.map((x) => x.v)],
+    ['Заказы', cur.live.length, prev ? delta(cur.live.length, prev.live.length) : '<div class="d">без отменённых</div>', cs.map((x) => x.v)],
+    ['Средний чек', money(cur.aov), prev ? delta(cur.aov, prev.aov) : '<div class="d">по оплаченным</div>', rs.map((x, i) => cs[i].v ? x.v / cs[i].v : 0)],
+    ['Оплачено', Math.round(cur.rate * 100) + '%', prev ? delta(cur.rate, prev.rate, true) : '<div class="d">' + cur.paid.length + ' из ' + cur.live.length + '</div>', series(from, to, (o) => isPaid(o) ? 1 : 0).map((x) => x.v)],
+  ];
+  $('#kpis').innerHTML = k.map((x) => '<div class="panel kpi"><span class="label">' + x[0] + '</span><div class="v">' + x[1] + '</div>' + x[2] + spark(x[3]) + '</div>').join('');
+  chart(rs);
+  // products
+  const by = {}; Object.keys(CN).forEach((c) => by[c] = { u: 0, r: 0 });
+  cur.paid.forEach((o) => { (by[o.color] = by[o.color] || { u: 0, r: 0 }); by[o.color].u++; by[o.color].r += o.price || 0; });
+  const list = Object.entries(by).filter(([c, v]) => v.u || (D.products[c])).sort((a, b) => b[1].r - a[1].r || b[1].u - a[1].u);
+  const max = Math.max(1, ...list.map((x) => x[1].r));
+  $('#prods').innerHTML = list.length ? list.map(([c, v], i) => '<div class="prod"><img src="/img/' + c + '-sm.jpg?v=3" alt="" onerror="this.style.visibility=\'hidden\'"><div><b>' + esc(CN[c] || c) + (i === 0 && v.r ? '<span class="best">топ</span>' : '') + '</b><small>' + v.u + ' шт. · ' + (cur.rev ? Math.round(v.r / cur.rev * 100) : 0) + '% выручки</small><div class="bar"><i style="width:' + (v.r / max * 100).toFixed(1) + '%"></i></div></div><div class="rev">' + money(v.r) + '</div></div>').join('') : '<div class="empty">Пока нет продаж</div>';
+  // statuses
+  const sc = { new: 0, paid: 0, sent: 0, cancel: 0 }; cur.os.forEach((o) => { sc[o.status] = (sc[o.status] || 0) + 1; });
+  const tot = Math.max(1, cur.os.length);
+  $('#stStack').innerHTML = Object.keys(sc).map((s) => '<i style="width:' + (sc[s] / tot * 100) + '%;background:' + STC[s] + '"></i>').join('');
+  $('#stLeg').innerHTML = Object.keys(sc).map((s) => '<span><em style="background:' + STC[s] + '"></em>' + ST[s] + ' · ' + sc[s] + '</span>').join('');
+  const wait = cur.os.filter((o) => o.status === 'new').reduce((a, o) => a + (o.price || 0), 0);
+  $('#stKv').innerHTML = kv('Ждут оплаты', money(wait)) + kv('Скринов оплаты', cur.os.reduce((a, o) => a + (o.receipts || 0), 0));
+  // preorder + promo
+  const pre = cur.live.filter((o) => o.preorder), preP = pre.filter(isPaid);
+  const pr = cur.live.filter((o) => o.promo), prP = pr.filter(isPaid);
+  const disc = prP.reduce((a, o) => a + (o.price_full ? o.price_full - (o.price || 0) : 0), 0);
+  $('#pp').innerHTML = kv('Предзаказов', pre.length) + kv('Оплачено полностью', preP.length + ' · ' + money(preP.reduce((a, o) => a + (o.price || 0), 0))) + kv('Заказов с BBC15', pr.length) + kv('Выручка с промо', money(prP.reduce((a, o) => a + (o.price || 0), 0))) + kv('Скидок выдано', money(disc));
+  const ua = cur.live.filter((o) => o.delivery !== 'eu').length, eu = cur.live.length - ua;
+  $('#dl').innerHTML = kv('🇺🇦 Украина', ua) + kv('🇪🇺 Европа', eu) + kv('NFC-меток выдано', D.tags.total) + kv('Проверили оригинал', D.tags.checked) + kv('Всего сканов', D.tags.scans);
+  // last orders
+  const last = D.orders.slice().sort((a, b) => b.created - a.created).slice(0, 8);
+  $('#last').innerHTML = last.length ? '<tr><th>Заказ</th><th>Дата</th><th>Товар</th><th>Статус</th><th class="r">Сумма</th></tr>' + last.map((o) => '<tr><td class="mono">' + esc(o.id) + '</td><td>' + fmtD(o.created) + '</td><td>' + esc(CN[o.color] || o.color) + (o.preorder ? ' · 🕓' : '') + (o.promo ? ' · ' + esc(o.promo) : '') + '</td><td><span class="pill ' + esc(o.status) + '">' + (ST[o.status] || esc(o.status)) + '</span></td><td class="r">' + (o.price ? money(o.price) : '—') + '</td></tr>').join('') : '<tr><td class="empty">Заказов пока нет</td></tr>';
+  // cities
+  const cm = {}; cur.live.forEach((o) => { const c = (o.city || '—').trim() || '—'; cm[c] = (cm[c] || 0) + 1; });
+  const ct = Object.entries(cm).sort((a, b) => b[1] - a[1]).slice(0, 7), cmax = Math.max(1, ...ct.map((x) => x[1]));
+  $('#cities').innerHTML = ct.length ? ct.map(([c, n]) => '<div class="kv" style="display:block"><div style="display:flex;justify-content:space-between"><span style="color:var(--text)">' + esc(c) + '</span><b>' + n + '</b></div><div class="bar"><i style="width:' + (n / cmax * 100) + '%"></i></div></div>').join('') : '<div class="empty">Нет данных</div>';
+  $('#upd').textContent = 'Обновлено ' + new Date(D.now).toLocaleString('ru-RU', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) + ' · выручка считается по оплаченным заказам';
+}
+const kv = (a, b) => '<div class="kv"><span>' + a + '</span><b>' + b + '</b></div>';
+function chart(rs) {
+  let pts = rs.map((x) => ({ t: x.t, v: x.v }));
+  if (mode === 'cum') { let s = 0; pts = pts.map((p) => ({ t: p.t, v: (s += p.v) })); }
+  const total = rs.reduce((a, x) => a + x.v, 0);
+  $('#chTitle').textContent = mode === 'cum' ? 'Как росла выручка' : 'Выручка по дням';
+  $('#chTotal').textContent = money(total);
+  const Wd = 640, Hd = 260, pl = 8, pr = 8, pt = 14, pb = 26, n = pts.length;
+  const m = Math.max(1, ...pts.map((p) => p.v)) * 1.1;
+  const X = (i) => pl + (n === 1 ? (Wd - pl - pr) / 2 : i / (n - 1) * (Wd - pl - pr)), Y = (v) => pt + (1 - v / m) * (Hd - pt - pb);
+  let g = '';
+  for (let i = 0; i <= 3; i++) { const y = pt + i / 3 * (Hd - pt - pb); g += '<line x1="0" x2="' + Wd + '" y1="' + y + '" y2="' + y + '" stroke="#1f2123" stroke-width="1"/>'; }
+  const step = Math.max(1, Math.ceil(n / 6));
+  for (let i = Math.floor(step / 2); i < n; i += step) g += '<text x="' + X(i) + '" y="' + (Hd - 6) + '" fill="#66686c" font-size="11" text-anchor="middle" font-family="Montserrat">' + fmtD(pts[i].t) + '</text>';
+  if (mode === 'day') {
+    const bw = Math.max(2, (Wd - pl - pr) / n * 0.62);
+    g += pts.map((p, i) => '<rect x="' + (X(i) - bw / 2) + '" y="' + Y(p.v) + '" width="' + bw + '" height="' + Math.max(0, Hd - pb - Y(p.v)) + '" rx="' + Math.min(4, bw / 2) + '" fill="url(#sv)" data-i="' + i + '"/>').join('');
+  } else {
+    const line = pts.map((p, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(p.v).toFixed(1)).join(' ');
+    g += '<path d="' + line + ' L' + X(n - 1) + ' ' + (Hd - pb) + ' L' + X(0) + ' ' + (Hd - pb) + ' Z" fill="url(#ar)"/><path d="' + line + '" fill="none" stroke="#e9eaec" stroke-width="2.2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>';
+  }
+  $('#chart').innerHTML = '<defs><linearGradient id="sv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f4f5"/><stop offset="1" stop-color="#8f9195"/></linearGradient><linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9eaec" stop-opacity=".28"/><stop offset="1" stop-color="#e9eaec" stop-opacity="0"/></linearGradient></defs>' + g;
+  const svg = $('#chart'), tip = $('#tip');
+  svg.onmousemove = svg.ontouchstart = (e) => {
+    const r = svg.getBoundingClientRect(), cx = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
+    const i = Math.max(0, Math.min(n - 1, Math.round((cx / r.width * Wd - pl) / (Wd - pl - pr) * (n - 1))));
+    tip.style.left = (X(i) / Wd * r.width) + 'px'; tip.style.top = (Y(pts[i].v) / Hd * r.height) + 'px';
+    tip.textContent = fmtD(pts[i].t) + ' · ' + money(pts[i].v); tip.style.opacity = 1;
+  };
+  svg.onmouseleave = () => { tip.style.opacity = 0; };
+}
+$('#range').addEventListener('click', (e) => { const b = e.target.closest('[data-r]'); if (!b) return; range = +b.dataset.r; $('#range').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); render(); });
+$('#mode').addEventListener('click', (e) => { const b = e.target.closest('[data-m]'); if (!b) return; mode = b.dataset.m; $('#mode').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); render(); });
+$('#lf').addEventListener('submit', async (e) => { e.preventDefault(); secret = $('#secret').value.trim(); await start(); });
+$('#logout').addEventListener('click', () => { try { localStorage.removeItem('bbc_adm'); } catch (e) {} secret = ''; show('login'); });
+async function start() {
+  if (!secret) { show('login'); return; }
+  try { D = await load(); try { localStorage.setItem('bbc_adm', secret); } catch (e) {} show('app'); render(); }
+  catch (e) { if (e.auth) { try { localStorage.removeItem('bbc_adm'); } catch (x) {} show('login'); $('#lerr').textContent = 'Неверный ключ'; } else { show('login'); $('#lerr').textContent = e.message; } }
+}
+start();
+</script>
+</body>
+</html>

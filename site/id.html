@@ -142,10 +142,12 @@ h1 .silver{background:var(--silver);-webkit-background-clip:text;background-clip
       <div class="for" id="forLine" hidden><span id="forName"></span></div>
       <dl class="rows">
         <div class="row"><dt data-t="code">Код паспорта</dt><dd class="mono" id="code">—</dd></div>
+        <div class="row" id="tierRow" hidden><dt data-t="tier">Тариф</dt><dd class="mono" id="tier">—</dd></div>
         <div class="row"><dt data-t="color">Цвет</dt><dd id="color">—</dd></div>
         <div class="row"><dt data-t="first">Первая проверка</dt><dd id="first">—</dd></div>
         <div class="row"><dt data-t="scans">Проверок</dt><dd id="scans">—</dd></div>
       </dl>
+      <a class="btn ghost" id="tierLink" hidden style="margin-top:14px"><span data-t="about">Обзор холдера</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
   </div>
 
@@ -164,12 +166,12 @@ var I18N = {
   ru:{checking:'Проверяем…', ok_t:'Оригинал', ok_s:'Этот картхолдер прошёл проверку подлинности. NFC-метка зарегистрирована в базе BBC BRAND.',
       bad_t:'Метка не найдена', bad_s:'Такого кода нет в базе BBC BRAND. Возможно, это подделка — напиши нам в Telegram @bbcbrand.',
       err_t:'Нет связи', err_s:'Не удалось проверить метку. Проверь интернет и отсканируй ещё раз.',
-      drag:'Покрути модель', code:'Код паспорта', color:'Цвет', first:'Первая проверка', scans:'Проверок', shop:'Перейти в магазин',
+      drag:'Покрути модель', tier:'Тариф', about:'Обзор холдера', code:'Код паспорта', color:'Цвет', first:'Первая проверка', scans:'Проверок', shop:'Перейти в магазин',
       product:'MagSafe-картхолдер BIG BUCKS CLUB', now:'сейчас', black:'Чёрный', red:'Бордовый', white:'Белый', navy:'Тёмно-синий', title:'Проверка подлинности — BBC BRAND'},
   en:{checking:'Checking…', ok_t:'Authentic', ok_s:'This cardholder has passed the authenticity check. Its NFC tag is registered in the BBC BRAND database.',
       bad_t:'Tag not found', bad_s:'This code is not in the BBC BRAND database. It may be a fake — message us on Telegram @bbcbrand.',
       err_t:'No connection', err_s:'Could not verify the tag. Check your connection and scan again.',
-      drag:'Spin the model', code:'Passport code', color:'Colour', first:'First check', scans:'Checks', shop:'Go to the store',
+      drag:'Spin the model', tier:'Tier', about:'Cardholder overview', code:'Passport code', color:'Colour', first:'First check', scans:'Checks', shop:'Go to the store',
       product:'BIG BUCKS CLUB MagSafe cardholder', now:'just now', black:'Black', red:'Burgundy', white:'White', navy:'Navy', title:'Authenticity check — BBC BRAND'}
 };
 var SW = {black:'#141414', red:'#8e0b0b', white:'#f3f1ee', navy:'#1f2a48'};
@@ -199,6 +201,7 @@ function render(){
     $('#total').textContent = data.n <= data.total ? '/ ' + data.total : '';
     $('#forName').textContent = data.note || ''; $('#forLine').hidden = !data.note;
     $('#code').textContent = data.code;
+    if(data.tier){ $('#tierRow').hidden = false; $('#tier').textContent = data.tier.toUpperCase(); $('#name').textContent = T('product') + ' — ' + data.tier.toUpperCase(); }
     $('#color').innerHTML = '<span class="dot" style="background:'+SW[data.color]+'"></span>' + esc(T(data.color));
     $('#first').textContent = data.first_scan ? fmtDate(data.first_scan) : T('now');
     $('#scans').textContent = data.scans;
@@ -213,8 +216,8 @@ function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&
 
 /* 3D */
 var obj = $('#obj'), rx = -12, ry = -30, vx = 0, vy = 0.45, dragging = false, lastX = 0, lastY = 0, idle = 100;
-function setColor(k){
-  $('#tFront').src = '/img/' + k + '-front.jpg?v=3';
+function setColor(k, tier){
+  $('#tFront').src = tier ? '/img/tier-' + tier + '-front.jpg?v=1' : '/img/' + k + '-front.jpg?v=3';
   $('#tBack').src = '/img/' + k + '-back.jpg?v=3';
   document.querySelectorAll('#obj .edge').forEach(function(e){ e.style.background = 'linear-gradient(90deg,'+EDGE[k][1]+','+EDGE[k][0]+','+EDGE[k][1]+')'; });
 }
@@ -255,7 +258,7 @@ if(!code){ state = 'bad'; render(); }
 else fetch('/api/tag?c=' + encodeURIComponent(code) + (q.get('peek') === '1' ? '&peek=1' : ''), {cache:'no-store'})
   .then(function(r){ return r.json().then(function(j){ return [r.status, j]; }); })
   .then(function(res){
-    if(res[1] && res[1].ok){ data = res[1]; state = 'ok'; setColor(data.color); $('#body').classList.remove('hide'); requestAnimationFrame(frame); }
+    if(res[1] && res[1].ok){ data = res[1]; state = 'ok'; setColor(data.color, data.tier); $('#body').classList.remove('hide'); requestAnimationFrame(frame); }
     else state = res[0] === 404 || res[0] === 400 ? 'bad' : 'err';
     render();
   })

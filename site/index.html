@@ -6,7 +6,7 @@
 <title>BBC BRAND — магазин</title>
 <meta name="description" content="BBC BRAND — MagSafe-картхолдеры BIG BUCKS CLUB: чёрный, белый, тёмно-синий. NFC-проверка на оригинал, доставка по Украине и Европе.">
 <meta name="theme-color" content="#0a0a0a">
-<link rel="icon" href="img/logo.png">
+<link rel="icon" href="img/bbc.jpg">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/img/icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -350,16 +350,1312 @@ html[data-theme="light"] .logo-b{background:#0b0b0c}
 [data-lang]{display:none}
 html[lang="ru"] [data-lang="ru"],html[lang="en"] [data-lang="en"]{display:block}
 
+#studio{
+  color:#f3f4f7;isolation:isolate;overflow:hidden;position:relative;padding:0;
+  background:radial-gradient(ellipse 43% 66% at 74% 46%,#53555c 0%,#27292e 39%,#111215 68%,transparent 100%),#07080a;
+}
+#studio:before,#studio:after{
+  content:"";position:absolute;pointer-events:none;z-index:-1;
+  border-radius:50%;width:136%;height:140%;left:9%;top:-105%;transform:rotate(-24deg);
+  box-shadow:0 1px 1px #ffffff30,0 8px 30px #ffffff12,0 30px 90px #ffffff08,inset 0 -15px 55px #ffffff0d;
+}
+#studio:after{top:70%;left:8%;transform:rotate(-18deg)}
+.showroom{
+  position:relative;display:grid;grid-template-columns:42% 58%;grid-template-rows:1fr auto 1fr;
+  min-height:clamp(660px,calc(100svh - 66px),930px);padding-block:54px;
+}
+.intro{align-self:end}
+.micro,#heroDropLabel{font:500 11px/1.4 system-ui;letter-spacing:.21em;text-transform:uppercase;color:#b8bbc4}
+#finish{font:normal clamp(64px,7.6vw,109px)/.94 Georgia,serif;letter-spacing:-.069em;margin:22px 0 26px}
+#finish em{display:block;font-weight:400;color:#c2c5cd}
+#tones,.tools,#features,.purchase,#reserve{display:flex;align-items:center}
+#tones{gap:10px}
+#tones button{padding:4px;background:none;border:1px solid transparent;border-radius:50%}
+#tones button[aria-pressed=true]{border-color:white}
+#tones span{display:block;width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#ffffff36,transparent 70%),var(--tone);border:1px solid #ffffff3d}
+#orbit{grid-column:2;grid-row:1/4;position:relative;min-width:0}
+#space{position:absolute;inset:0;touch-action:pan-y;cursor:grab;user-select:none}
+#space:active{cursor:grabbing}
+#space canvas{width:100%;height:100%;display:block}
+#still{position:absolute;width:48%;top:50%;left:50%;border-radius:13% / 9%;transform:translate(-50%,-50%) rotate(9deg);box-shadow:0 22px 60px #0009}
+.tools{position:absolute;bottom:3%;left:50%;transform:translateX(-50%);gap:8px}
+.tools button,#features button{background:#11121788;color:#c6c9d0;border:1px solid #ffffff30;border-radius:40px;padding:10px 16px;font:500 13px system-ui;white-space:nowrap}
+.tools button[aria-pressed=true],#features button[aria-pressed=true],#features button:hover{color:white;background:#ffffff20;border-color:#ffffff99}
+#details{margin:32px 0 16px}
+#features{gap:7px;flex-wrap:wrap}
+#story{font:400 16px/1.55 system-ui;max-width:380px;min-height:3.1em;margin:16px 0;color:#c0c3ca}
+.purchase{align-self:start;flex-direction:column;align-items:flex-start;gap:14px}
+#reserve{width:min(100%,390px);gap:14px;justify-content:space-between;border:none;border-radius:50px;color:#101115;background:linear-gradient(116deg,#fff,#c4c8d1);padding:18px 24px;font:600 16px system-ui;min-height:56px}
+#reserve:hover{background:white}
+#reserve b{white-space:nowrap}
+#heroDrop{background:none;padding:0;border:0;margin:0;gap:10px}
+#heroDropT{font:500 13px monospace;color:#fff}
+#heroDropLabel{letter-spacing:.09em}
+header .nav-links .tg-btn,.btn{border-radius:40px!important}
+#catalog h2,#nfc h2,#pTitle{font-family:Georgia,serif;font-weight:400;letter-spacing:-.045em}
+#catalog .prod{border-radius:22px}
+#catalog .ph img{transition:transform .5s}
+#catalog .prod:hover img{transform:scale(1.04)}
+@media(max-width:800px){
+  #studio{background:radial-gradient(ellipse 73% 40% at 50% 41%,#51545c,#202126 52%,transparent),#07080a}
+  .showroom{display:flex;flex-direction:column;min-height:0;padding:24px 18px 28px;align-items:stretch;max-width:550px}
+  .intro{align-self:stretch;text-align:center}
+  #finish{font-size:clamp(40px,11vw,60px);margin:10px 0 12px}
+  #finish em{display:inline}
+  #tones,#features{justify-content:center}
+  #tones span{width:21px;height:21px}
+  #orbit{height:clamp(245px,40svh,490px)}
+  .tools{left:auto;right:0;bottom:6%;transform:none;flex-direction:column}
+  .tools button{font-size:12px;padding:9px}
+  #details{margin:10px 0 0;text-align:center}
+  #features{gap:5px}
+  #features button{padding:10px clamp(7px,2.5vw,14px);font-size:12px}
+  #story{margin:12px auto 17px;font-size:14px}
+  .purchase{align-items:center;width:100%}
+  #reserve{width:100%;font-size:15px}
+  .nav{gap:4px}
+  .nav-links{gap:0}
+  header .nav-links button,header .nav-links a{padding:8px}
+}
+@media(max-width:390px){.brand-name{font-size:11px}.brand{gap:5px}.nav.wrap{padding-inline:10px}}
+@media(min-width:801px){
+  .showroom{grid-template-rows:auto auto auto;align-content:center;padding-block:32px}
+  #orbit{position:absolute;inset:0;grid-column:2;grid-row:1/4;min-height:450px}
+  #details,.purchase,.intro{grid-column:1}
+  #details{margin-top:25px}
+  #orbit .tools{bottom:0}
+  #space{bottom:40px}
+  #finish{font-size:clamp(62px,min(7.6vw,12svh),112px)}
+}
+#modelDialog{grid-area:1/1;width:100%;height:100%;min-width:0;min-height:0;touch-action:none}
+#modelDialog canvas{display:block;width:100%;height:100%}
+.stage{grid-template-columns:100%;grid-template-rows:100%}
+.f-back:after{
+  content:"";position:absolute;left:36.5%;top:19.4%;width:27%;height:26%;
+  border-radius:50% / 33%;background:radial-gradient(ellipse 71% 50%,#fffdf6 62%,#e3dfd5 98%,transparent 100%);
+  box-shadow:inset 0 2px 5px #0005;
+}
+
+#still[hidden]{display:none}#still.enlarged{width:72%}
+/* From Uiverse.io by AatreyuShau - https://uiverse.io/AatreyuShau/brown-baboon-8
+MIT License, Copyright (c) AatreyuShau (Rusty) */
+.sketch {
+  text-align: center;
+  transition: 0.3s ease-in-out;
+  cursor: pointer;
+  background-color: transparent;
+  filter: url(#handDrawnNoise);
+  display: inline-flex;
+  align-items: center;
+  user-select: none;
+  font-family: "Courier New", monospace;
+  font-size: 1.5rem;
+  font-weight: bold;
+  padding: 1em;
+  border-width: 0px;
+  border-radius: 2rem;
+  box-shadow: #33333366 4px 4px 0 1px;
+  animation: bbc-idle 1s infinite ease-in-out;
+}
+
+.sketch-highlight {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  fill: var(--ink-stroke);
+  stroke: var(--ink-stroke);
+  stroke-width: 10;
+  stroke-linecap: round;
+  pointer-events: none;
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  transition: stroke-dashoffset 0.5s ease-in-out;
+}
+
+@keyframes bbc-idle {
+  0% {
+    filter: url(#handDrawnNoise);
+  }
+  50% {
+    rotate: 2.5deg;
+    filter: url(#handDrawnNoise2);
+  }
+  100% {
+    filter: url(#handDrawnNoise);
+  }
+}
+
+.sketch-cosm {
+  fill: #33333366;
+  transition: 0.3s ease-out;
+  scale: 0.5;
+  position: absolute;
+  translate: calc(-100% + 24px) 1.5rem;
+}
+
+.sketch:hover {
+  font-weight: bold;
+  border-width: 0px;
+  border-radius: 2rem;
+}
+
+.sketch:hover {
+  font-weight: bold;
+  border-width: 0px;
+  border-radius: 2rem;
+  rotate: -2.5deg;
+  animation: bbc-hover 2.5s infinite ease-in-out;
+}
+
+.sketch:hover .sketch-highlight {
+  stroke-dashoffset: 0;
+}
+
+.sketch:active .sketch-highlight {
+  stroke-dashoffset: 1000;
+  animation:
+    bbc-highlight 5s infinite,
+    bbc-col 0.5s forwards;
+  stroke: var(--ink-stroke);
+}
+
+@keyframes bbc-col {
+  0% {
+    stroke: var(--ink-stroke);
+  }
+  100% {
+    stroke: var(--ink-press);
+  }
+}
+
+@keyframes bbc-highlight {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  25% {
+    stroke-dashoffset: 1000;
+  }
+  50% {
+    stroke-dashoffset: 1000;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes bbc-hover {
+  0% {
+    rotate: 0deg;
+    filter: url(#handDrawnNoise);
+    translate: 0 0px;
+  }
+  25% {
+    rotate: -1deg;
+    filter: url(#handDrawnNoise2);
+    translate: 0 -2px;
+  }
+  50% {
+    rotate: 0deg;
+    filter: url(#handDrawnNoise);
+    translate: 0 2px;
+  }
+  75% {
+    rotate: -1deg;
+    filter: url(#handDrawnNoise2);
+    translate: 0 -2px;
+  }
+  100% {
+    rotate: 0deg;
+    filter: url(#handDrawnNoise);
+    translate: 0 0px;
+  }
+}
+
+.sketch:hover .sketch-cosm {
+  rotate: -15deg;
+  translate: calc(-100% + 22px) 1.9rem;
+}
+
+.sketch:active .sketch-cosm {
+  fill: #333333f1;
+  rotate: -135deg;
+  translate: calc(-100% + 55px) 1.6rem;
+  animation: none;
+}
+
+.sketch:active {
+  font-weight: bold;
+  border-width: 0px;
+  border-radius: 2rem;
+  box-shadow: inset #333333f1 4px 4px 0 1px;
+  rotate: -2.5deg;
+  animation: bbc-active 1s infinite ease-in-out;
+}
+
+@keyframes bbc-active {
+  0% {
+    filter: url(#handDrawnNoiset);
+    translate: 0 -1px;
+  }
+  25% {
+    rotate: -3deg;
+  }
+  50% {
+    filter: url(#handDrawnNoiset2);
+    translate: 0 1px;
+  }
+  66% {
+    rotate: 1.5deg;
+  }
+  100% {
+    filter: url(#handDrawnNoiset);
+    translate: 0 -1px;
+  }
+}
+
+/* From Uiverse.io by andrew-manzyk - https://uiverse.io/andrew-manzyk/unlucky-mouse-21
+MIT License, Copyright (c) andrew-manzyk (Andrew Manzyk) */
+.loadingStrip {
+  --main-size: 4em;
+  --text-color: #ffffff;
+  --shine-color: #ffffff40;
+  --shadow-color: #aaaaaa;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  user-select: none;
+  position: relative;
+  font-size: var(--main-size);
+  font-weight: 900;
+  text-transform: uppercase;
+  color: var(--text-color);
+  width: 7.3em;
+  height: 1em;
+  filter: drop-shadow(0 0 0.05em var(--shine-color));
+}
+
+.loadingStrip .text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  position: absolute;
+}
+
+.loadingStrip .text:nth-child(1) {
+  clip-path: polygon(0% 0%, 11.11% 0%, 11.11% 100%, 0% 100%);
+  font-size: calc(var(--main-size) / 20);
+  margin-left: -2.1em;
+  opacity: 0.6;
+}
+
+.loadingStrip .text:nth-child(2) {
+  clip-path: polygon(11.11% 0%, 22.22% 0%, 22.22% 100%, 11.11% 100%);
+  font-size: calc(var(--main-size) / 16);
+  margin-left: -0.98em;
+  opacity: 0.7;
+}
+
+.loadingStrip .text:nth-child(3) {
+  clip-path: polygon(22.22% 0%, 33.33% 0%, 33.33% 100%, 22.22% 100%);
+  font-size: calc(var(--main-size) / 13);
+  margin-left: -0.33em;
+  opacity: 0.8;
+}
+
+.loadingStrip .text:nth-child(4) {
+  clip-path: polygon(33.33% 0%, 44.44% 0%, 44.44% 100%, 33.33% 100%);
+  font-size: calc(var(--main-size) / 11);
+  margin-left: -0.05em;
+  opacity: 0.9;
+}
+
+.loadingStrip .text:nth-child(5) {
+  clip-path: polygon(44.44% 0%, 55.55% 0%, 55.55% 100%, 44.44% 100%);
+  font-size: calc(var(--main-size) / 10);
+  margin-left: 0em;
+  opacity: 1;
+}
+
+.loadingStrip .text:nth-child(6) {
+  clip-path: polygon(55.55% 0%, 66.66% 0%, 66.66% 100%, 55.55% 100%);
+  font-size: calc(var(--main-size) / 11);
+  margin-left: 0.05em;
+  opacity: 0.9;
+}
+
+.loadingStrip .text:nth-child(7) {
+  clip-path: polygon(66.66% 0%, 77.77% 0%, 77.77% 100%, 66.66% 100%);
+  font-size: calc(var(--main-size) / 13);
+  margin-left: 0.33em;
+  opacity: 0.8;
+}
+
+.loadingStrip .text:nth-child(8) {
+  clip-path: polygon(77.77% 0%, 88.88% 0%, 88.88% 100%, 77.77% 100%);
+  font-size: calc(var(--main-size) / 16);
+  margin-left: 0.98em;
+  opacity: 0.7;
+}
+
+.loadingStrip .text:nth-child(9) {
+  clip-path: polygon(88.88% 0%, 100% 0%, 100% 100%, 88.88% 100%);
+  font-size: calc(var(--main-size) / 20);
+  margin-left: 2.1em;
+  opacity: 0.6;
+}
+
+.loadingStrip .text span {
+  animation:
+    bbc-scrolling 2s cubic-bezier(0.1, 0.6, 0.9, 0.4) infinite,
+    bbc-shadow 2s cubic-bezier(0.1, 0.6, 0.9, 0.4) infinite;
+}
+
+.loadingStrip .text:nth-child(1) span {
+  background: linear-gradient(
+    to right,
+    var(--text-color) 4%,
+    var(--shadow-color) 7%
+  );
+  background-size: 200% auto;
+  background-clip: text;
+  color: transparent;
+}
+
+.loadingStrip .text:nth-child(2) span {
+  background: linear-gradient(
+    to right,
+    var(--text-color) 9%,
+    var(--shadow-color) 13%
+  );
+  background-size: 200% auto;
+  background-clip: text;
+  color: transparent;
+}
+
+.loadingStrip .text:nth-child(3) span {
+  background: linear-gradient(
+    to right,
+    var(--text-color) 15%,
+    var(--shadow-color) 18%
+  );
+  background-size: 200% auto;
+  background-clip: text;
+  color: transparent;
+}
+
+.loadingStrip .text:nth-child(4) span {
+  background: linear-gradient(
+    to right,
+    var(--text-color) 20%,
+    var(--shadow-color) 23%
+  );
+  background-size: 200% auto;
+  background-clip: text;
+  color: transparent;
+}
+
+.loadingStrip .text:nth-child(6) span {
+  background: linear-gradient(
+    to right,
+    var(--shadow-color) 29%,
+    var(--text-color) 32%
+  );
+  background-size: 200% auto;
+  background-clip: text;
+  color: transparent;
+}
+
+.loadingStrip .text:nth-child(7) span {
+  background: linear-gradient(
+    to right,
+    var(--shadow-color) 34%,
+    var(--text-color) 37%
+  );
+  background-size: 200% auto;
+  background-clip: text;
+  color: transparent;
+}
+
+.loadingStrip .text:nth-child(8) span {
+  background: linear-gradient(
+    to right,
+    var(--shadow-color) 39%,
+    var(--text-color) 42%
+  );
+  background-size: 200% auto;
+  background-clip: text;
+  color: transparent;
+}
+
+.loadingStrip .text:nth-child(9) span {
+  background: linear-gradient(
+    to right,
+    var(--shadow-color) 45%,
+    var(--text-color) 48%
+  );
+  background-size: 200% auto;
+  background-clip: text;
+  color: transparent;
+}
+
+.loadingStrip .line {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  height: 0.05em;
+  width: calc(var(--main-size) / 2);
+  margin-top: 0.9em;
+  border-radius: 0.05em;
+}
+
+.loadingStrip .line::before {
+  content: "";
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  background-color: var(--text-color);
+  opacity: 0.3;
+}
+
+.loadingStrip .line::after {
+  content: "";
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  background-color: var(--text-color);
+  border-radius: 0.05em;
+  transform: translateX(-90%);
+  animation: bbc-wobble 2s cubic-bezier(0.5, 0.8, 0.5, 0.2) infinite;
+}
+
+@keyframes bbc-wobble {
+  0% {
+    transform: translateX(-90%);
+  }
+  50% {
+    transform: translateX(90%);
+  }
+  100% {
+    transform: translateX(-90%);
+  }
+}
+
+@keyframes bbc-scrolling {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes bbc-shadow {
+  0% {
+    background-position: -98% 0;
+  }
+  100% {
+    background-position: 102% 0;
+  }
+}
+
+/* From Uiverse.io by elijahgummer - https://uiverse.io/elijahgummer/young-horse-7
+MIT License, Copyright (c) elijahgummer (Elijah W Gummer) */
+.voteStars {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.voteStars > input {
+  position: absolute;
+  appearance: none;
+}
+
+.voteStars > label {
+  cursor: pointer;
+  font-size: 30px;
+  position: relative;
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.voteStars > label > svg {
+  fill: transparent; stroke: white; stroke-width: 32px; overflow: visible;
+  transition: fill 0.3s ease;
+}
+
+.voteStars > label::before,
+.voteStars > label::after {
+  content: "";
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background-color: #fff;
+  border-radius: 50%;
+  opacity: 0;
+  transform: scale(0);
+  transition:
+    transform 0.4s ease,
+    opacity 0.4s ease;
+  animation: bbc-particle-explosion 1s ease-out;
+}
+
+.voteStars > label::before {
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%) scale(0);
+}
+
+.voteStars > label::after {
+  bottom: -15px;
+  left: 50%;
+  transform: translateX(-50%) scale(0);
+}
+
+.voteStars > label:hover::before,
+.voteStars > label:hover::after {
+  opacity: 1;
+  transform: translateX(-50%) scale(1.5);
+}
+
+.voteStars > label:hover {
+  transform: scale(1.2);
+  animation: bbc-pulse 0.6s infinite alternate;
+}
+
+.voteStars > label:hover > svg {
+  fill: #fff;
+  filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.9));
+  animation: bbc-shimmer 1s ease infinite alternate;
+}
+
+.voteStars > input:checked + label > svg {
+  fill: #fff;
+  filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.9));
+  animation: bbc-pulse 0.8s infinite alternate;
+}
+
+.voteStars > label:has(~ input:checked) > svg,
+.voteStars > input:checked + label > svg {
+  fill: #fff;
+}
+
+@keyframes bbc-pulse {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes bbc-particle-explosion {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+}
+
+@keyframes bbc-shimmer {
+  0% {
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.5));
+  }
+  100% {
+    filter: drop-shadow(0 0 20px rgba(255, 255, 255, 1));
+  }
+}
+
+.voteStars > input:checked + label:hover,
+.voteStars > input:checked + label:hover ~ label {
+  fill: #fff;
+}
+
+.voteStars > label:hover,
+.voteStars > label:hover ~ label {
+  fill: #fff;
+}
+
+.voteStars label:has(~ input:checked) svg {
+  fill: #fff;
+}
+
+/* From Uiverse.io by 3bdel3ziz-T - https://uiverse.io/3bdel3ziz-T/lucky-bullfrog-15
+MIT License, Copyright (c) 3bdel3ziz-T (3bdel3zizT) */
+#dock {
+  --dock-active: #fff;
+  --col-dark: #000;
+  --col-darkGray: #fff;
+  --col-gray: #aeaeae;
+
+  width: fit-content;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  background-color: var(--col-dark);
+  border-radius: 30px;
+}
+.dockItem {
+  padding: 8px 18px;
+  transition: all 200ms;
+  display: inline-block;
+}
+
+.dockItem input[type="radio"] {
+  position:absolute;opacity:0;width:1px;height:1px;
+}
+.dockItem > svg {
+  transition: all 200ms;
+  fill: var(--col-gray);
+  width: 14px;
+}
+.dockItem:hover:not(:has(input:checked)) > svg {
+  fill: #fff;
+  opacity: 0.6;
+}
+.dockItem::before {
+  content: "";
+  display: block;
+  width: 0%;
+  height: 2px;
+  border-radius: 5px;
+  position: relative;
+  left: 50%;
+  top: 20px;
+  background: var(--dock-active);
+  transition: all 200ms;
+}
+.dockItem > svg {
+  transition: 300ms;
+  fill: var(--col-darkGray);
+  margin-top: 0;
+}
+.dockItem:has(input:checked) > svg {
+  fill: var(--dock-active);
+  scale: 1.2;
+  margin-top: -5px;
+}
+
+.dockItem:has(input:checked)::before {
+  width: 100%;
+  left: 0;
+  top: 25px;
+}
+
+/* From Uiverse.io by dvir_hamo13497 - https://uiverse.io/dvir_hamo13497/green-ape-69
+MIT License, Copyright (c) SmookyDev (SMOOKY DEV), dvir_hamo13497 (Dvir ben hamo) */
+
+/* From Uiverse.io by 0xnihilism - https://uiverse.io/0xnihilism/silly-quail-9
+MIT License, Copyright (c) 0xnihilism (0xNihilist ) */
+.inkField{position:relative;width:100%;min-width:0;max-width:270px}
+#oForm .inkField{max-width:none}
+.inkField .inkInput{
+  box-sizing:border-box;width:100%;height:60px;min-width:0;padding:12px 22px 12px 12px;
+  font:18px "Courier New",monospace;color:#000;background:#fff;border:4px solid #000;
+  border-radius:0;outline:none;transition:all .3s ease;box-shadow:8px 8px 0 #000;
+}
+.inkField .inkInput::placeholder{color:#888;font-weight:400;letter-spacing:0}
+.inkField .inkInput:hover{transform:translate(-4px,-4px);box-shadow:12px 12px 0 #000}
+.inkField .inkInput:valid{animation:inkTyping 2s steps(30,end)}
+.inkField .inkInput:focus{background:#010101;color:white;border-color:#d6d9dd;animation:inkShake .5s ease-in-out}
+.inkField .inkInput:focus::placeholder{color:#fff}
+.inkField .inkInput:not(:placeholder-shown){animation:inkGlitch 1s linear infinite;font-weight:bold;letter-spacing:1px;text-shadow:0 0 0 black}
+.inkField:after{content:"|";pointer-events:none;position:absolute;right:10px;top:50%;transform:translateY(-50%);color:black;animation:inkBlink .7s step-end infinite}
+.inkField:focus-within:after{color:white}
+.inkField .inkInput.err{border-color:var(--bad)}
+.inkField textarea.inkInput{height:86px}
+@keyframes inkTyping{from{width:0}to{width:100%}}
+@keyframes inkBlink{50%{opacity:0}}
+@keyframes inkShake{0%,100%{transform:none}25%,75%{transform:translateX(-5px) rotate(-5deg)}50%{transform:translateX(5px) rotate(5deg)}}
+@keyframes inkGlitch{0%,10%,27%,35%,50%,52%,60%,72%,80%,100%{transform:none;opacity:1}
+  7%{transform:skew(-.5deg,-.9deg);opacity:.75}30%{transform:skew(.8deg,-.1deg);opacity:.75}
+  55%{transform:skew(-1deg,.2deg);opacity:.75}75%{transform:skew(.4deg,1deg);opacity:.75}}
+#oForm .field{min-width:0;margin-bottom:19px}
+#oForm .promo{gap:15px;align-items:center}
+#oForm .promo .inkField{flex:1}
+#oForm .row{column-gap:18px}
+#introLoading{position:fixed;inset:0;z-index:300;background:#08090b;display:grid;place-items:center;transition:opacity .22s;pointer-events:all}
+#introLoading.leaving{opacity:0;pointer-events:none}
+#introLoading .loadingStrip{font-family:Arial,sans-serif;font-size:min(4em,13vw)}
+#reserve.sketch,.btn.sketch,#features .sketch,.tools .sketch,.seg .sketch{
+  position:relative;font-family:"Courier New",monospace;font-weight:bold;text-transform:none;
+  letter-spacing:0;isolation:isolate;overflow:visible;
+}
+#reserve.sketch,.btn.sketch{background:#fff;color:#171717;padding:15px 19px;font-size:16px;border:0}
+#reserve.sketch:hover,.btn.sketch:hover{background:#fff;color:#171717}
+.btn.btn-ghost.sketch{background:var(--bg2);color:var(--text);border:1px solid var(--line)}
+.sketch .sketch-highlight,.sketch .sketch-cosm{pointer-events:none;z-index:-1}
+.sketch .sketch-cosm{left:0;top:0;width:76px;height:76px;fill:#aaa8}
+.sketch .sketch-highlight{inset:0;width:100%;height:100%;max-width:none}
+.sketch[hidden]{display:none!important}
+#features .sketch,.tools .sketch,.seg .sketch{justify-content:center;font-size:14px}
+#features .sketch-cosm,.tools .sketch-cosm,.seg .sketch-cosm{width:35px;height:35px;left:-6px;top:-18px}
+#features .sketch:hover,.tools .sketch:hover{color:white}
+#features .sketch{padding:10px 12px}
+#dock{position:fixed;z-index:35;bottom:calc(14px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);border:1px solid #ffffff26;box-shadow:0 8px 30px #0007;padding:3px 10px}
+#dock .dockItem{height:47px;cursor:pointer;padding:10px 20px}
+#dock .dockItem svg{width:20px;height:22px}
+#dock .dockItem:has(:checked):before{top:29px}
+#dock .dockItem:focus-within,.voteStars input:focus-visible + label{outline:2px solid #fff;border-radius:8px}
+footer{padding-bottom:calc(105px + env(safe-area-inset-bottom))}
+body:has(.modal.open) #dock{display:none}
+#catalog{scroll-margin-top:68px}
+#studio{padding-bottom:65px}
+#catalogTools{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin:0 0 30px}
+#catalogTools button,#saveColor{border:1px solid #8887;color:inherit;background:transparent;padding:9px 14px;border-radius:25px;font-size:14px}
+#saveColor{font-size:22px;line-height:1;padding:6px 9px}
+#saveColor[aria-pressed=true],#onlySaved[aria-pressed=true]{color:#fff}
+#grid [hidden],#catalog [hidden]{display:none!important}
+.rateBar{display:flex;align-items:center;gap:14px;margin:16px 0 0}
+.voteStars{gap:7px}
+.voteStars>label{display:grid;place-items:center;font-size:25px;min-height:34px}
+.voteStars>input{width:1px;height:1px;opacity:0}
+.voteStars:has(label:hover) label svg{fill:transparent;filter:none;animation:none}
+.voteStars:has(label:hover) label:is(:hover,:has(~label:hover)) svg{fill:#fff;animation:bbc-shimmer 1s ease infinite alternate}
+#ratingCount{background:none;border:0;color:#ececec;text-decoration:underline;text-underline-offset:4px;padding:8px 0;font:14px system-ui}
+#voteStats{color:var(--text);background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:24px;width:min(360px,92vw)}
+#voteStats::backdrop{background:#000a;backdrop-filter:blur(8px)}
+#voteStats h3{margin:0 40px 12px 0}
+#voteRows div{display:grid;grid-template-columns:40px 1fr 35px;gap:12px;align-items:center;margin:8px 0}
+#voteRows progress{width:100%;accent-color:#fff}
+#voteRows strong{text-align:right}
+.payChoices{color:#151b27;background:#f8fafc;border:none;border-radius:9px;box-shadow:0 1px 4px #0002;display:flex;flex-direction:column;gap:8px;padding:12px;margin:18px 0;width:100%;min-width:0}
+.payChoices legend{float:left;font-weight:600;font-size:16px}
+.payChoices label{display:flex;justify-content:space-between;position:relative;align-items:center;cursor:pointer;border:1px solid transparent;border-radius:8px;padding:8px;transition:all .5s;overflow:hidden}
+.payChoices label:hover{background:#e2e8f0}
+.payChoices label:has(:checked){border-color:#000;background:#fff;color:#000}
+.payChoices span{position:relative;display:flex;align-items:center}
+.payChoices b{position:absolute;left:40px;white-space:nowrap;transform:translateY(-170%);opacity:0;transition:all .7s;font:600 15px system-ui}
+.payChoices label:first-of-type b,.payChoices label:last-of-type b{transform:translateY(170%)}
+.payChoices label:has(:checked) b{opacity:1;transform:translateY(0);transition-duration:.5s}
+.payChoices input{accent-color:#000;width:17px;height:17px}
+.payChoices small{font-size:12px;line-height:1.5;color:#475569}
+#oForm .check{margin-top:15px}
+@media(max-width:800px){
+  #orbit{height:clamp(215px,34svh,420px)}
+  .rateBar{justify-content:center;margin-top:6px}
+  #features .sketch{font-size:13px;padding:9px clamp(7px,2.5vw,15px)}
+  .showroom{padding-top:14px}
+  #story{margin:8px auto 13px}
+  #reserve.sketch{font-size:15px;padding:14px 16px}
+}
+@media(prefers-reduced-motion:reduce){
+  .inkField .inkInput,.inkField:after,.sketch,.voteStars *,.loadingStrip *{animation:none!important}
+}
+.payChoices label:has(:disabled){opacity:.4;cursor:not-allowed}
+.mono-action{padding:16px;border:1px solid var(--line);border-radius:16px}
+
+/* BBC monochrome */
+header .brand{width:88px;height:44px;overflow:hidden;justify-content:center}
+header .bbc-mark{width:148px;max-width:none;flex:none}
+html[data-theme="dark"] header{background:#000}
+html[data-theme="light"] header .bbc-mark{filter:invert(1)}
+@media(max-width:540px){
+  header .brand{width:70px;height:36px}
+  header .bbc-mark{width:117px}
+}
+.sketch{--ink-stroke:rgba(255,255,255,.32);--ink-press:rgba(255,255,255,.56)}
+#reserve.sketch,.btn.btn-silver.sketch,.seg .sketch[aria-pressed=true]{
+  --ink-stroke:rgba(0,0,0,.17);--ink-press:rgba(0,0,0,.32)
+}
+#saveColor,#saveColor[aria-pressed=true]{color:white}
+#onlySaved[aria-pressed=true]{background:#000;color:white}
+#dock .dockItem>svg{fill:white}
+#dock .dockItem:hover:not(:has(input:checked))>svg{opacity:1;transform:translateY(-2px)}
+#dock .dockItem:has(input:checked)>svg{filter:drop-shadow(0 0 6px #ffffff70)}
+#voteRows progress{accent-color:var(--text)}
+.voteStars input:checked+label>svg,.voteStars label:has(~input:checked)>svg{stroke:white;fill:white}
+
+.e-l,.e-r,.e-t,.e-b{scale:1}.f-front{transform:translateZ(3.35px)}.f-back{transform:rotateY(180deg) translateZ(3.35px)}.e-l,.e-r{width:6.7px}.e-l{left:-3.35px}.e-r{left:236.65px}.e-t,.e-b{height:6.7px}.e-t{top:-3.35px}.e-b{top:346.65px}/* From Uiverse.io by Mohammad-Rahme-576 - https://uiverse.io/Mohammad-Rahme-576/hard-starfish-64
+MIT License, Copyright (c) Mohammad-Rahme-576
+
+ */
+#shareProduct {
+  position: relative;
+  display: inline-block;
+  font-family: "Arial", sans-serif;
+  overflow: visible;
+}
+
+#shareProduct .button-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #373737, #030303);
+  color: white;
+  padding: 14px 28px;
+  border-radius: 50px;
+  cursor: pointer;
+  transition:
+    background 0.4s cubic-bezier(0.25, 0.8, 0.25, 1),
+    transform 0.3s ease,
+    box-shadow 0.4s ease;
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+  position: relative;
+  z-index: 10;
+  overflow: hidden;
+}
+
+#shareProduct .button-content::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    rgba(255,255,255,.05),
+    rgba(255,255,255,.15)
+  );
+  filter: blur(15px);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  z-index: -1;
+}
+
+#shareProduct .button-content::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.3) 0%,
+    rgba(255, 255, 255, 0) 70%
+  );
+  transform: scale(0);
+  transition: transform 0.6s ease-out;
+  z-index: -1;
+}
+
+#shareProduct .button-content:hover::before {
+  opacity: 1;
+}
+
+#shareProduct .button-content:hover::after {
+  transform: scale(1);
+}
+
+#shareProduct .button-content:hover {
+  background: linear-gradient(135deg, #030303, #373737);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+  transform: translateY(-4px) scale(1.03);
+}
+
+#shareProduct .button-content:active {
+  transform: translateY(-2px) scale(0.98);
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.15);
+}
+
+#shareProduct .text {
+  font-size: 18px;
+  font-weight: 600;
+  margin-right: 12px;
+  white-space: nowrap;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  transition: letter-spacing 0.3s ease;
+}
+
+#shareProduct .button-content:hover .text {
+  letter-spacing: 1px;
+}
+
+#shareProduct .share-icon {
+  fill: white;
+  transition:
+    transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55),
+    fill 0.3s ease;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.1));
+}
+
+#shareProduct .button-content:hover .share-icon {
+  transform: rotate(180deg) scale(1.1);
+  fill: #ffffff;
+}
+
+#shareProduct .tooltip-content {
+  position: absolute;
+  top: 102%;
+  left: 50%;
+  transform: translateX(-50%) scale(0.8);
+  background: white;
+  border-radius: 15px;
+  padding: 22px;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55),
+    transform 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55),
+    visibility 0.5s ease;
+  z-index: 100;
+  pointer-events: none;
+  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.9);
+}
+
+#shareProduct:is(:hover,.expanded) .tooltip-content {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) scale(1);
+  pointer-events: auto;
+}
+
+#shareProduct .social-icons {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+#shareProduct .social-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #f0f0f0;
+  transition:
+    transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55),
+    background 0.3s ease,
+    box-shadow 0.4s ease;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+#shareProduct .social-icon::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at center,
+    rgba(255, 255, 255, 0.8) 0%,
+    rgba(255, 255, 255, 0) 70%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+#shareProduct .social-icon:hover::before {
+  opacity: 1;
+}
+
+#shareProduct .social-icon svg {
+  width: 24px;
+  height: 24px;
+  fill: #333;
+  transition:
+    transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55),
+    fill 0.3s ease;
+  z-index: 1;
+}
+
+#shareProduct .social-icon:hover {
+  transform: translateY(-5px) scale(1.1);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+#shareProduct .social-icon:active {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+}
+
+#shareProduct .social-icon:hover svg {
+  transform: scale(1.2);
+  fill: white;
+}
+
+#shareProduct .copyLink svg{stroke:#111}#shareProduct .copyLink:hover svg{stroke:white}
+#catalog .prod,#catalog .ph{overflow:visible}
+#catalog .ph{display:grid;place-items:center;background:radial-gradient(ellipse at 50% 25%,#454549,#111113);border-radius:21px 21px 0 0}
+#catalog .ph img{width:69%;height:auto;aspect-ratio:600/876;object-fit:fill;border-radius:13% / 9%;box-shadow:0 16px 28px #0008;transition:transform .48s cubic-bezier(.2,.75,.2,1),box-shadow .48s}
+#catalog .prod .badge{z-index:2}
+#catalog .prod:is(:hover,:focus-visible,:active){z-index:1}
+#catalog .prod:is(:hover,:focus-visible,:active) .ph img{transform:perspective(800px) translateY(-12%) rotateX(6deg) rotateZ(-6deg) scale(1.17);box-shadow:10px 32px 34px #000a}
+#shareProduct{align-self:center;z-index:5}
+#shareProduct .button-content{border:1px solid #ffffff50;padding:11px 22px}
+#shareProduct .text{font-size:15px}
+#shareProduct .tooltip-content{top:100%;padding:10px;border:1px solid #fff4;background:#131313f5}
+#shareProduct .social-icons{gap:5px}
+#shareProduct .social-icon{width:38px;height:38px;border:none}
+#shareProduct .social-icon svg{width:19px;height:19px}
+#shareProduct .social-icon:hover{background:#222}
+#deliveryHome:not([hidden]){display:grid;justify-items:center;gap:9px;padding:24px 0 0}
+.pinDelivery{font:600 13px inherit;font-size:13px;border:1px solid var(--line);padding:10px 16px;border-radius:30px;background:var(--bg2);color:var(--text)}
+.pinDelivery:hover{color:#000;background:#fff}
+.parcel{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;text-align:left;width:208px;height:208px;padding:16px;border-radius:32px;background:#27272a;box-shadow:0 0 0 1px #ffffff15,inset 0 1px #ffffff12,0 16px 32px -12px #0007;color:#fff;font:500 13px/1.1 system-ui;border:1px solid #171717}
+.parcel:before,.parcel:after{content:"";position:absolute;top:0;z-index:-1}
+.parcel:before{inset-inline:0;height:62px;background:#3f3f46;border-bottom:2px solid #09090b}
+.parcel:after{right:10px;width:20px;height:112px;background:linear-gradient(#3f3f46,#3f3f46) center top/2px 64px no-repeat,#fff4;clip-path:polygon(0 0,100% 0,100% 100%,50% 91%,0 100%)}
+.parcel strong{font:400 20px/1.2 system-ui;letter-spacing:-.6px;margin-top:4px;max-width:153px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.parcel b{color:#fcd34d;margin-top:20px}
+.parcel i{position:relative;background:#71717a;width:calc(100% - 8px);height:2px;margin:22px 4px 0}
+.parcel i:before,.parcel i:after{content:"";position:absolute;top:-5px;width:12px;height:12px;border-radius:50%;background:#52525b;right:-6px}
+.parcel i:before{left:-6px;background:#fbbf24}
+.parcel em{position:relative;z-index:1;display:block;height:100%;width:0;background:#fbbf24;transition:width .7s cubic-bezier(.22,1,.36,1)}
+.parcel svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;width:16px;flex:none}
+.parcel em svg{position:absolute;right:-16px;top:-15px;background:#fbbf24;width:32px;padding:6px;border-radius:50%;color:#451a03}
+.parcel footer{display:flex;gap:6px;margin-top:auto;width:100%;align-items:flex-start;color:#a1a1aa;padding:0;border:0}
+.parcel footer div{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:white;font-size:15px;font-weight:600}
+.parcel small{display:block;margin-top:3px;color:#a1a1aa;font:400 13px system-ui}
+#tList .tl li{padding-bottom:20px;gap:15px}
+#tList .tl li .ic{position:relative;z-index:1;border:4px solid #71717a;background:var(--bg2);transition:all .12s ease var(--lag)}
+#tList .tl li.lit .ic{border-color:#22c55e;transform:scale(1.2);color:#22c55e}
+#tList .tl li.err .ic{color:var(--bad);border-color:var(--bad)}
+#tList .tl li.cur .ic:after{background:#22c55e}
+#tList .tl li:not(:last-child):before,#tList .tl li:not(:last-child):after{content:"";position:absolute;width:4px;left:10px;top:20px;bottom:-4px;background:#52525b;opacity:1}
+#tList .tl li:not(:last-child):after{background:#22c55e;transform-origin:top;transform:scaleY(0);transition:transform .15s ease-in-out calc(var(--lag) + 40ms)}
+#tList .tl li.linked:not(:last-child):after{transform:scaleY(1)}
+#tList .tl .tx b{font-size:15px;line-height:24px}
+#tList .tl .tx small{font-size:14px;line-height:1.5}
+#tList .tl time{font-size:13px}
+@media(prefers-reduced-motion:reduce){#tList .tl li *,#tList .tl li:after,#shareProduct *,#deliveryHome *,#catalog .prod .ph img{transition:none!important;animation:none!important}#catalog .prod:is(:hover,:active,:focus-visible) .ph img{transform:none}}
 </style>
 </head>
 <body>
+<div id="introLoading" role="status" aria-label="Loading"><div class="loadingStrip" aria-hidden="true">
+  <div class="text"><span>Loading</span></div>
+  <div class="text"><span>Loading</span></div>
+  <div class="text"><span>Loading</span></div>
+  <div class="text"><span>Loading</span></div>
+  <div class="text"><span>Loading</span></div>
+  <div class="text"><span>Loading</span></div>
+  <div class="text"><span>Loading</span></div>
+  <div class="text"><span>Loading</span></div>
+  <div class="text"><span>Loading</span></div>
+  <div class="line"></div>
+</div>
+</div>
+
+
+<svg style="position:absolute" aria-hidden="true" height="0" width="0">
+  <filter id="handDrawnNoise">
+    <feTurbulence
+      result="noise"
+      numOctaves="8"
+      baseFrequency="0.1"
+      type="fractalNoise"
+    ></feTurbulence>
+    <feDisplacementMap
+      yChannelSelector="G"
+      xChannelSelector="R"
+      scale="3"
+      in2="noise"
+      in="SourceGraphic"
+    ></feDisplacementMap>
+  </filter>
+  <filter id="handDrawnNoise2">
+    <feTurbulence
+      result="noise"
+      numOctaves="8"
+      baseFrequency="0.1"
+      seed="1010"
+      type="fractalNoise"
+    ></feTurbulence>
+    <feDisplacementMap
+      yChannelSelector="G"
+      xChannelSelector="R"
+      scale="3"
+      in2="noise"
+      in="SourceGraphic"
+    ></feDisplacementMap>
+  </filter>
+
+  <filter id="handDrawnNoiset">
+    <feTurbulence
+      result="noise"
+      numOctaves="8"
+      baseFrequency="0.1"
+      type="fractalNoise"
+    ></feTurbulence>
+    <feDisplacementMap
+      yChannelSelector="G"
+      xChannelSelector="R"
+      scale="6"
+      in2="noise"
+      in="SourceGraphic"
+    ></feDisplacementMap>
+  </filter>
+  <filter id="handDrawnNoiset2">
+    <feTurbulence
+      result="noise"
+      numOctaves="8"
+      baseFrequency="0.1"
+      seed="1010"
+      type="fractalNoise"
+    ></feTurbulence>
+    <feDisplacementMap
+      yChannelSelector="G"
+      xChannelSelector="R"
+      scale="6"
+      in2="noise"
+      in="SourceGraphic"
+    ></feDisplacementMap>
+  </filter>
+</svg>
+
+<template id="decoration">
+  <svg
+    class="sketch-cosm"
+    xmlns:xlink="http://www.w3.org/1999/xlink"
+    fill="#000000"
+    width="128"
+    height="128"
+    viewBox="0 0 256 256"
+    aria-hidden="true"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path
+      d="M243.07324,157.43945c-1.2334-1.47949-23.18847-27.34619-60.46972-41.05859-1.67579-17.97412-8.25293-34.36328-18.93653-46.87158C149.41309,52.8208,128.78027,44,104,44,54.51074,44,22.10059,88.57715,20.74512,90.4751a3.99987,3.99987,0,0,0,6.50781,4.65234C27.5625,94.6958,58.68359,52,104,52c22.36816,0,40.89648,7.85107,53.584,22.70508,8.915,10.437,14.65625,23.9541,16.65528,38.894A133.54185,133.54185,0,0,0,136,108c-25.10742,0-46.09473,6.48486-60.69434,18.75391-12.65234,10.63379-19.91015,25.39355-19.91015,40.49463a43.61545,43.61545,0,0,0,12.69336,31.21923C76.98438,207.3208,89.40234,212,104,212c23.98047,0,44.37305-9.4668,58.97461-27.37744,12.74512-15.6333,20.05566-37.145,20.05566-59.01953,0-.1128-.001-.22559-.001-.33838,33.62988,13.48486,53.62207,36.96631,53.89746,37.2959a4.00015,4.00015,0,0,0,6.14648-5.1211ZM104,204c-27.89746,0-40.60449-19.05078-40.60449-36.75146C63.39551,142.56592,86.11621,116,136,116a124.37834,124.37834,0,0,1,38.97266,6.32617q.05712,1.63038.05761,3.27686C175.03027,177.07129,139.29785,204,104,204Z"
+    ></path>
+  </svg>
+  <svg
+    class="sketch-highlight"
+    viewBox="0 0 144.75738 77.18431"
+    preserveAspectRatio="none"
+  >
+    <g transform="translate(-171.52826,-126.11624)">
+      <g
+        fill="none"
+        stroke-width="17"
+        stroke-linecap="round"
+        stroke-miterlimit="10"
+      >
+        <path
+          d="M180.02826,169.45123c0,0 12.65228,-25.55115 24.2441,-25.66863c6.39271,-0.06479 -5.89143,46.12943 4.90937,50.63857c10.22345,4.2681 24.14292,-52.38336 37.86455,-59.80493c3.31715,-1.79413 -5.35094,45.88889 -0.78872,58.34589c5.19371,14.18125 33.36934,-58.38221 36.43049,-56.91633c4.67078,2.23667 -0.06338,44.42744 5.22574,47.53647c6.04041,3.55065 19.87185,-20.77286 19.87185,-20.77286"
+        ></path>
+      </g>
+    </g>
+  </svg>
+  </template>
+<template id="paymentChoices"><fieldset class="payChoices"><legend></legend><label><span><svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="32"
+        height="32"
+        viewBox="0 0 32 32"
+        fill="currentColor"
+      >
+        <path
+          d="M32 13.333l-4.177 9.333h-1.292l1.552-3.266-2.75-6.068h1.359l1.99 4.651h0.026l1.927-4.651zM14.646 16.219v3.781h-1.313v-9.333h3.474c0.828-0.021 1.63 0.266 2.25 0.807 0.615 0.505 0.953 1.219 0.943 1.974 0.010 0.766-0.339 1.5-0.943 1.979-0.604 0.531-1.354 0.792-2.25 0.792zM14.641 11.818v3.255h2.198c0.484 0.016 0.958-0.161 1.297-0.479 0.339-0.302 0.526-0.714 0.526-1.141 0-0.432-0.188-0.844-0.526-1.141-0.349-0.333-0.818-0.51-1.297-0.495zM22.63 13.333c0.833 0 1.495 0.234 1.979 0.698s0.724 1.099 0.724 1.906v3.859h-1.083v-0.87h-0.047c-0.469 0.714-1.089 1.073-1.865 1.073-0.667 0-1.219-0.203-1.667-0.615-0.438-0.385-0.682-0.948-0.672-1.531 0-0.646 0.234-1.161 0.708-1.547 0.469-0.38 1.099-0.573 1.885-0.573 0.672 0 1.224 0.13 1.656 0.385v-0.271c0.005-0.396-0.167-0.776-0.464-1.042-0.297-0.276-0.688-0.432-1.094-0.427-0.63 0-1.13 0.276-1.5 0.828l-0.995-0.646c0.547-0.818 1.359-1.229 2.432-1.229zM21.167 17.88c-0.005 0.302 0.135 0.583 0.375 0.766 0.25 0.203 0.563 0.313 0.88 0.307 0.474 0 0.932-0.198 1.271-0.547 0.359-0.333 0.563-0.802 0.563-1.292-0.354-0.292-0.844-0.438-1.474-0.438-0.464 0-0.844 0.115-1.151 0.344-0.307 0.234-0.464 0.516-0.464 0.859zM5.443 10.667c1.344-0.016 2.646 0.479 3.641 1.391l-1.552 1.521c-0.568-0.526-1.318-0.813-2.089-0.797-1.385 0.005-2.609 0.891-3.057 2.198-0.229 0.661-0.229 1.38 0 2.042 0.448 1.307 1.672 2.193 3.057 2.198 0.734 0 1.365-0.182 1.854-0.505 0.568-0.375 0.964-0.958 1.083-1.625h-2.938v-2.052h5.13c0.063 0.359 0.094 0.719 0.094 1.083 0 1.625-0.594 3-1.62 3.927-0.901 0.813-2.135 1.286-3.604 1.286-2.047 0.010-3.922-1.125-4.865-2.938-0.771-1.505-0.771-3.286 0-4.792 0.943-1.813 2.818-2.948 4.859-2.938z"
+        ></path>
+      </svg><b>Google Pay</b></span><input type="radio" name="payment" value="google" aria-label="Google Pay"></label>
+<label><span><svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="32"
+        height="32"
+        viewBox="0 0 640 512"
+        fill="currentColor"
+      >
+        <path
+          d="M116.9 158.5c-7.5 8.9-19.5 15.9-31.5 14.9-1.5-12 4.4-24.8 11.3-32.6 7.5-9.1 20.6-15.6 31.3-16.1 1.2 12.4-3.7 24.7-11.1 33.8m10.9 17.2c-17.4-1-32.3 9.9-40.5 9.9-8.4 0-21-9.4-34.8-9.1-17.9.3-34.5 10.4-43.6 26.5-18.8 32.3-4.9 80 13.3 106.3 8.9 13 19.5 27.3 33.5 26.8 13.3-.5 18.5-8.6 34.5-8.6 16.1 0 20.8 8.6 34.8 8.4 14.5-.3 23.6-13 32.5-26 10.1-14.8 14.3-29.1 14.5-29.9-.3-.3-28-10.9-28.3-42.9-.3-26.8 21.9-39.5 22.9-40.3-12.5-18.6-32-20.6-38.8-21.1m100.4-36.2v194.9h30.3v-66.6h41.9c38.3 0 65.1-26.3 65.1-64.3s-26.4-64-64.1-64h-73.2zm30.3 25.5h34.9c26.3 0 41.3 14 41.3 38.6s-15 38.8-41.4 38.8h-34.8V165zm162.2 170.9c19 0 36.6-9.6 44.6-24.9h.6v23.4h28v-97c0-28.1-22.5-46.3-57.1-46.3-32.1 0-55.9 18.4-56.8 43.6h27.3c2.3-12 13.4-19.9 28.6-19.9 18.5 0 28.9 8.6 28.9 24.5v10.8l-37.8 2.3c-35.1 2.1-54.1 16.5-54.1 41.5.1 25.2 19.7 42 47.8 42zm8.2-23.1c-16.1 0-26.4-7.8-26.4-19.6 0-12.3 9.9-19.4 28.8-20.5l33.6-2.1v11c0 18.2-15.5 31.2-36 31.2zm102.5 74.6c29.5 0 43.4-11.3 55.5-45.4L640 193h-30.8l-35.6 115.1h-.6L537.4 193h-31.6L557 334.9l-2.8 8.6c-4.6 14.6-12.1 20.3-25.5 20.3-2.4 0-7-.3-8.9-.5v23.4c1.8.4 9.3.7 11.6.7z"
+        ></path>
+      </svg><b>Apple Pay</b></span><input type="radio" name="payment" value="apple" aria-label="Apple Pay"></label>
+<label><span><svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        width="32"
+        height="32"
+        fill="currentColor"
+      >
+        <g>
+          <path fill="none" d="M0 0h24v24H0z"></path>
+          <path
+            d="M22.222 15.768l-.225-1.125h-2.514l-.4 1.117-2.015.004a4199.19 4199.19 0 0 1 2.884-6.918c.164-.391.455-.59.884-.588.328.003.863.003 1.606.001L24 15.765l-1.778.003zm-2.173-2.666h1.62l-.605-2.82-1.015 2.82zM7.06 8.257l2.026.002-3.132 7.51-2.051-.002a950.849 950.849 0 0 1-1.528-5.956c-.1-.396-.298-.673-.679-.804C1.357 8.89.792 8.71 0 8.465V8.26h3.237c.56 0 .887.271.992.827.106.557.372 1.975.8 4.254L7.06 8.257zm4.81.002l-1.602 7.508-1.928-.002L9.94 8.257l1.93.002zm3.91-.139c.577 0 1.304.18 1.722.345l-.338 1.557c-.378-.152-1-.357-1.523-.35-.76.013-1.23.332-1.23.638 0 .498.816.749 1.656 1.293.959.62 1.085 1.177 1.073 1.782-.013 1.256-1.073 2.495-3.309 2.495-1.02-.015-1.388-.101-2.22-.396l.352-1.625c.847.355 1.206.468 1.93.468.663 0 1.232-.268 1.237-.735.004-.332-.2-.497-.944-.907-.744-.411-1.788-.98-1.774-2.122.017-1.462 1.402-2.443 3.369-2.443z"
+          ></path>
+        </g>
+      </svg><b>Карта</b></span><input type="radio" name="payment" value="visa" aria-label="Карта"></label>
+<small></small></fieldset></template>
+<nav id="dock">
+  <label title="home" for="home" class="dockItem">
+    <input id="home" name="page" type="radio" checked="" />
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 21 20"
+      height="20"
+      width="21"
+      class="dockIcon home"
+    >
+      <path
+        fill="inherit"
+        d="M18.9999 6.01002L12.4499 0.770018C11.1699 -0.249982 9.16988 -0.259982 7.89988 0.760018L1.34988 6.01002C0.409885 6.76002 -0.160115 8.26002 0.0398848 9.44002L1.29988 16.98C1.58988 18.67 3.15988 20 4.86988 20H15.4699C17.1599 20 18.7599 18.64 19.0499 16.97L20.3099 9.43002C20.4899 8.26002 19.9199 6.76002 18.9999 6.01002ZM10.9199 16C10.9199 16.41 10.5799 16.75 10.1699 16.75C9.75988 16.75 9.41988 16.41 9.41988 16V13C9.41988 12.59 9.75988 12.25 10.1699 12.25C10.5799 12.25 10.9199 12.59 10.9199 13V16Z"
+      ></path>
+    </svg>
+  </label>
+  <label title="cart" for="cart" class="dockItem">
+    <input id="cart" name="page" type="radio" />
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      fill="inherit"
+      viewBox="0 0 18 20"
+      height="20"
+      width="18"
+      class="dockIcon cart"
+    >
+      <path
+        fill="inherit"
+        d="M16.8035 6.96427C16.1335 6.22427 15.1235 5.79427 13.7235 5.64427V4.88427C13.7235 3.51427 13.1435 2.19427 12.1235 1.27427C11.6202 0.812823 11.025 0.462927 10.3771 0.247511C9.72909 0.032095 9.04292 -0.0439787 8.3635 0.0242742C5.9735 0.254274 3.9635 2.56427 3.9635 5.06427V5.64427C2.5635 5.79427 1.5535 6.22427 0.883496 6.96427C-0.0865043 8.04427 -0.0565042 9.48427 0.0534958 10.4843L0.753496 16.0543C0.963496 18.0043 1.7535 20.0043 6.0535 20.0043H11.6335C15.9335 20.0043 16.7235 18.0043 16.9335 16.0643L17.6335 10.4743C17.7435 9.48427 17.7635 8.04427 16.8035 6.96427ZM8.5035 1.41427C8.98813 1.36559 9.47758 1.41913 9.94023 1.57143C10.4029 1.72372 10.8284 1.97138 11.1894 2.29841C11.5503 2.62544 11.8387 3.02456 12.0357 3.46998C12.2328 3.91539 12.3343 4.39721 12.3335 4.88427V5.58427H5.3535V5.06427C5.3535 3.28427 6.8235 1.57427 8.5035 1.41427ZM5.2635 11.1543H5.2535C4.7035 11.1543 4.2535 10.7043 4.2535 10.1543C4.2535 9.60427 4.7035 9.15427 5.2535 9.15427C5.8135 9.15427 6.2635 9.60427 6.2635 10.1543C6.2635 10.7043 5.8135 11.1543 5.2635 11.1543ZM12.2635 11.1543H12.2535C11.7035 11.1543 11.2535 10.7043 11.2535 10.1543C11.2535 9.60427 11.7035 9.15427 12.2535 9.15427C12.8135 9.15427 13.2635 9.60427 13.2635 10.1543C13.2635 10.7043 12.8135 11.1543 12.2635 11.1543Z"
+      ></path>
+    </svg>
+  </label>
+  <label title="favorite" for="favorite" class="dockItem">
+    <input id="favorite" name="page" type="radio" />
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      fill="inherit"
+      viewBox="0 0 20 18"
+      height="18"
+      width="20"
+      class="dockIcon favorite"
+    >
+      <path
+        fill="inherit"
+        d="M14.44 0C12.63 0 11.01 0.88 10 2.23C9.48413 1.53881 8.81426 0.977391 8.04353 0.590295C7.27281 0.203198 6.42247 0.00108555 5.56 0C2.49 0 0 2.5 0 5.59C0 6.78 0.19 7.88 0.52 8.9C2.1 13.9 6.97 16.89 9.38 17.71C9.72 17.83 10.28 17.83 10.62 17.71C13.03 16.89 17.9 13.9 19.48 8.9C19.81 7.88 20 6.78 20 5.59C20 2.5 17.51 0 14.44 0Z"
+      ></path>
+    </svg>
+  </label>
+  <label title="notifications" for="notifications" class="dockItem">
+    <input id="notifications" name="page" type="radio" />
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      fill="inherit"
+      viewBox="0 0 16 20"
+      height="20"
+      width="16"
+      class="dockIcon history"
+    >
+      <path
+        fill="inherit"
+        d="M15.0294 12.4902L14.0294 10.8302C13.8194 10.4602 13.6294 9.76016 13.6294 9.35016V6.82016C13.6282 5.70419 13.3111 4.61137 12.7147 3.66813C12.1183 2.72489 11.267 1.96978 10.2594 1.49016C10.0022 1.0335 9.62709 0.654303 9.17324 0.392195C8.71939 0.130087 8.20347 -0.00530784 7.6794 0.000159243C6.5894 0.000159243 5.6094 0.590159 5.0894 1.52016C3.1394 2.49016 1.7894 4.50016 1.7894 6.82016V9.35016C1.7894 9.76016 1.5994 10.4602 1.3894 10.8202L0.379396 12.4902C-0.0206039 13.1602 -0.110604 13.9002 0.139396 14.5802C0.379396 15.2502 0.949396 15.7702 1.6894 16.0202C3.6294 16.6802 5.6694 17.0002 7.7094 17.0002C9.7494 17.0002 11.7894 16.6802 13.7294 16.0302C14.4294 15.8002 14.9694 15.2702 15.2294 14.5802C15.4894 13.8902 15.4194 13.1302 15.0294 12.4902ZM10.5194 18.0102C10.3091 18.5923 9.92467 19.0956 9.41835 19.4516C8.91203 19.8077 8.30837 19.9992 7.6894 20.0002C6.8994 20.0002 6.1194 19.6802 5.5694 19.1102C5.2494 18.8102 5.0094 18.4102 4.8694 18.0002C4.9994 18.0202 5.1294 18.0302 5.2694 18.0502C5.4994 18.0802 5.7394 18.1102 5.9794 18.1302C6.5494 18.1802 7.1294 18.2102 7.7094 18.2102C8.2794 18.2102 8.8494 18.1802 9.4094 18.1302C9.6194 18.1102 9.8294 18.1002 10.0294 18.0702L10.5194 18.0102Z"
+      ></path>
+    </svg>
+  </label>
+</nav>
+
+<dialog id="voteStats"><button type="button" class="x">×</button>
+<h3></h3><div id="voteRows"></div></dialog>
+<script>setTimeout(()=>document.getElementById("introLoading")?.remove(),6500)</script>
 
 <header>
   <div class="wrap nav">
     <a class="brand" href="#top" data-i18n-aria="aria_home" aria-label="BBC BRAND — на главную">
-      <span class="logo-b" aria-hidden="true"></span>
-      <span class="brand-name silver">BBC BRAND</span>
-    </a>
+      <img class="bbc-mark" src="img/bbc.jpg" alt="BBC"></a>
     <nav class="nav-links" data-i18n-aria="aria_menu" aria-label="Меню">
       <a class="hide-m" href="#catalog" data-i18n="nav_catalog">Каталог</a>
       <a class="hide-m" href="#nfc" data-i18n="nav_nfc">Проверка</a>
@@ -378,33 +1674,86 @@ html[lang="ru"] [data-lang="ru"],html[lang="en"] [data-lang="en"]{display:block}
 </header>
 
 <main id="top">
-  <section class="hero" style="padding:0">
-    <div class="wrap hero-grid">
-      <div>
-        <span class="eyebrow"><i></i><span data-i18n="hero_eyebrow">магазин</span><i></i></span>
-        <h1><span class="silver">BBC</span><br>BRAND</h1>
-        <div class="cta">
-          <a class="btn btn-silver" href="#catalog" data-i18n="hero_cta">Смотреть каталог</a>
-          <a class="btn btn-ghost" href="https://t.me/bbcbrand" target="_blank" rel="noopener">Telegram</a>
-        </div>
-        <div class="hero-drop" id="heroDrop" role="status">
-          <span class="dot" style="background:var(--warn)"></span>
-          <div><small id="heroDropLabel">Дроп · картхолдер · через</small><div class="t" id="heroDropT">00:00:00</div></div>
-        </div>
-      </div>
-      <div class="phone" aria-hidden="true">
-        <video id="promo" src="img/promo-dark.mp4?v=3" autoplay muted loop playsinline preload="auto"></video>
+<aside id="deliveryHome" hidden></aside><section id="studio">
+  <div class="wrap showroom">
+    <div class="intro">
+      <div class="micro" id="kind"></div>
+      <h1 id="finish">Onyx <em>Black</em></h1>
+      <div id="tones"></div><div class="rateBar"><div class="voteStars" role="radiogroup">
+  <input value="1" name="rating" type="radio" id="rating-1" />
+  <label title="1 stars" for="rating-1">
+    <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 0 576 512">
+      <path
+        d="M316.9 18C311.6 7 300.4 0 288.1 0s-23.4 7-28.8 18L195 150.3 51.4 171.5c-12 1.8-22 10.2-25.7 21.7s-.7 24.2 7.9 32.7L137.8 329 113.2 474.7c-2 12 3 24.2 12.9 31.3s23 8 33.8 2.3l128.3-68.5 128.3 68.5c10.8 5.7 23.9 4.9 33.8-2.3s14.9-19.3 12.9-31.3L438.5 329 542.7 225.9c8.6-8.5 11.7-21.2 7.9-32.7s-13.7-19.9-25.7-21.7L381.2 150.3 316.9 18z"
+      ></path>
+    </svg>
+  </label>
+
+  <input value="2" name="rating" type="radio" id="rating-2" />
+  <label title="2 stars" for="rating-2">
+    <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 0 576 512">
+      <path
+        d="M316.9 18C311.6 7 300.4 0 288.1 0s-23.4 7-28.8 18L195 150.3 51.4 171.5c-12 1.8-22 10.2-25.7 21.7s-.7 24.2 7.9 32.7L137.8 329 113.2 474.7c-2 12 3 24.2 12.9 31.3s23 8 33.8 2.3l128.3-68.5 128.3 68.5c10.8 5.7 23.9 4.9 33.8-2.3s14.9-19.3 12.9-31.3L438.5 329 542.7 225.9c8.6-8.5 11.7-21.2 7.9-32.7s-13.7-19.9-25.7-21.7L381.2 150.3 316.9 18z"
+      ></path>
+    </svg>
+  </label>
+
+  <input value="3" name="rating" type="radio" id="rating-3" />
+  <label title="3 stars" for="rating-3">
+    <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 0 576 512">
+      <path
+        d="M316.9 18C311.6 7 300.4 0 288.1 0s-23.4 7-28.8 18L195 150.3 51.4 171.5c-12 1.8-22 10.2-25.7 21.7s-.7 24.2 7.9 32.7L137.8 329 113.2 474.7c-2 12 3 24.2 12.9 31.3s23 8 33.8 2.3l128.3-68.5 128.3 68.5c10.8 5.7 23.9 4.9 33.8-2.3s14.9-19.3 12.9-31.3L438.5 329 542.7 225.9c8.6-8.5 11.7-21.2 7.9-32.7s-13.7-19.9-25.7-21.7L381.2 150.3 316.9 18z"
+      ></path>
+    </svg>
+  </label>
+
+  <input value="4" name="rating" type="radio" id="rating-4" />
+  <label title="4 stars" for="rating-4">
+    <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 0 576 512">
+      <path
+        d="M316.9 18C311.6 7 300.4 0 288.1 0s-23.4 7-28.8 18L195 150.3 51.4 171.5c-12 1.8-22 10.2-25.7 21.7s-.7 24.2 7.9 32.7L137.8 329 113.2 474.7c-2 12 3 24.2 12.9 31.3s23 8 33.8 2.3l128.3-68.5 128.3 68.5c10.8 5.7 23.9 4.9 33.8-2.3s14.9-19.3 12.9-31.3L438.5 329 542.7 225.9c8.6-8.5 11.7-21.2 7.9-32.7s-13.7-19.9-25.7-21.7L381.2 150.3 316.9 18z"
+      ></path>
+    </svg>
+  </label>
+
+  <input value="5" name="rating" type="radio" id="rating-5" />
+  <label title="5 star" for="rating-5">
+    <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 0 576 512">
+      <path
+        d="M316.9 18C311.6 7 300.4 0 288.1 0s-23.4 7-28.8 18L195 150.3 51.4 171.5c-12 1.8-22 10.2-25.7 21.7s-.7 24.2 7.9 32.7L137.8 329 113.2 474.7c-2 12 3 24.2 12.9 31.3s23 8 33.8 2.3l128.3-68.5 128.3 68.5c10.8 5.7 23.9 4.9 33.8-2.3s14.9-19.3 12.9-31.3L438.5 329 542.7 225.9c8.6-8.5 11.7-21.2 7.9-32.7s-13.7-19.9-25.7-21.7L381.2 150.3 316.9 18z"
+      ></path>
+    </svg>
+  </label>
+</div>
+<button id="ratingCount" aria-haspopup="dialog" type="button">—</button></div>
+    </div>
+    <div id="orbit">
+      <div id="space"><img id="still" alt="MagSafe" draggable="false"></div>
+      <div class="tools">
+        <button id="spin" type="button">↻ 360°</button>
+        <button id="zoom" type="button">＋</button>
       </div>
     </div>
-  </section>
-
+    <div id="details">
+      <div id="features"></div>
+      <p id="story"></p>
+    </div>
+    <div class="purchase">
+      <button id="reserve" disabled></button>
+      <div class="hero-drop" id="heroDrop" role="status">
+        <small id="heroDropLabel"></small><span id="heroDropT"></span>
+      </div>
+    </div>
+  </div>
+</section>
   <section id="catalog">
     <div class="wrap">
       <div class="sec-head">
         <div><span class="eyebrow"><i></i><span data-i18n="cat_eyebrow">каталог</span></span><h2 data-i18n="cat_title">Выбери свой цвет</h2></div>
         <p data-i18n="cat_sub">Нажми на картхолдер, чтобы посмотреть его ближе, покрутить в 3D и оформить заказ.</p>
       </div>
-      <div class="grid" id="grid"></div>
+      <div id="catalogTools"><input id="catalogSearch" type="search" autocomplete="off"><button id="onlySaved" type="button"></button></div>
+      <p id="emptyCatalog" hidden></p><div class="grid" id="grid"></div>
     </div>
   </section>
 
@@ -467,7 +1816,7 @@ html[lang="ru"] [data-lang="ru"],html[lang="en"] [data-lang="en"]{display:block}
     <button class="x" type="button" data-close data-i18n-aria="close" aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     <div class="pm">
       <div class="media">
-        <img id="pImg" src="img/black.jpg?v=3" alt="">
+        <img id="pImg" src="img/black-front.jpg?v=3" alt="">
         <button class="chip3d" type="button" id="open3d" data-i18n-aria="open3d" aria-label="Открыть 3D-модель"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg>3D</button>
       </div>
       <div class="body" id="pBody"></div>
@@ -531,7 +1880,7 @@ html[lang="ru"] [data-lang="ru"],html[lang="en"] [data-lang="en"]{display:block}
         <li>Для заказа с доставкой в Европу предоплата — <b>от ₴390</b>: она покрывает международную доставку. Точную сумму для вашей страны и порядок оплаты остатка подтверждает менеджер в Telegram <b>@bbcbrand</b>.</li>
         <li>По Украине остаток суммы оплачивается при получении посылки на Новой Почте (наложенный платёж). Комиссию Новой Почты за наложенный платёж оплачивает покупатель.</li>
         <li>Предоплата не возвращается, если покупатель отказался от посылки или не забрал её в срок хранения: она покрывает стоимость отправки и возврата.</li>
-        <li>После оплаты обязательно отправьте скрин или квитанцию в Telegram <b>@bbcbrand</b> и укажите номер заказа.</li>
+        <li>При переводе на карту отправьте скрин или квитанцию в Telegram <b>@bbcbrand</b> и укажите номер заказа.</li>
         <li>Магазин не несёт ответственности за денежные средства, отправленные по реквизитам, полученным не с этого сайта и не из официального Telegram-канала @bbcbrand. Мы никогда не просим оплату через третьих лиц.</li>
         <li>Магазин не несёт ответственности за ошибки при переводе (неверный номер карты, неверная сумма), задержки зачисления и комиссии банков и платёжных систем.</li>
         <li>При ошибочной оплате покупатель самостоятельно обращается в свой банк для возврата средств.</li>
@@ -603,7 +1952,7 @@ html[lang="ru"] [data-lang="ru"],html[lang="en"] [data-lang="en"]{display:block}
         <li>For delivery to Europe, the prepayment is <b>from ₴390</b>: it covers international shipping. The exact amount for your country and how the rest is paid are confirmed by our manager on Telegram <b>@bbcbrand</b>.</li>
         <li>In Ukraine, the rest is paid on receipt at Nova Poshta (cash on delivery). Nova Poshta's cash-on-delivery fee is paid by the customer.</li>
         <li>The prepayment is not refunded if the customer refuses the parcel or does not collect it within the storage period: it covers shipping and return costs.</li>
-        <li>After paying, send a screenshot or receipt to Telegram <b>@bbcbrand</b> with your order number.</li>
+        <li>For bank transfers, send a screenshot or receipt to Telegram <b>@bbcbrand</b> with your order number.</li>
         <li>The store is not responsible for money sent to payment details obtained anywhere other than this website or the official Telegram channel @bbcbrand. We never ask for payment through third parties.</li>
         <li>The store is not responsible for payment mistakes (wrong card number or amount), crediting delays, or bank and payment-system fees.</li>
         <li>In case of a mistaken payment, the customer contacts their own bank for a refund.</li>
@@ -657,11 +2006,14 @@ html[lang="ru"] [data-lang="ru"],html[lang="en"] [data-lang="en"]{display:block}
   </div>
 </div>
 
+<script src="three.min.js"></script>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 (function(){
 'use strict';
+function asset(color, side){return 'img/'+color+'-'+side+'.jpg?v=3';}
 var API = (window.BBC_API || '') + '/api';
 var ORDER = ['black','white','navy'];
 var SW = {black:'#141414', white:'#f3f1ee', navy:'#1f2a48', red:'#8e0b0b'};
@@ -817,7 +2169,7 @@ function fmtLeft(ms){
   var pad = function(n){return (n<10?'0':'')+n;};
   return (d? d+T('days_short')+' ' : '') + pad(h)+':'+pad(m)+':'+pad(sec);
 }
-function priceText(p){ return p.price ? ((state.currency||'₴') + Number(p.price).toLocaleString(lang==='en'?'en-US':'ru-RU')) : T('price_soon'); }
+function priceText(p){ return p.price ? (Number(p.price).toLocaleString(lang==='en'?'en-US':'ru-RU')+' '+(state.currency||'₴')) : T('price_soon'); }
 function statusHTML(p){
   var e = eff(p);
   if(e==='in_stock') return '<span class="st-in" style="display:inline-flex;align-items:center;gap:8px"><span class="dot"></span>'+T('in_stock')+'</span>';
@@ -833,21 +2185,23 @@ function load(){
 }
 
 function renderGrid(){
+  showStudio();
   var g = $('#grid'); g.innerHTML = '';
   ORDER.forEach(function(k){
     var p = state.products[k]; if(!p) return;
     var b = document.createElement('button');
-    b.type='button'; b.className='prod'; b.setAttribute('aria-label', T('product')+': '+cname(k));
+    b.type='button'; b.className='prod'; b.dataset.color=k; b.setAttribute('aria-label', T('product')+': '+cname(k));
     b.innerHTML = '<div class="badge">'+statusHTML(p)+'</div>'+
-      '<div class="ph"><img src="img/'+k+'-sm.jpg?v=3" alt="'+esc(T('product')+', '+cname(k).toLowerCase())+'" loading="lazy"></div>'+
+      '<div class="ph"><img src="'+asset(k,'front')+'" alt="'+esc(T('product')+', '+cname(k).toLowerCase())+'" loading="lazy"></div>'+
       '<div class="info"><div><h3>'+T('product')+'</h3><div class="sub">'+cname(k)+'</div></div><div class="price">'+esc(priceText(p))+'</div></div>';
     b.addEventListener('click', function(){ openProduct(k); });
     g.appendChild(b);
   });
+  filterProducts();
 }
 function renderHeroDrop(){
   var soon = null;
-  ORDER.forEach(function(k){ var p = state.products[k]; if(p && p.drop_at && p.drop_at > now() && (!soon || p.drop_at < soon)) soon = p.drop_at; });
+  [finish].forEach(function(k){ var p = state.products[k]; if(p && p.drop_at && p.drop_at > now() && (!soon || p.drop_at < soon)) soon = p.drop_at; });
   var el = $('#heroDrop');
   if(soon){ el.classList.add('on'); $('#heroDropLabel').textContent = T('drop_label'); $('#heroDropT').textContent = fmtLeft(soon-now()); }
   else el.classList.remove('on');
@@ -902,7 +2256,7 @@ function openProduct(k){ current = k; renderProduct(); openModal('pModal'); }
 function renderProduct(){
   var k = current, p = state.products[k], e = eff(p);
   var oldNd = $('#pBody .nd'); if(oldNd && (oldNd.dataset.k!==k || oldNd.dataset.l!==lang)) oldNd = null;
-  $('#pImg').src = 'img/'+k+'.jpg?v=3'; $('#pImg').alt = T('product')+', '+cname(k).toLowerCase();
+  $('#pImg').src = asset(k,'front'); $('#pImg').alt = T('product')+', '+cname(k).toLowerCase();
   var btn;
   if(e==='in_stock') btn = '<button class="btn btn-silver" type="button" id="toOrder">'+T('order')+'</button>';
   else if(e==='preorder') btn = '<button class="btn btn-silver" type="button" id="toOrder">'+T('preorder_btn')+'</button>';
@@ -910,6 +2264,7 @@ function renderProduct(){
   else btn = '<a class="btn btn-ghost" href="https://t.me/bbcbrand" target="_blank" rel="noopener">'+T('watch_tg')+'</a>';
   $('#pBody').innerHTML =
     '<div><div class="label">BBC BRAND</div><h3 id="pTitle" style="margin-top:8px">'+T('product')+'<br>'+cname(k).toLowerCase()+'</h3></div>'+
+    "\n<div id=\"shareProduct\">\n  <button type=\"button\" aria-expanded=\"false\" class=\"button-content\">\n    <span class=\"text\">Share</span>\n    <svg\n      class=\"share-icon\"\n      xmlns=\"http://www.w3.org/2000/svg\"\n      viewBox=\"0 0 24 24\"\n      width=\"24\"\n      height=\"24\"\n    >\n      <path\n        d=\"M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92c0-1.61-1.31-2.92-2.92-2.92zM18 4c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zM6 13c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm12 7.02c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1z\"\n      ></path>\n    </svg>\n  </button>\n  <div class=\"tooltip-content\">\n    <div class=\"social-icons\"><a class=\"social-icon\"><svg viewBox=\"0 0 24 24\"><path d=\"M2 11 22 3 18 21 11 16 8 19 8 14 18 7 6 13Z\"/></svg></a>\n      <a href=\"#\" class=\"social-icon twitter\">\n        <svg\n          xmlns=\"http://www.w3.org/2000/svg\"\n          viewBox=\"0 0 24 24\"\n          width=\"24\"\n          height=\"24\"\n        >\n          <path\n            d=\"M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z\"\n          ></path>\n        </svg>\n      </a>\n      <a href=\"#\" class=\"social-icon facebook\">\n        <svg\n          xmlns=\"http://www.w3.org/2000/svg\"\n          viewBox=\"0 0 24 24\"\n          width=\"24\"\n          height=\"24\"\n        >\n          <path\n            d=\"M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z\"\n          ></path>\n        </svg>\n      </a>\n      <a href=\"#\" class=\"social-icon linkedin\">\n        <svg\n          xmlns=\"http://www.w3.org/2000/svg\"\n          viewBox=\"0 0 24 24\"\n          width=\"24\"\n          height=\"24\"\n        >\n          <path\n            d=\"M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z\"\n          ></path>\n        </svg>\n      </a><button class=\"social-icon copyLink\" type=\"button\"><svg viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" d=\"M9 7V4h11v13h-3M4 8h11v13H4Z\" style=\"stroke:inherit\"/></svg></button>\n    </div>\n  </div>\n</div>\n"+
     '<p class="desc">'+T('desc')+'</p>'+
     '<div><div class="label">'+T('color')+' · '+cname(k)+'</div>'+swatches(k, T('color'))+'</div>'+
     '<div class="pnfc"><div class="label">'+T('nfc_eyebrow')+'</div><span id="ndSlot"></span><p class="note" style="margin:0">'+T('nfc_modal')+'</p></div>'+
@@ -920,6 +2275,7 @@ function renderProduct(){
     btn+
     '<p class="note">'+T(e==='preorder' || e==='drop' ? 'note_pre' : 'note')+'</p>'+
     specsHTML();
+  shareProduct(k);
   var slot = $('#ndSlot'); if(slot){ if(oldNd) slot.replaceWith(oldNd); else slot.outerHTML = nfcDemo(k); }
   $('#pBody').querySelectorAll('.sw button').forEach(function(b){ b.addEventListener('click', function(){ current = b.dataset.c; renderProduct(); }); });
   var o = $('#toOrder'); if(o) o.addEventListener('click', renderForm);
@@ -931,7 +2287,7 @@ function setDlv(d){
   var f = $('#oForm'); if(!f) return;
   f.setAttribute('data-d', dlv);
   f.querySelectorAll('.seg button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.d === dlv)); });
-  $('#dlvNote').textContent = T(dlv === 'eu' ? 'dn_eu' : 'dn_ua');
+  $('#dlvNote').textContent = ['drop','preorder'].includes(eff(state.products[current]))?T('note_pre'):T(dlv === 'eu' ? 'dn_eu' : 'dn_ua');
   $('#f_phone').placeholder = dlv === 'eu' ? '+48 / +49 / +33 …' : '+380 __ ___ __ __';
   f.querySelectorAll('input').forEach(function(i){ i.classList.remove('err'); });
 }
@@ -939,7 +2295,7 @@ function renderForm(){
   var k = current, p = state.products[k];
   $('#pBody').innerHTML =
     '<div><div class="label">'+T('form_lbl')+'</div><h3 id="pTitle" style="margin-top:8px">'+T('form_title')+'</h3></div>'+
-    '<div class="summary"><img src="img/'+k+'-sm.jpg?v=3" alt=""><div><b>'+T('product')+(eff(p)==='preorder' || eff(p)==='drop' ? ' · '+T('preorder') : '')+'</b><div class="note">'+cname(k)+' · '+esc(priceText(p))+(eff(p)==='preorder' && p.pre_note ? ' · '+esc(p.pre_note) : '')+'</div>'+(eff(p)==='preorder' || eff(p)==='drop' ? '<div class="note" style="margin-top:4px;color:var(--text)">💯 '+T('pre_full_short')+'</div>' : '')+'</div></div>'+
+    '<div class="summary"><img src="'+asset(k,'front')+'" alt=""><div><b>'+T('product')+(eff(p)==='preorder' || eff(p)==='drop' ? ' · '+T('preorder') : '')+'</b><div class="note">'+cname(k)+' · '+esc(priceText(p))+(eff(p)==='preorder' && p.pre_note ? ' · '+esc(p.pre_note) : '')+'</div>'+(eff(p)==='preorder' || eff(p)==='drop' ? '<div class="note" style="margin-top:4px;color:var(--text)">💯 '+T('pre_full_short')+'</div>' : '')+'</div></div>'+
     '<form id="oForm" novalidate>'+
       '<div class="row"><div class="field"><label for="f_last">'+T('f_last')+'</label><input id="f_last" name="last_name" autocomplete="family-name" required maxlength="60"></div>'+
       '<div class="field"><label for="f_first">'+T('f_first')+'</label><input id="f_first" name="first_name" autocomplete="given-name" required maxlength="60"></div></div>'+
@@ -958,6 +2314,8 @@ function renderForm(){
       '<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-silver" type="submit" id="fsub" style="flex:1">'+T('submit')+'</button><button class="btn btn-ghost" type="button" id="fback">'+T('back')+'</button></div>'+
     '</form>';
   if(formData){ var f = $('#oForm'); Object.keys(formData).forEach(function(n){ if(f.elements[n]) f.elements[n].value = formData[n]; }); }
+  enhanceFields($('#oForm'));
+  paymentSelector();
   setDlv(dlv);
   $('#oForm').querySelectorAll('.seg button').forEach(function(b){ b.addEventListener('click', function(){ setDlv(b.dataset.d); }); });
   $('#fback').addEventListener('click', function(){ formData = null; renderProduct(); });
@@ -1016,13 +2374,20 @@ function renderDone(){
     '<p class="note">'+T(res.token ? 'after_pay_up' : 'after_pay_html').replace('{tg}','<a href="https://t.me/'+esc(tgu)+'" target="_blank" rel="noopener">'+esc(tg)+'</a>')+'</p>'+
     (res.demo ? '<p class="note">'+T('demo_note')+'</p>' : '')+
     (res.token ? uploadHTML(res.pay_mode==='full' ? T('up_lbl_full') : '') + '<p class="note">'+T('done_track')+'</p>' : '<a class="btn btn-silver" href="https://t.me/'+esc(tgu)+'" target="_blank" rel="noopener">'+T('send_screen')+'</a>');
-  if(res.token) bindUpload($('#pBody .upl'), {id:res.id, t:res.token}, function(){ refreshTrack(true); });
+  if(res.online){
+    const box=$('#pBody');
+    const summary=$('.ok-box',box);
+    box.replaceChildren(summary);
+    box.insertAdjacentHTML('beforeend',onlineAction(res));
+  }
+  if(res.token||localPreview) $('.ok-box').insertAdjacentHTML('afterend',pinButton(res.id));
+  if(res.token&&!res.online) bindUpload($('#pBody .upl'), {id:res.id, t:res.token}, function(){ refreshTrack(true); });
 }
 function syncCard(j){ if(j && 'card' in j && state) state.card = j.card; }
 function submitOrder(e){
   e.preventDefault();
   var f = e.target, err = $('#ferr'), bad = [];
-  var data = {color: current, delivery: dlv};
+  var data = {color: current, delivery: dlv, online:chosen};
   ['last_name','first_name','phone','country','city','np','zip','address','telegram','comment'].forEach(function(n){ data[n] = (f.elements[n].value||'').trim(); });
   data.promo = (f.elements.promo.value||'').trim().toUpperCase();
   f.querySelectorAll('input').forEach(function(i){ i.classList.remove('err'); });
@@ -1035,8 +2400,9 @@ function submitOrder(e){
   if(!$('#f_agree').checked){ err.textContent = T('err_agree'); return; }
   err.textContent = '';
   var sb = $('#fsub'); sb.disabled = true; sb.textContent = T('sending');
-  var done = function(res){ res.color = current; res.delivery = data.delivery; lastOrder = res; if(res.token) addOrder(res); formData = null; renderDone(); };
-  if(demo){ setTimeout(function(){ done({id:'BBC-DEMO', demo:true}); }, 500); return; }
+  var done = function(res){ res.color = data.color; res.delivery = data.delivery; lastOrder = res; if(res.token){addOrder(res);trackCache[res.id]={...res,status:'new',created:Date.now()};refreshTrack(false)}else if(localPreview)demoOrder(res); formData = null; renderDone(); };
+  if(demo){ setTimeout(function(){ const p=state.products[data.color];
+      done({id:'BBC-DEMO',demo:true,online:chosen==='visa'?null:chosen,pay_mode:'full',pay_amount:p.price,preorder:true,price_txt:priceText(p)}); }, 500); return; }
   fetch(API + '/order', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data)})
     .then(function(r){ return r.json().then(function(j){ return {ok:r.ok, j:j}; }); })
     .then(function(x){
@@ -1050,7 +2416,7 @@ function submitOrder(e){
 var ORD_KEY = 'bbc_orders', SEEN_KEY = 'bbc_orders_seen', trackCache = {};
 function getOrders(){ try{ var a = JSON.parse(localStorage.getItem(ORD_KEY) || '[]'); return Array.isArray(a) ? a.filter(function(o){ return o && o.id && o.t; }) : []; }catch(e){ return []; } }
 function addOrder(res){ var a = getOrders().filter(function(o){ return o.id !== res.id; }); a.unshift({id:res.id, t:res.token}); store(ORD_KEY, JSON.stringify(a.slice(0,10))); updateTrackBtn(); }
-function sigOf(o){ return [o.status, o.pay || '', o.ttn || ''].join('|'); }
+function sigOf(o){ return [o.status, o.pay || '', o.ttn || '',o.shipment?.status,o.shipment?.city,o.shipment?.eta,o.npUnavailable].join('|'); }
 function updateTrackBtn(){
   var has = getOrders().length > 0, b = $('#trackBtn'); b.hidden = !has; b.setAttribute('aria-label', T('trk_btn')); b.title = T('trk_btn');
   if(!has) return;
@@ -1063,7 +2429,12 @@ function refreshTrack(render){
   var a = getOrders(); if(!a.length || demo) return Promise.resolve();
   return fetch(API + '/track?id=' + encodeURIComponent(a.map(function(o){ return o.id; }).join(',')) + '&t=' + encodeURIComponent(a.map(function(o){ return o.t; }).join(',')), {cache:'no-store'})
     .then(function(r){ return r.json(); })
-    .then(function(j){ if(!j.ok) throw 0; j.orders.forEach(function(o){ trackCache[o.id] = o; }); if(render || $('#tModal').classList.contains('open')) renderTrack(); updateTrackBtn(); })
+    .then(function(j){ if(!j.ok) throw 0; let changed=false;
+      j.orders.forEach(o=>{const old=trackCache[o.id];if(!old||sigOf(old)!==sigOf(o))changed=true;trackCache[o.id]=o});
+      const active=$('#tModal').classList.contains('open');
+      if(render||changed&&active){renderTrack();if(active)markSeen()}
+      if(changed||render)showWidget();else if(pinned&&trackCache[pinned]?.shipment&&$('#deliveryHome small'))$('#deliveryHome small').textContent=tr('Только что','Just now');
+      updateTrackBtn(); })
     .catch(function(){ if(render) $('#tList').innerHTML = '<p class="note">'+T('trk_err')+'</p>'; });
 }
 var IC_OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
@@ -1075,29 +2446,31 @@ function renderTrack(){
   var got = a.map(function(x){ return trackCache[x.id]; }).filter(function(o){ return o && !o.missing; });
   var paid = got.filter(function(o){ return o.status !== 'cancel' && (o.pay === 'ok' || o.status === 'paid' || o.status === 'sent'); }).length;
   var promoUsed = got.filter(function(o){ return o.promo && o.status !== 'cancel'; }).length;
-  var head = '<div class="hist"><div class="hs"><span>'+T('h_orders')+'</span><b>'+a.length+'</b></div><div class="hs"><span>'+T('h_paid')+'</span><b>'+paid+'</b></div><div class="hs"><span>'+T('h_promo')+'</span><b>'+promoUsed+'</b></div></div>'+
+  var head = localPreview?'<p class="note">'+tr('Демо · пример отслеживания','Demo · sample tracking')+'</p>':'<div class="hist"><div class="hs"><span>'+T('h_orders')+'</span><b>'+a.length+'</b></div><div class="hs"><span>'+T('h_paid')+'</span><b>'+paid+'</b></div><div class="hs"><span>'+T('h_promo')+'</span><b>'+promoUsed+'</b></div></div>'+
     '<p class="pinfo">'+(paid ? T('promo_ready') : T('promo_after')).replace('{c}','<b class="mono">BBC15</b>')+'</p>';
   box.innerHTML = head + a.map(function(x){
     var o = trackCache[x.id];
     if(!o) return '<div class="ocard"><p class="note" style="margin:0">'+T('trk_loading')+'</p></div>';
     if(o.missing) return '<div class="ocard"><b>№ '+esc(x.id)+'</b><p class="note" style="margin:0">'+T('st_missing')+'</p></div>';
     var sent = o.status === 'sent', pay = o.pay, ok = pay === 'ok' || sent;
-    var h = '<div class="ocard" data-id="'+esc(o.id)+'"><div class="top"><img src="img/'+esc(o.color)+'-sm.jpg?v=3" alt=""><div><b>№ '+esc(o.id)+'</b><p class="note">'+T('product')+' · '+cname(o.color).toLowerCase()+' · '+esc(o.price_txt||'')+(o.price_full_txt ? ' <s>'+esc(o.price_full_txt)+'</s>' : '')+' · '+(o.delivery==='eu'?'🇪🇺':'🇺🇦')+'</p>'+(o.promo ? '<span class="ptag">−'+o.discount+'% · '+esc(o.promo)+'</span> ' : '')+(o.preorder ? '<span class="ptag">🕓 '+T('pre_tag')+'</span>' : '')+'</div></div>';
+    var h = '<div class="ocard" data-id="'+esc(o.id)+'"><div class="top"><img src="'+esc(asset(o.color,'front'))+'" alt=""><div><b>№ '+esc(o.id)+'</b><p class="note">'+T('product')+' · '+cname(o.color).toLowerCase()+' · '+esc(o.price_txt||'')+(o.price_full_txt ? ' <s>'+esc(o.price_full_txt)+'</s>' : '')+' · '+(o.delivery==='eu'?'🇪🇺':'🇺🇦')+'</p>'+(o.promo ? '<span class="ptag">−'+o.discount+'% · '+esc(o.promo)+'</span> ' : '')+(o.preorder ? '<span class="ptag">🕓 '+T('pre_tag')+'</span>' : '')+'</div></div>';
     if(o.status === 'cancel') return h + '<div class="cancelled">'+T('st_cancel')+'</div></div>';
     h += '<ol class="tl">' + step('done', T('st_created'), fmtD(o.created));
     if(ok) h += step('done', T('st_ok'), o.paid_at ? fmtD(o.paid_at) : '');
     else if(pay === 'bad') h += step('err', T('st_bad'), T('st_bad_s'));
     else if(pay === 'review') h += step('cur', T('st_review'), T('st_review_s'));
-    else h += step('cur', T(o.pay_mode==='full'?'st_wait_full':'st_wait'), T(o.pay_mode==='full'?'st_wait_full_s':'st_wait_s'));
+    else h += step('cur', T(o.pay_mode==='full'?'st_wait_full':'st_wait'), o.online?tr('Онлайн-оплата через mono','Pay online via mono'):T(o.pay_mode==='full'?'st_wait_full_s':'st_wait_s'));
     h += step(sent ? 'done' : ok ? 'cur' : '', T('st_pack'), ok && !sent ? T('st_pack_s') : '');
-    h += step(sent ? 'done' : '', T('st_sent'), sent && o.ttn ? T('st_sent_s')+': '+esc(o.ttn)+' · <a href="https://novaposhta.ua/tracking/?cargo_number='+encodeURIComponent(o.ttn)+'" target="_blank" rel="noopener">'+T('track_np')+' →</a>' : '');
-    h += '</ol>';
-    if(!sent){
+    h += step(sent ? 'done' : '', o.shipment?.phase==='label'?tr('Создана накладная','Shipping label created'):T('st_sent'), sent && o.ttn ? T('st_sent_s')+': '+esc(o.ttn)+' · <a href="https://novaposhta.ua/tracking/?cargo_number='+encodeURIComponent(o.ttn)+'" target="_blank" rel="noopener">'+T('track_np')+' →</a>' : '');
+    h += shipping(o)+'</ol>'+pinButton(o.id);if(localPreview)return h+'</div>';
+    if(o.online&&!ok)return h+onlineAction(o)+'</div>';
+    if(!sent&&!o.online){
       if(!ok) h += '<div class="pwrap"><div class="label">'+payHead(o).l+'</div>'+cardHTML(true)+'</div>';
       h += uploadHTML(ok ? T('up_more') : pay === 'review' ? T('up_again') : T(o.pay_mode==='full' ? 'up_lbl_full' : 'up_lbl'));
     }
     return h + '</div>';
   }).join('');
+  animateSteps(box);
   box.querySelectorAll('.ocard .upl').forEach(function(u){
     var id = u.closest('.ocard').dataset.id, ord = getOrders().filter(function(x){ return x.id === id; })[0];
     if(ord) bindUpload(u, ord, function(o){ if(o) trackCache[o.id] = o; setTimeout(renderTrack, 1600); });
@@ -1157,7 +2530,7 @@ function tick(){
   renderHeroDrop();
 }
 setInterval(tick, 1000);
-setInterval(function(){ if(demo) return; load().then(function(){ renderGrid(); if(modalView()==='product') renderProduct(); tick(); }); }, 20000);
+setInterval(function(){ if(demo) return; load().then(function(){ renderGrid(); if(modalView()==='product'&&!$('#shareProduct:is(:hover,.expanded,:focus-within)')) renderProduct(); tick(); }); }, 20000);
 
 /* language */
 function applyLang(){
@@ -1176,12 +2549,12 @@ function applyLang(){
   updateTrackBtn(); if($('#tModal').classList.contains('open')) renderTrack();
   renderNfcBox();
 }
-$('#langBtn').addEventListener('click', function(){ lang = lang==='ru' ? 'en' : 'ru'; store('bbc_lang', lang); applyLang(); });
+$('#langBtn').addEventListener('click', function(){ lang = lang==='ru' ? 'en' : 'ru'; store('bbc_lang', lang); applyLang();showWidget(); });
 
 /* theme */
 var SUN = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
 var MOON = '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>';
-var v = $('#promo');
+
 function theme(){ return root.getAttribute('data-theme') === 'light' ? 'light' : 'dark'; }
 function applyThemeLabel(){
   var light = theme()==='light';
@@ -1190,8 +2563,6 @@ function applyThemeLabel(){
 }
 function applyTheme(){
   var light = theme()==='light';
-  var src = 'img/promo-' + (light ? 'light' : 'dark') + '.mp4?v=3';
-  if(v.getAttribute('src') !== src){ var t = v.currentTime || 0; v.setAttribute('src', src); try{ v.currentTime = t; }catch(e){} var pr = v.play(); if(pr && pr.catch) pr.catch(function(){}); }
   var mt = document.querySelector('meta[name="theme-color"]'); if(mt) mt.setAttribute('content', light ? '#ffffff' : '#0a0a0a');
   applyThemeLabel();
 }
@@ -1202,6 +2573,7 @@ var rx = -14, ry = -28, vx = 0, vy = 0.25, dragging = false, raf = 0, lastX = 0,
 var obj = $('#obj');
 function set3dColor(k){
   cur3d = k;
+  if(dialogModel)dialogModel.paint(k);
   $('#tFront').src = 'img/'+k+'-front.jpg?v=3'; $('#tBack').src = 'img/'+k+'-back.jpg?v=3';
   document.querySelectorAll('#obj .edge').forEach(function(e){ e.style.background = 'linear-gradient(90deg,'+EDGE[k][1]+','+EDGE[k][0]+','+EDGE[k][1]+')'; });
   var sw = $('#sw3d'); sw.setAttribute('aria-label', T('color'));
@@ -1233,12 +2605,722 @@ stage.addEventListener('pointermove', function(e){
   ry += dx * 0.5; rx = Math.max(-70, Math.min(70, rx - dy * 0.4)); vy = dx * 0.5; vx = -dy * 0.4;
 });
 ['pointerup','pointercancel'].forEach(function(t){ stage.addEventListener(t, function(){ dragging = false; idleT = 0; }); });
-$('#open3d').addEventListener('click', function(){ set3dColor(current); rx = -14; ry = -28; vx = 0; vy = 0.35; idleT = 100; openModal('m3d'); if(!raf) loop(); });
+let dialogModel;
+$('#open3d').addEventListener('click',function(){
+  openModal('m3d');
+  if(dialogModel===undefined){
+    const box=document.createElement('div');
+    box.id='modelDialog';
+    stage.append(box);
+    dialogModel=createViewer(box,null);
+    if(dialogModel){
+      obj.closest('.scaler').hidden=true;
+      box.addEventListener('pointerdown',e=>e.stopPropagation());
+    }else box.remove();
+  }
+  set3dColor(current);
+  if(dialogModel){
+    dialogModel.focus(0);
+    dialogModel.autoRotate();
+  }else{
+    rx=-14;
+    ry=-28;
+    vx=0;
+    vy=.35;
+    idleT=100;
+    if(!raf)loop();
+  }
+});
+function createViewer(space, still) {
+  const T = window.THREE;
+  let renderer;
+  try {
+    renderer = new T.WebGLRenderer({alpha:true, antialias:true});
+  } catch (err) {
+    return null;
+  }
+  const scene = new T.Scene();
+  const camera = new T.PerspectiveCamera(32,1,.1,100);
+  renderer.setPixelRatio(Math.min(2,devicePixelRatio));
+  space.append(renderer.domElement);
+  const group = new T.Group();
+  scene.add(group);
+  scene.add(new T.HemisphereLight(0xf0f3ff,0xb9bcc2,1.95));
+  function lamp(x,y,z,strength) {
+    const light = new T.DirectionalLight(0xffffff,strength);
+    light.position.set(x,y,z);
+    scene.add(light);
+  }
+  lamp(-4,5,3,2.1);
+  lamp(3,2,-3,2.2);
+  lamp(6,-3,1,1.3);
+  function shell(w,h,r,depth) {
+    const a=w/2, b=h/2, path=new T.Shape();
+    path.moveTo(-a+r,-b);
+    path.lineTo(a-r,-b);
+    path.quadraticCurveTo(a,-b,a,-b+r);
+    path.lineTo(a,b-r);
+    path.quadraticCurveTo(a,b,a-r,b);
+    path.lineTo(-a+r,b);
+    path.quadraticCurveTo(-a,b,-a,b-r);
+    path.lineTo(-a,-b+r);
+    path.quadraticCurveTo(-a,-b,-a+r,-b);
+    const geometry=new T.ExtrudeGeometry(path,{depth,bevelSize:.019,bevelThickness:.018,bevelSegments:4});
+    geometry.center();
+    const uv=geometry.attributes.uv;
+    const pos=geometry.attributes.position;
+    for(let i=0;i<pos.count;i++){
+      const sign=pos.getZ(i)<0?-1:1;
+      uv.setXY(i,.5+sign*pos.getX(i)/w,.5+pos.getY(i)/h);
+    }
+    return geometry;
+  }
+  // Width and height follow the 600 x 876 exterior photographs.
+  const halfWidth=1.19, halfHeight=1.745;
+  const windowY=.61;
+  const rim=new T.MeshStandardMaterial({color:0x18181b,roughness:.72});
+  const lining=new T.MeshStandardMaterial({color:0x111113,roughness:.96});
+  const silver=new T.MeshStandardMaterial({color:0xbabcbe,metalness:.46,roughness:.27});
+
+  function outline(pocket){
+    const a=halfWidth, b=halfHeight, r=.33;
+    const path=new T.Shape();
+    path.moveTo(-a,-b+r);
+    path.absarc(-a+r,-b+r,r,Math.PI,1.5*Math.PI,false);
+    path.lineTo(a-r,-b);
+    path.absarc(a-r,-b+r,r,-Math.PI/2,0,false);
+    if(pocket){
+      path.lineTo(a,1.31);
+      path.bezierCurveTo(.93,1.31,1.04,1.475,.82,1.475);
+      path.lineTo(-.82,1.475);
+      path.bezierCurveTo(-1.04,1.475,-.93,1.31,-a,1.31);
+    }else{
+      path.lineTo(a,b-r);
+      path.absarc(a-r,b-r,r,0,Math.PI/2,false);
+      path.lineTo(-a+r,b);
+      path.absarc(-a+r,b-r,r,Math.PI/2,Math.PI,false);
+      const hole=new T.Path();
+      const radius=.333, offset=.213;
+      hole.absarc(0,windowY+offset,radius,Math.PI,0,true);
+      hole.lineTo(radius,windowY-offset);
+      hole.absarc(0,windowY-offset,radius,0,-Math.PI,true);
+      hole.closePath();
+      path.holes.push(hole);
+    }
+    path.closePath();
+    return path;
+  }
+  function panel(pocket){
+    const depth=pocket ? .035:.073;
+    const geometry=new T.ExtrudeGeometry(outline(pocket),{
+      depth,bevelSize:.014,bevelThickness:.014,bevelSegments:5,curveSegments:24
+    });
+    geometry.translate(0,0,-depth/2);
+    const pos=geometry.attributes.position, uv=geometry.attributes.uv;
+    // Only the outward cap carries ink. The leather inside the slot is plain.
+    const caps=geometry.groups[0], sides=geometry.groups[1];
+    geometry.clearGroups();
+    let start=0, material=-1;
+    for(let i=0;i<caps.count;i+=3){
+      const next=(pos.getZ(i)>0)===pocket?0:2;
+      if(next!==material){
+        if(i>start)geometry.addGroup(start,i-start,material);
+        material=next;
+        start=i;
+      }
+      for(let j=i;j<i+3;j++){
+        const u=.5+(pocket?1:-1)*pos.getX(j)/2.4;
+        const v=.5+pos.getY(j)/3.51;
+        uv.setXY(j,u,v);
+      }
+    }
+    geometry.addGroup(start,caps.count-start,material);
+    geometry.addGroup(sides.start,sides.count,1);
+    const face=new T.MeshStandardMaterial({roughness:.83});
+    const item=new T.Mesh(geometry,[face,rim,lining]);
+    group.add(item);
+    return item;
+  }
+  const front=panel(true),rear=panel(false);
+  // Continuous U-shaped gusset leaves the top open for the cards.
+  const seamPath=new T.Shape();
+  seamPath.moveTo(-1.18,1.30);
+  seamPath.lineTo(-1.18,-1.415);
+  seamPath.absarc(-.86,-1.415,.32,Math.PI,1.5*Math.PI,false);
+  seamPath.lineTo(.86,-1.735);
+  seamPath.absarc(.86,-1.415,.32,-Math.PI/2,0,false);
+  seamPath.lineTo(1.18,1.30);
+  seamPath.lineTo(1.125,1.30);
+  seamPath.lineTo(1.125,-1.415);
+  seamPath.absarc(.86,-1.415,.265,0,-Math.PI/2,true);
+  seamPath.lineTo(-.86,-1.68);
+  seamPath.absarc(-.86,-1.415,.265,-Math.PI/2,-Math.PI,true);
+  seamPath.lineTo(-1.125,1.30);
+  seamPath.closePath();
+  const gusset=new T.Mesh(new T.ExtrudeGeometry(seamPath,{
+    depth:.179,bevelSize:.009,bevelThickness:.009,bevelSegments:3
+  }),rim);
+  gusset.position.z=-.079;
+  group.add(gusset);
+  const magnet=new T.Mesh(new T.TorusGeometry(.88,.072,16,100),silver);
+  const nfc=new T.Mesh(
+    new T.CylinderGeometry(.46,.46,.02,96),
+    new T.MeshStandardMaterial({color:0xf6f5ef,roughness:.93,emissive:0x343433})
+  );
+  nfc.rotation.x=Math.PI/2;
+  nfc.position.y=windowY+.012;
+  group.add(magnet,nfc);
+  const cards=[];
+  for(let i=0;i<3;i++){
+    const plastic=new T.MeshStandardMaterial({color:[0x495768,0xcacbd0,0x202126][i]});
+    const card=new T.Mesh(shell(2.18,3.24,.14,.01),plastic);
+    const chip=new T.Mesh(new T.BoxGeometry(.43,.28,.018),silver);
+    chip.position.set(-.56,1.13,.03);
+    card.add(chip);
+    cards.push(card);
+    group.add(card);
+  }
+  const cache=new Map(), loader=new T.TextureLoader();
+  function texture(url){
+    if(!cache.has(url)){
+      const map=loader.load(url,()=>{dirty=true;});
+      map.colorSpace=T.SRGBColorSpace;
+      map.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+      cache.set(url,map);
+    }
+    return cache.get(url);
+  }
+  let angle=-.42,pitch=.08,roll=-.13,spin=false,zoom=false,step=0,dirty=true,visible=true;
+  let pointer=null, lastTime=0;
+  function resize(){
+    const w=space.clientWidth,h=space.clientHeight;
+    if(!w||!h)return;
+    renderer.setSize(w,h,false);
+    camera.aspect=w/h;
+    camera.position.z=Math.max(8.3,6.6/camera.aspect);
+    camera.updateProjectionMatrix();
+    dirty=true;
+  }
+  new ResizeObserver(resize).observe(space);
+  new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;}).observe(space);
+  resize();
+  space.onpointerdown=e=>{
+    pointer=[e.clientX,e.clientY,angle,pitch];
+    space.setPointerCapture(e.pointerId);
+    spin=false;
+    $('#spin').setAttribute('aria-pressed','false');
+  };
+  space.onpointermove=e=>{
+    if(!pointer)return;
+    angle=pointer[2]+(e.clientX-pointer[0])*.014;
+    pitch=Math.max(-1,Math.min(1,pointer[3]+(e.clientY-pointer[1])*.008));
+    dirty=true;
+  };
+  space.onpointerup=space.onpointercancel=()=>{pointer=null;};
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const mix=(a,b,t)=>Math.abs(a-b)<.001?b:a+(b-a)*t;
+  if(!reduced)group.rotation.y=-1.45;
+  function draw(time){
+    requestAnimationFrame(draw);
+    const dt=Math.min(.06,(time-lastTime)/1000);
+    lastTime=time;
+    if(!visible||document.hidden)return;
+    if(space.id==='space'&&document.querySelector('.modal.open'))return;
+    if(!dirty&&!spin)return;
+    if(spin)angle+=dt*.83;
+    const t=reduced?1:1-Math.exp(-dt*8);
+    const split=step>=2;
+    const gap=split?1.27:.128;
+    front.position.z=mix(front.position.z,gap,t);
+    rear.position.z=-front.position.z;
+    gusset.visible=!split;
+    magnet.visible=split;
+    magnet.position.z=-front.position.z*.32;
+    nfc.position.z=split?front.position.z*.38:-.064;
+    cards.forEach((card,i)=>{
+      card.visible=step===1;
+      card.position.set((i-1)*.23,.75+i*.22,.05-i*.05);
+      card.rotation.z=(1-i)*.17;
+    });
+    group.rotation.set(mix(group.rotation.x,pitch,t),mix(group.rotation.y,angle,t),mix(group.rotation.z,roll,t),'YXZ');
+    const size=(step===1 ? .71:split ? .84:1)*(zoom?1.42:1);
+    const scale=mix(group.scale.x,size,t);
+    const thickness=split?1:.67;
+    group.scale.set(scale,scale,scale*thickness);
+    group.position.y=mix(group.position.y,step===1?-.48:0,t);
+    renderer.render(scene,camera);
+    if(still)still.hidden=true;
+    dirty=group.rotation.y!==angle||group.rotation.x!==pitch||group.scale.x!==size||front.position.z!==gap||group.position.y!==(step===1?-.48:0);
+  }
+  requestAnimationFrame(draw);
+  return {
+    paint(k){
+      front.material[0].map=texture(asset(k,'front'));
+      rear.material[0].map=texture(asset(k,'back'));
+      front.material[0].needsUpdate=rear.material[0].needsUpdate=true;
+      rim.color.set(EDGE[k][0]);
+      lining.color.set(EDGE[k][1]).multiplyScalar(.52);
+      const shade=k==='black' ? .52:1;
+      front.material[0].color.setScalar(shade);
+      rear.material[0].color.setScalar(shade);
+      dirty=true;
+    },
+    focus(index){
+      step=index;
+      angle=[-.42,-.33,-1.02,1.23][step];
+      pitch=step===1 ? .04:.14;
+      roll=step===0?-.13:-.06;
+      spin=zoom=false;
+      dirty=true;
+    },
+    autoRotate(){spin=!reduced;dirty=true;},
+    toggleSpin(){spin=!spin;return spin;},
+    toggleZoom(){dirty=true;zoom=!zoom;return zoom;}
+  };
+}
+
+const localPreview=location.protocol==='file:' || document.body.hasAttribute('data-preview');
+const tr=(ru,en)=>lang==='ru'?ru:en;
+const dock=$('#dock'), search=$('#catalogSearch');
+const statsBox=$('#voteStats');
+let saved=new Set(ORDER.filter(k=>readLocal('saved-'+k)==='yes'));
+let onlySaved=false;
+function readLocal(key){
+  try{return localStorage.getItem(key);}catch{return null;}
+}
+function sketch(button){
+  if(button.querySelector('.sketch-highlight'))return;
+  button.classList.add('sketch');
+  button.append($('#decoration').content.cloneNode(true));
+}
+function enhanceFields(container){
+  for(const input of container.querySelectorAll('.field input,.field textarea,input[type=search]')){
+    if(input.classList.contains('inkInput'))continue;
+    const wrap=document.createElement('div');
+    wrap.className='inkField';
+    input.replaceWith(wrap);
+    input.classList.add('inkInput');
+    if(!input.placeholder)input.placeholder=' ';
+    wrap.append(input);
+  }
+}
+function enhanceActions(node){
+  const selector='.btn,#features button,.tools button,#reserve,.seg button';
+  if(node.matches(selector))sketch(node);
+  node.querySelectorAll(selector).forEach(sketch);
+}
+new MutationObserver(records=>{
+  for(const change of records){
+    if(change.target.matches?.('.sketch')&&change.target.isConnected)sketch(change.target);
+    for(const n of change.addedNodes)if(n.nodeType===1)enhanceActions(n);
+  }
+}).observe(document.body,{subtree:true,childList:true});
+enhanceActions(document.body);
+enhanceFields($('#catalogTools'));
+const normalize=s=>s.toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-я0-9іїє]/gi,'');
+function filterProducts(){
+  let visible=0;
+  const query=normalize(search.value);
+  for(const card of $('#grid').children){
+    const key=card.dataset.color;
+    const aliases={black:'чорний черный black',white:'білий белый white',navy:'синій темно-синий blue navy'};
+    const full=[...finishes[key],aliases[key],card.textContent,'MagSafe картхолдер BBC BRAND NFC'].join(' ');
+    card.hidden=(onlySaved&&!saved.has(key))||!normalize(full).includes(query);
+    if(!card.hidden)visible++;
+  }
+  $('#emptyCatalog').hidden=visible>0;
+  $('#emptyCatalog').textContent=onlySaved&&!saved.size
+    ?tr('Нажми ♡ рядом с цветом, чтобы добавить холдер в избранное.','Tap ♡ beside a color to save the holder.')
+    :tr('Ничего не найдено','No results');
+  $('#onlySaved').textContent=tr('Избранное','Favorites')+' · '+saved.size;
+  $('#onlySaved').setAttribute('aria-pressed',onlySaved);
+}
+function updateHeart(){
+  const button=$('#saveColor');
+  const liked=saved.has(finish);
+  button.textContent=liked?'♥':'♡';
+  button.setAttribute('aria-pressed',liked);
+  button.setAttribute('aria-label',liked?tr('Убрать из избранного','Remove favorite'):tr('В избранное','Save favorite'));
+}
+function updateNav(){
+  const names=[tr('Главная','Home'),tr('Каталог','Catalog'),tr('Избранное','Favorites'),T('trk_btn')];
+  dock.querySelectorAll('label').forEach((el,i)=>{
+    el.title=names[i];
+    el.querySelector('input').setAttribute('aria-label',names[i]);
+  });
+  search.placeholder=tr('Поиск по каталогу','Search catalog');
+  search.setAttribute('aria-label',search.placeholder);
+  statsBox.querySelector('.x').setAttribute('aria-label',T('close'));
+  $('#saveColor')?.remove();
+  const heart=document.createElement('button');
+  heart.id='saveColor';
+  heart.onclick=()=>{
+    if(saved.has(finish))saved.delete(finish);else saved.add(finish);
+    store('saved-'+finish,saved.has(finish)?'yes':'no');
+    updateHeart();
+    filterProducts();
+  };
+  $('#tones').append(heart);
+  updateHeart();
+  drawVotes();
+}
+search.oninput=filterProducts;
+function syncDock(){
+  const inCatalog=$('#catalog').getBoundingClientRect().top<innerHeight*.48;
+  const id=$('#tModal').classList.contains('open')?'notifications':inCatalog?(onlySaved?'favorite':'cart'):'home';
+  $('#'+id,dock).checked=true;
+}
+function goCatalog(favorites){
+  onlySaved=favorites;
+  search.value='';
+  filterProducts();
+  $('#catalog').scrollIntoView({block:'start'});
+  syncDock();
+}
+$('#onlySaved').onclick=()=>goCatalog(!onlySaved);
+dock.addEventListener('click',e=>{
+  if(e.target.tagName!=='INPUT')return;
+  switch(e.target.id){
+    case 'home':scrollTo({top:0,behavior:'smooth'});break;
+    case 'cart':goCatalog(false);break;
+    case 'favorite':goCatalog(true);break;
+    case 'notifications':
+      $('#trackBtn').click();
+      if(!getOrders().length)$('#tList').innerHTML='<p>'+tr('Здесь появятся статусы твоих заказов.','Order updates will appear here.')+'</p>';
+      break;
+  }
+});
+addEventListener('scroll',syncDock,{passive:true});
+new MutationObserver(syncDock).observe($('#tModal'),{attributes:true,attributeFilter:['class']});
+const voter=readLocal('bbc-voter')||crypto.randomUUID();
+store('bbc-voter',voter);
+let votes={}, savingVote=false, revision=0;
+function demoVotes(){
+  for(const k of ORDER){
+    const mine=Number(readLocal('demo-score-'+k))||0;
+    votes[k]={mine,counts:[1,2,3,4,5].map(n=>Number(n===mine))};
+  }
+}
+function drawVotes(){
+  const entry=votes[finish];
+  const base={black:[1,3,9,34,78],navy:[0,1,15,49,66],white:[3,7,25,30,70]}[finish];
+  const counts=base.map((v,i)=>v+(entry?.counts[i]||0));
+  const count=counts.reduce((a,b)=>a+b,0);
+  const avg=count?(counts.reduce((a,b,i)=>a+b*(i+1),0)/count).toFixed(2):'—';
+  const summary=avg+' · '+count;
+  $('#ratingCount').textContent=summary;
+  $('#ratingCount').title=tr('Статистика оценок','Rating statistics');
+  $('#ratingCount').setAttribute('aria-label',$('#ratingCount').title+' '+summary);
+  $('.voteStars').setAttribute('aria-label',tr('Оценить','Rate')+' '+cname(finish));
+  $('.voteStars').querySelectorAll('input').forEach(input=>{
+    input.checked=Number(input.value)===entry?.mine;
+    input.disabled=savingVote;
+    input.nextElementSibling.title=input.value+tr(' из 5',' out of 5');
+    input.setAttribute('aria-label',input.nextElementSibling.title);
+  });
+  $('h3',statsBox).textContent=finishes[finish].join(' ');
+  $('#voteRows').innerHTML=counts.map((v,i)=>'<div><span>'+(i+1)+' ★</span><progress max="'+(count||1)+'" value="'+v+'"></progress><strong>'+v+'</strong></div>').reverse().join('');
+}
+async function loadVotes(color,score){
+  if(savingVote)return;
+  const run=++revision;
+  if(color){savingVote=true;drawVotes();}
+  try{
+    if(localPreview){
+      if(color)store('demo-score-'+color,String(score));
+      demoVotes();
+    }else{
+      const response=await fetch(API+'/ratings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({voter,color,score})});
+      if(!response.ok)throw Error();
+      const result=await response.json();
+      if(run===revision)votes=result;
+    }
+  }catch{if(color)toast(tr('Не удалось сохранить оценку','Rating could not be saved'));}
+  finally{if(run===revision){savingVote=false;drawVotes();}}
+}
+$('.voteStars').onchange=e=>loadVotes(finish,Number(e.target.value));
+$('#ratingCount').onclick=()=>{statsBox.showModal();loadVotes();};
+$('.x',statsBox).onclick=()=>statsBox.close();
+statsBox.onclick=e=>{
+  const box=statsBox.getBoundingClientRect();
+  if(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom)statsBox.close();
+};
+queueMicrotask(()=>loadVotes());
+function dismissLoader(){
+  const splash=$('#introLoading');
+  if(!splash)return;
+  splash.classList.add('leaving');
+  setTimeout(()=>splash.remove(),240);
+}
+const started=performance.now();
+function shopReady(){
+  setTimeout(dismissLoader,Math.max(0,1250-(performance.now()-started)));
+  if(location.hash==='#orders'&&getOrders().length){
+    history.replaceState(null,'',location.pathname);
+    $('#trackBtn').click();
+  }
+}
+
+let chosen='visa';
+function paymentSelector(){
+  const picker=$('#paymentChoices').content.firstElementChild.cloneNode(true);
+  $('legend',picker).textContent=tr('Способ оплаты','Payment method');
+  const enabled=state.online||localPreview;
+  if(!enabled)chosen='visa';
+  const transfer=tr('Перевод на карту','Card transfer');
+  const card=$('input[value=visa]',picker);
+  card.setAttribute('aria-label',transfer);
+  $('b',card.closest('label')).textContent=transfer;
+  picker.querySelectorAll('input').forEach(r=>{
+    r.checked=r.value===chosen;
+    r.disabled=!enabled&&r.value!=='visa';
+  });
+  const note=$('small',picker);
+  function explain(){
+    chosen=$('input:checked',picker).value;
+    if(!enabled)note.textContent=tr('Онлайн-оплата пока недоступна. Доступен перевод на карту.','Online payments are currently unavailable. Use card transfer.');
+    else if(localPreview)note.textContent=tr('Демо · деньги не списываются','Demo · no charge');
+    else if(chosen==='visa')note.textContent=tr('После заказа появятся реквизиты для перевода.','Transfer details appear after checkout.');
+    else note.textContent=tr('На странице mono выбери ','On the mono page, select ')+(chosen==='apple'?'Apple Pay':'Google Pay')+tr('. Доступность зависит от устройства.','. Availability depends on the device.');
+  }
+  picker.onchange=explain;
+  explain();
+  $('#oForm .check').before(picker);
+}
+function onlineAction(o){
+  const amount=o.pay_mode==='full'?o.pay_amount:o.prepay;
+  const method=o.online==='apple'?'Apple Pay':'Google Pay';
+  const info=localPreview
+    ?tr('Демо · платёжная страница банка отключена.','Demo · bank checkout is disabled.')
+    :tr('Подтверди оплату на странице mono. Статус обновится автоматически.','Confirm on the mono payment page. The order status updates automatically.');
+  return '<div class="mono-action"><strong>'+method+' · '+esc(String(amount))+' ₴</strong>'+
+    '<p class="note">'+info+'</p>'+
+    '<button class="btn btn-silver" type="button" data-invoice="'+esc(o.id)+'">'+tr('Перейти к оплате','Continue to payment')+' ↗</button><p class="note" role="status"></p></div>';
+}
+document.addEventListener('click',async e=>{
+  const button=e.target.closest('[data-invoice]');
+  if(!button||button.disabled)return;
+  const id=button.dataset.invoice;
+  const note=button.nextElementSibling;
+  if(localPreview||demo){
+    note.textContent=tr('Демонстрация завершена. Счёт не создавался.','Demo complete. No invoice was created.');
+    return;
+  }
+  const token=getOrders().find(item=>item.id===id)?.t||(lastOrder?.id===id?lastOrder.token:null);
+  button.disabled=true;
+  note.textContent=tr('Проверяем заказ…','Checking order…');
+  try{
+    const r=await fetch(API+'/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,token})});
+    const result=await r.json();
+    if(!r.ok){
+      note.textContent=result.error==='pending'?tr('Счёт создаётся. Повтори чуть позже.','Invoice pending. Retry shortly.'):tr('Не удалось открыть счёт. Свяжись с @bbcbrand и укажи номер заказа.','Contact @bbcbrand with your order number.');
+      return;
+    }
+    if(result.paid){
+      button.hidden=true;
+      note.textContent=tr('Оплата подтверждена','Payment confirmed');
+      refreshTrack(true);
+      return;
+    }
+    if(new URL(result.url).protocol!=='https:')throw Error();
+    if(mini?.initData&&mini.openLink)mini.openLink(result.url);
+    else location.assign(result.url);
+    note.textContent=tr('Статус доступен в «Моих заказах».','See My orders for payment status.');
+  }catch{note.textContent=T('err_net');}
+  finally{button.disabled=false;}
+});
+
+const finishes={black:['Onyx','Black'],white:['Polar','White'],navy:['Midnight','Blue']};
+const scenes={
+  ru:[
+    ['Обзор','Поверни холдер пальцем, чтобы рассмотреть фактуру, швы и обратную сторону.'],
+    ['Карты','В карман помещается от одной до трёх карт. Карты вставляются сверху.'],
+    ['MagSafe','Магнитное кольцо удерживает холдер на iPhone с MagSafe или совместимом чехле. Схема крепления.'],
+    ['NFC','Белая метка видна в верхнем окне на обороте. Поднеси к ней телефон, чтобы открыть NFC-паспорт.']
+  ],
+  en:[
+    ['Overview','Drag to rotate the holder and explore the grain, stitching and back.'],
+    ['Cards','The pocket holds one to three cards. Insert them from the top.'],
+    ['MagSafe','A magnetic ring attaches the holder to your MagSafe iPhone or compatible case. Illustrative view.'],
+    ['NFC','The white tag is visible in the upper opening on the back. Tap it with a phone to view the NFC passport.']
+  ]
+};
+let finish='black',feature=0;
+const viewer=createViewer($('#space'),$('#still'));
+function showStudio(){
+  $('#kind').textContent=T('product');
+  $('#finish').innerHTML=finishes[finish][0]+' <em>'+finishes[finish][1]+'</em>';
+  $('#tones').innerHTML=ORDER.map(k=>'<button data-tone="'+k+'" aria-label="'+cname(k)+'" aria-pressed="'+(k===finish)+'"><span style="--tone:'+SW[k]+'"></span></button>').join('');
+  $('#features').innerHTML=scenes[lang].map(([label],i)=>'<button data-view="'+i+'" aria-pressed="'+(i===feature)+'">'+label+'</button>').join('');
+  $('#story').textContent=scenes[lang][feature][1];
+  $('#zoom').setAttribute('aria-label',lang==='ru'?'Масштаб':'Zoom');
+  $('#spin').setAttribute('aria-label',lang==='ru'?'Вращение 360°':'Rotate 360°');
+  updateNav();
+  if(!state)return;
+  const product=state.products[finish], mode=eff(product);
+  const reserve=$('#reserve');
+  reserve.disabled=false;
+  reserve.innerHTML='<span>'+T(mode==='in_stock'?'order':mode==='out'?'out':'preorder_btn')+'</span><b>'+esc(priceText(product))+' ↗</b>';
+}
+function paintStudio(){
+  $('#still').src=asset(finish,'front');
+  if(viewer)viewer.paint(finish);
+  showStudio();
+}
+$('#tones').onclick=e=>{
+  const b=e.target.closest('[data-tone]');
+  if(!b)return;
+  finish=b.dataset.tone;
+  paintStudio();
+  $('#tones [aria-pressed=true]').focus({preventScroll:true});
+};
+$('#features').onclick=e=>{
+  const b=e.target.closest('[data-view]');
+  if(!b)return;
+  feature=Number(b.dataset.view);
+  if(viewer)viewer.focus(feature);
+  $('#spin').setAttribute('aria-pressed','false');
+  $('#zoom').setAttribute('aria-pressed','false');
+  $('#zoom').textContent='＋';
+  showStudio();
+  $('#features [aria-pressed=true]').focus({preventScroll:true});
+};
+$('#spin').onclick=function(){
+  if(!viewer){current=finish;$('#open3d').click();return;}
+  this.setAttribute('aria-pressed',viewer.toggleSpin());
+};
+$('#zoom').onclick=function(){
+  const on=viewer?viewer.toggleZoom():$('#still').classList.toggle('enlarged');
+  this.setAttribute('aria-pressed',on);
+  this.textContent=on?'−':'＋';
+};
+$('#reserve').onclick=()=>openProduct(finish);
+paintStudio();
+const mini=window.Telegram?.WebApp;
+if(mini){
+  mini.ready();
+  mini.expand();
+  mini.BackButton?.onClick(()=>{
+    const active=document.querySelectorAll('.modal.open');
+    if(active.length)closeModal(active[active.length-1]);
+  });
+  const syncBack=()=>document.querySelector('.modal.open')?mini.BackButton?.show():mini.BackButton?.hide();
+  document.querySelectorAll('.modal').forEach(el=>new MutationObserver(syncBack).observe(el,{attributes:true,attributeFilter:['class']}));
+}
+
+const widgetKey=localPreview?'bbc-demo-pin':'bbc-pin';
+let pinned=readLocal(widgetKey);
+function shareProduct(k){
+  const url=new URL(localPreview?'https://bbcbrand.pages.dev/':location.origin+location.pathname);
+  url.searchParams.set('color',k);
+  const holder=$('#shareProduct');
+  const uri=encodeURIComponent(url.href);
+  const targets=[
+    ['Telegram','https://t.me/share/url?url='+uri+'&text='+encodeURIComponent('BBC · '+finishes[k].join(' '))],
+    ['X','https://twitter.com/intent/tweet?url='+uri],
+    ['Facebook','https://www.facebook.com/sharer/sharer.php?u='+uri],
+    ['LinkedIn','https://www.linkedin.com/sharing/share-offsite/?url='+uri]
+  ];
+  holder.querySelectorAll('a').forEach((a,i)=>{
+    const [name,link]=targets[i];
+    a.href=link;a.target='_blank';a.rel='noopener noreferrer';a.title=name;a.setAttribute('aria-label',name);
+  });
+  const toggle=holder.querySelector('.button-content');
+  holder.querySelector('.text').textContent=tr('Поделиться','Share');
+  const setOpen=v=>{holder.classList.toggle('expanded',v);toggle.setAttribute('aria-expanded',v)};
+  toggle.onclick=()=>setOpen(!holder.classList.contains('expanded'));
+  holder.onkeydown=e=>{if(e.key==='Escape'){e.stopPropagation();setOpen(false);toggle.focus()}};
+  holder.onfocusout=e=>{if(!holder.contains(e.relatedTarget))setOpen(false)};
+  const copy=holder.querySelector('.copyLink');
+  copy.title=tr('Скопировать ссылку','Copy link');copy.setAttribute('aria-label',copy.title);
+  copy.onclick=async()=>{
+    try{await navigator.clipboard.writeText(url.href);toast(tr('Ссылка скопирована','Link copied'))}
+    catch{prompt(copy.title,url.href)}
+    setOpen(false);
+  };
+}
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#shareProduct'))$('#shareProduct.expanded .button-content')?.click()});
+function demoOrder(res){
+  const o={id:res.id,color:res.color,price_txt:res.price_txt,created:Date.now(),delivery:res.delivery,status:'new',preorder:true,pay_mode:'full'};
+  trackCache[o.id]=o;
+  store('sample-bbc',JSON.stringify(o));
+  addOrder({id:o.id,token:'demo'});
+}
+function setupOrders(){
+  if(localPreview){
+    ORD_KEY='sample-orders';SEEN_KEY='sample-seen';
+    try{const o=JSON.parse(readLocal('sample-bbc'));if(o&&ORDER.includes(o.color))trackCache['BBC-DEMO']=o}catch{}
+    const id='DEMO-NP';
+    trackCache[id]={id,color:'black',price_txt:'499 ₴',delivery:'ua',created:Date.now()-86400000,status:'sent',pay:'ok',
+      shipment:{phase:'moving',status:tr('Посылка покинула сортировочный центр в Киеве','Departed the Kyiv sorting center'),city:tr('Киев','Kyiv'),eta:tr('Завтра','Tomorrow'),checked:Date.now()-1800000}};
+    if(!getOrders().some(o=>o.id===id))addOrder({id,token:'demo'});
+  }
+  const k=new URLSearchParams(location.search).get('color');
+  if(ORDER.includes(k)&&state.products[k]){finish=k;paintStudio();openProduct(k)}
+  showWidget();
+}
+function pinLabel(id){return pinned===id?tr('Убрать виджет','Remove widget'):tr('Добавить виджет доставки','Add delivery widget')}
+function pinButton(id){return '<button type="button" class="pinDelivery" data-pin="'+esc(id)+'">'+pinLabel(id)+'</button>'}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-pin]');if(!b)return;
+  pinned=pinned===b.dataset.pin?'':b.dataset.pin;
+  store(widgetKey,pinned);
+  document.querySelectorAll('.pinDelivery').forEach(n=>n.textContent=pinLabel(n.dataset.pin));
+  showWidget();
+  toast(pinned?tr('Виджет добавлен на главную','Widget added to home'):tr('Виджет убран','Widget removed'));
+});
+function showWidget(){
+  const el=$('#deliveryHome'),o=trackCache[pinned];
+  if(!pinned||!o||o.missing){el.hidden=true;return}
+  const d=o.shipment,phase=d?.phase;
+  const progress=({label:8,moving:53,ready:90,received:100})[phase]??(o.status==='sent'&&!d?25:0);
+  const label=({label:tr('ТТН создана','Label created'),moving:tr('В пути','In transit'),ready:tr('Можно забрать','Ready for pickup'),received:tr('Получено','Delivered'),other:tr('Проверь статус','Check status')})[phase]||
+    (o.status==='sent'?tr('Отправлено','Shipped'):o.status==='cancel'?T('st_cancel'):o.pay==='ok'?T('st_pack'):tr('Оформлено','Ordered'));
+  const date=phase==='received'?d.actual:phase==='moving'||phase==='label'?d.eta:'';
+  const ago=d?Math.max(0,Math.floor((Date.now()-d.checked)/60000)):0;
+  const place=d?.city||d?.status||(o.status==='sent'?'ТТН '+(o.ttn||''):cname(o.color));
+  el.hidden=false;
+  el.innerHTML='<button class="parcel" type="button"><span>'+(localPreview?'DEMO · ':'')+(date?phase==='received'?tr('Получено','Delivered'):tr('Ожидается','Expected'):'BBC BRAND')+'</span><strong>'+esc(date?date.replace(/ 00:00:00$/,'').slice(0,16):o.id)+'</strong><b>'+esc(label)+'</b><i><em><svg viewBox="0 0 24 24"><path d="M2 6h12v11H8m-4 0H2V6m12 3h4l4 5v3h-2m-4 0h-2"/><circle cx="6" cy="17" r="2"/><circle cx="18" cy="17" r="2"/></svg></em></i><footer><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg><div><div>'+esc(place)+'</div><small>'+esc(d?(ago?ago+tr(' мин назад',' min ago'):tr('Только что','Just now')):tr('Мои заказы','My orders'))+'</small></div></footer></button>'+pinButton(o.id);
+  el.querySelector('.parcel').onclick=()=>{$('#trackBtn').click();document.querySelectorAll('.ocard').forEach(n=>{if(n.dataset.id===pinned)n.scrollIntoView({block:'nearest'})})};
+  const bar=el.querySelector('em');bar.getBoundingClientRect();bar.style.width=progress+'%';
+}
+function shipping(o){
+  const d=o.shipment;
+  if(!d)return o.npUnavailable?step('err',tr('Нет ответа Новой почты','Carrier unavailable'),tr('Проверим снова автоматически','Retrying automatically')):'';
+  const received=d.phase==='received',other=d.phase==='other';
+  const text=[d.city,d.status,received?d.actual:['label','moving'].includes(d.phase)&&d.eta?tr('Ожидается ','Expected ')+d.eta:''].filter(Boolean).map(esc).join('<br>');
+  return step(other?'err':received?'done':'cur',localPreview?'DEMO · Нова пошта':'Нова пошта',text+'<br><time>'+tr('Проверено ','Checked ')+fmtD(d.checked)+'</time>')+
+    (received||other?'':step('',tr('Получено','Delivered'),''));
+}
+function animateSteps(box){
+  for(const list of box.querySelectorAll('.tl')){
+    const items=Array.from(list.children);
+    let prev=-1;
+    const last=items.findLastIndex(n=>n.className);
+    function paint(end){
+      items.forEach((li,i)=>{
+        li.style.setProperty('--lag',Math.max(0,prev>end?prev-i:i-prev-1)*80+'ms');
+        li.classList.toggle('lit',i<=end);
+        li.classList.toggle('linked',i<end);
+      });prev=end;
+    }
+    items.forEach((li,i)=>{li.tabIndex=0;li.onmouseenter=li.onfocus=()=>paint(i)});
+    list.onmouseleave=()=>paint(last);
+    list.onfocusout=e=>{if(!list.contains(e.relatedTarget))paint(last)};
+    list.getBoundingClientRect();paint(last);
+  }
+}
+function pollOrders(){
+  if(document.hidden||localPreview||!getOrders().length)return;
+  refreshTrack(false);
+}
+setInterval(pollOrders,20000);
+document.addEventListener('visibilitychange',pollOrders);
 
 /* boot */
 $('#yr').textContent = new Date().getFullYear();
 applyLang(); applyTheme();
-load().then(function(){ renderGrid(); tick(); if(demo) toast(T('demo_toast')); updateTrackBtn(); refreshTrack(false); });
+load().then(function(){ setupOrders(); shopReady(); renderGrid(); tick(); if(demo) toast(T('demo_toast')); updateTrackBtn(); refreshTrack(false); });
 var tt;
 function toast(t){ var el = $('#toast'); el.textContent = t; el.classList.add('show'); clearTimeout(tt); tt = setTimeout(function(){ el.classList.remove('show'); }, 4200); }
 })();

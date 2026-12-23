@@ -1,269 +1,326 @@
-<!DOCTYPE html>
-<html lang="ru" data-theme="dark">
-<head>
+<!doctype html>
+<html lang="ru">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Проверка подлинности — BBC BRAND</title>
-<meta name="robots" content="noindex">
-<meta name="theme-color" content="#0a0a0a">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090a0c">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<title>Картхолдер · BBC BRAND</title>
 <link rel="icon" href="/img/logo.png">
-<script>
-(function(){
-  try{
-    var t = localStorage.getItem('bbc_theme'); if(t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
-    var l = localStorage.getItem('bbc_lang');
-    if(!l) l = (navigator.language || 'ru').slice(0,2) === 'en' ? 'en' : 'ru';
-    document.documentElement.setAttribute('lang', l);
-  }catch(e){}
-})();
-</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
 <style>
-:root{
-  --bg:#0a0a0a; --bg2:#111213; --line:#232527; --onyx:#353839;
-  --text:#f2f2f3; --muted:#8f9195; --dim:#5f6165;
-  --stage:radial-gradient(ellipse at 50% 45%,#202224 0%,#0a0a0a 68%);
-  --silver:linear-gradient(100deg,#8e9095 0%,#f4f5f6 35%,#a7a9ad 55%,#eceef0 78%,#9a9ca1 100%);
-  --ok:#e9eaeb; --okbg:#151617; --bad:#ef6b6b; --shadow:rgba(0,0,0,.7);
-}
-html[data-theme="light"]{
-  --bg:#f4f4f2; --bg2:#ffffff; --line:#e3e3e0; --onyx:#d6d6d3;
-  --text:#0b0b0c; --muted:#6b6d71; --dim:#9a9ca0;
-  --stage:radial-gradient(ellipse at 50% 45%,#ffffff 0%,#f4f4f2 68%);
-  --silver:linear-gradient(100deg,#2a2b2d 0%,#6d7075 40%,#1b1c1e 70%,#55585c 100%);
-  --ok:#0b0b0c; --okbg:#ffffff; --shadow:rgba(0,0,0,.28);
-}
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--text);font-family:Montserrat,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:inherit}
-button{font:inherit;color:inherit;cursor:pointer}
-.page{max-width:520px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 22px calc(28px + env(safe-area-inset-bottom));min-height:100vh;display:flex;flex-direction:column}
-.top{display:flex;align-items:center;justify-content:space-between;min-height:44px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;letter-spacing:.2em;font-size:13px}
-.logo-b{width:30px;height:25px;background:var(--silver);-webkit-mask:url(/img/logo.png) center/contain no-repeat;mask:url(/img/logo.png) center/contain no-repeat}
-.tools{display:flex;gap:4px}
-.tools button{background:none;border:0;min-width:44px;min-height:44px;border-radius:12px;color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.08em}
-.tools button:hover{color:var(--text)}
-.tools svg{width:18px;height:18px;vertical-align:middle}
-
-.verdict{text-align:center;margin-top:26px}
-.badge{width:64px;height:64px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;background:var(--okbg);border:1px solid var(--line);box-shadow:0 10px 30px var(--shadow)}
-.badge svg{width:30px;height:30px}
-.badge .ck{stroke-dasharray:30;stroke-dashoffset:30;animation:draw .7s .25s cubic-bezier(.6,0,.2,1) forwards}
-.badge .ring{transform-origin:50% 50%;animation:pop .5s cubic-bezier(.2,1.4,.4,1) both}
-@keyframes draw{to{stroke-dashoffset:0}}
-@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
-h1{margin:0;font-size:24px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
-h1 .silver{background:var(--silver);-webkit-background-clip:text;background-clip:text;color:transparent}
-.verdict p{margin:10px auto 0;max-width:340px;color:var(--muted);font-size:13.5px;line-height:1.55;text-wrap:pretty}
-
-.stage{position:relative;height:340px;margin:8px -22px 0;display:grid;place-items:center;perspective:1100px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;background:var(--stage)}
-.stage:active{cursor:grabbing}
-.obj{position:relative;width:180px;height:263px;transform-style:preserve-3d}
-.face{position:absolute;left:0;top:0;width:180px;height:263px;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:23px;overflow:hidden;background:#111}
-.face img{width:100%;height:100%;object-fit:cover;display:block}
-.f-front{transform:translateZ(4px)}
-.f-back{transform:rotateY(180deg) translateZ(4px)}
-.edge{position:absolute;backface-visibility:visible;border-radius:2px}
-.e-l,.e-r{width:8px;height:225px;top:19px}
-.e-l{left:-4px;transform:rotateY(-90deg)}
-.e-r{left:176px;transform:rotateY(90deg)}
-.e-t,.e-b{width:142px;height:8px;left:19px}
-.e-t{top:-4px;transform:rotateX(90deg)}
-.e-b{top:259px;transform:rotateX(-90deg)}
-.gloss{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen}
-.shadow{position:absolute;left:50%;bottom:34px;width:230px;height:30px;margin-left:-115px;background:radial-gradient(closest-side,var(--shadow),transparent);filter:blur(5px);pointer-events:none}
-.hint{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
-
-.info{margin-top:6px}
-.name{font-size:15px;font-weight:700;letter-spacing:.02em}
-.num{display:flex;align-items:baseline;gap:8px;margin-top:6px}
-.num b{font-size:46px;font-weight:800;letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums;background:var(--silver);-webkit-background-clip:text;background-clip:text;color:transparent}
-.num span{font-size:15px;color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
-.for{margin-top:12px;font-size:15px;font-weight:600;letter-spacing:.02em;color:var(--text)}
-.for i{font-style:normal;color:var(--muted);font-weight:500;margin-right:6px}
-.for[hidden]{display:none}
-.rows{margin-top:18px;border-top:1px solid var(--line)}
-.row{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:13.5px}
-.row dt{color:var(--muted)}
-.row dd{margin:0;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
-.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.08em}
-.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:-1px;border:1px solid rgba(128,128,128,.35)}
-
-.cta{margin-top:26px;display:grid;gap:10px}
-.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:14px;text-decoration:none;font-weight:700;font-size:14px;letter-spacing:.04em}
-.btn.main{background:var(--text);color:var(--bg)}
-.btn.ghost{border:1px solid var(--line);color:var(--text)}
-.btn svg{width:18px;height:18px}
-.foot{margin-top:auto;padding-top:28px;text-align:center;font-size:11px;letter-spacing:.14em;color:var(--dim);text-transform:uppercase}
-
-.bad .badge{border-color:rgba(239,107,107,.4)}
-.bad h1{color:var(--bad)}
-.skel{opacity:.45}
-.hide{display:none!important}
-.fade{animation:fade .5s ease both}
-@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.badge .ck,.badge .ring,.fade{animation:none;stroke-dashoffset:0}}
+*{box-sizing:border-box}body{margin:0;color:#fff;background:#08090b;font:15px -apple-system,BlinkMacSystemFont,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}a,button{color:inherit;cursor:pointer;font:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}button{border:0}button:focus-visible,a:focus-visible{outline:3px solid #a9cfff;outline-offset:5px}
+main{margin:auto;text-align:center;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse 62% 44% at 50% 44%,var(--glow,#46494f),transparent 96%),#08090b}
+main:before,main:after{content:'';position:absolute;z-index:-1;border-radius:50%;border:1px solid #ffffff19;width:110vmax;height:70vmax;left:9%;bottom:68%;transform:rotate(31deg);box-shadow:0 2px 32px #ffffff08}
+main:after{left:auto;right:12%;bottom:auto;top:75%}
+#content,#message{width:min(100%,472px);min-height:100svh;margin:auto;padding:calc(26px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;justify-content:center}
+#content{transition:filter .4s,opacity .4s}
+.micro{font-size:11px;letter-spacing:.21em;text-transform:uppercase;color:#ccd0d7;display:flex;align-items:center;gap:10px;justify-content:center;font-weight:500}
+.check{border-radius:50%;font-size:12px;background:#f2f3f5;color:#15161a;width:18px;line-height:18px;letter-spacing:0;font-weight:bold}
+h1,h2{font:normal clamp(41px,12vw,61px)/1.04 Georgia,'Times New Roman',serif;letter-spacing:-.067em;margin:12px 0}em{color:#bfc2cb;font-weight:400}
+.serial{font:500 14px 'Courier New',monospace;color:#e4e5ea;letter-spacing:.06em}
+#note{margin-top:7px;overflow-wrap:anywhere;color:#d5d6d9}
+#stage{width:100%;height:clamp(223px,44svh,468px);position:relative;touch-action:pan-y;cursor:grab}
+#stage:active{cursor:grabbing}#stage:after{content:"";position:absolute;width:46%;height:4%;border-radius:100%;bottom:5%;left:26%;background:#0009;filter:blur(10px)}
+#gl{width:100%;height:100%;position:fixed;inset:0;pointer-events:none;z-index:4}
+#fallback{height:64%;width:auto;aspect-ratio:2.4/3.5;object-fit:fill;position:absolute;top:23%;left:50%;transform:translateX(-50%) rotate(-7deg);border-radius:12%;box-shadow:6px 15px 23px #0008}
+.primary{display:flex;width:100%;align-items:center;justify-content:space-between;padding:0 24px;height:58px;border-radius:40px;background:#fff;color:#0b0b0c;font:bold 16px 'Courier New',monospace;box-shadow:0 3px 0 #c4c5c7,0 8px 25px #0005;transition:transform .2s}
+.primary:active{transform:scale(.97)}.primary span{font:24px Arial}#take{margin:0 auto 26px}
+dl{width:100%;margin:0;font-size:14px}dl div,footer{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid #ffffff21}dt,footer{color:#aeb1bb}dd{margin:0}footer{width:100%;padding:19px 0 0;font-size:13px}footer a:hover{color:white}
+#message p{color:#c6c7cd;font-size:17px;line-height:1.55;margin:20px 0 34px}
+#veil,#invite{position:fixed;inset:0;opacity:0;pointer-events:none;transition:opacity .36s}#veil{background:#040509a6;z-index:3;backdrop-filter:blur(13px);-webkit-backdrop-filter:blur(13px)}
+#invite{z-index:5;text-align:center}#invite.show{opacity:1;pointer-events:auto}
+#close{position:absolute;top:calc(18px + env(safe-area-inset-top));right:20px;border:1px solid #fff4;width:44px;height:44px;border-radius:50%;font-size:24px;background:#17191ba6}
+#copy,#join{position:absolute;left:50%;transform:translateX(-50%);width:min(90%,410px)}
+#copy{bottom:calc(50% + var(--half) + min(5vh,42px))}
+h2{font-size:clamp(31px,8.1vw,44px);margin:10px auto 0;letter-spacing:-.055em}
+#join{top:calc(50% + var(--half) + min(6vh,54px));width:min(82%,340px)}
+#mobileCard{position:fixed;z-index:4;pointer-events:none;border-radius:5% / 8%}
+#content>div:not(#stage),h1{opacity:calc(1 - var(--lift,0)*.88)}
+body.open{overflow:hidden}body.open #veil{opacity:1;pointer-events:auto}body.open #content{filter:blur(8px);opacity:.57}
+@media(max-height:510px){#copy{bottom:calc(50% + var(--half) + 9px)}#join{top:calc(50% + var(--half) + 12px);height:44px}h2{font-size:25px;margin-top:4px}#close{top:8px;right:8px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-</head>
-<body>
-<main class="page">
-  <div class="top">
-    <a class="brand" href="/"><span class="logo-b" aria-hidden="true"></span>BBC BRAND</a>
-    <div class="tools">
-      <button type="button" id="langBtn" aria-label="Language">EN</button>
-      <button type="button" id="themeBtn" aria-label="Theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
-    </div>
-  </div>
-
-  <section class="verdict" id="verdict">
-    <div class="badge" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="var(--ok)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" id="icon"><path class="ck" d="M5 12.5l4.5 4.5L19 7.5"/></svg>
-    </div>
-    <h1 id="title"><span data-t="checking">Проверяем…</span></h1>
-    <p id="sub"></p>
-  </section>
-
-  <div id="body" class="hide">
-    <div class="stage" id="stage" aria-label="3D">
-      <div class="obj" id="obj">
-        <div class="face f-front"><img id="tFront" alt="" draggable="false"><div class="gloss" id="glossF"></div></div>
-        <div class="face f-back"><img id="tBack" alt="" draggable="false"><div class="gloss" id="glossB"></div></div>
-        <div class="edge e-l"></div><div class="edge e-r"></div><div class="edge e-t"></div><div class="edge e-b"></div>
-      </div>
-      <div class="shadow" aria-hidden="true"></div>
-      <div class="hint" data-t="drag">Покрути модель</div>
-    </div>
-
-    <div class="info fade">
-      <div class="name" id="name"></div>
-      <div class="num"><b id="num">№ 000</b><span id="total">/ 500</span></div>
-      <div class="for" id="forLine" hidden><span id="forName"></span></div>
-      <dl class="rows">
-        <div class="row"><dt data-t="code">Код паспорта</dt><dd class="mono" id="code">—</dd></div>
-        <div class="row" id="tierRow" hidden><dt data-t="tier">Тариф</dt><dd class="mono" id="tier">—</dd></div>
-        <div class="row"><dt data-t="color">Цвет</dt><dd id="color">—</dd></div>
-        <div class="row"><dt data-t="first">Первая проверка</dt><dd id="first">—</dd></div>
-        <div class="row"><dt data-t="scans">Проверок</dt><dd id="scans">—</dd></div>
-      </dl>
-      <a class="btn ghost" id="tierLink" hidden style="margin-top:14px"><span data-t="about">Обзор холдера</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    </div>
-  </div>
-
-  <div class="cta">
-    <a class="btn main" href="/"><span data-t="shop">Перейти в магазин</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    <a class="btn ghost" href="https://t.me/bbcbrand" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.7 19.5c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.2-8.3c.4-.4-.1-.6-.6-.2L6.1 13.2 1.2 11.7c-1.1-.3-1.1-1.1.2-1.6L20.5 2.8c.9-.3 1.7.2 1.4 1.5z"/></svg>@bbcbrand</a>
-  </div>
-
-  <div class="foot">bbcbrand.pages.dev</div>
+<main>
+<section id="message" role="status"><div class="micro">BBC BRAND</div><h1 id="status">Проверяем метку…</h1><p id="hint"></p><a class="primary" hidden id="retry" href="/">В магазин</a></section>
+<section id="content" hidden>
+<div class="micro"><span class="check">✓</span>Оригинал BBC BRAND</div>
+<h1><span id="finish"></span> <em id="shade"></em></h1>
+<div class="serial">Картхолдер <b id="number"></b><span id="total"></span></div>
+<div id="note" hidden></div>
+<div id="stage" aria-label="Объёмный картхолдер. Проведи пальцем для вращения"><img hidden id="fallback" alt="Картхолдер BBC"></div>
+<button class="primary" id="take" aria-haspopup="dialog">Достать карту <span>↑</span></button>
+<dl><div><dt>Цвет</dt><dd id="color"></dd></div><div><dt>Первая проверка</dt><dd id="date"></dd></div><div><dt>Проверок</dt><dd id="count"></dd></div></dl>
+<footer><a href="/">В магазин ↗</a><a href="https://t.me/bbcbrand">@bbcbrand ↗</a></footer>
+</section>
 </main>
-
+<div id="veil"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<img hidden alt="" id="mobileCard">
+<section id="invite" role="dialog" aria-modal="true" aria-labelledby="heading" hidden>
+<button id="close" aria-label="Закрыть">×</button>
+<div id="copy"><div class="micro">Приглашение в</div><h2 id="heading">BIGBUCKSCLUB</h2></div>
+<a class="primary" id="join" rel="noreferrer">Вступить <span>↗</span></a>
+</section>
+<script src="/three.min.js"></script>
 <script>
-(function(){
-var $ = function(s){ return document.querySelector(s); };
-var I18N = {
-  ru:{checking:'Проверяем…', ok_t:'Оригинал', ok_s:'Этот картхолдер прошёл проверку подлинности. NFC-метка зарегистрирована в базе BBC BRAND.',
-      bad_t:'Метка не найдена', bad_s:'Такого кода нет в базе BBC BRAND. Возможно, это подделка — напиши нам в Telegram @bbcbrand.',
-      err_t:'Нет связи', err_s:'Не удалось проверить метку. Проверь интернет и отсканируй ещё раз.',
-      drag:'Покрути модель', tier:'Тариф', about:'Обзор холдера', code:'Код паспорта', color:'Цвет', first:'Первая проверка', scans:'Проверок', shop:'Перейти в магазин',
-      product:'MagSafe-картхолдер BIG BUCKS CLUB', now:'сейчас', black:'Чёрный', red:'Бордовый', white:'Белый', navy:'Тёмно-синий', title:'Проверка подлинности — BBC BRAND'},
-  en:{checking:'Checking…', ok_t:'Authentic', ok_s:'This cardholder has passed the authenticity check. Its NFC tag is registered in the BBC BRAND database.',
-      bad_t:'Tag not found', bad_s:'This code is not in the BBC BRAND database. It may be a fake — message us on Telegram @bbcbrand.',
-      err_t:'No connection', err_s:'Could not verify the tag. Check your connection and scan again.',
-      drag:'Spin the model', tier:'Tier', about:'Cardholder overview', code:'Passport code', color:'Colour', first:'First check', scans:'Checks', shop:'Go to the store',
-      product:'BIG BUCKS CLUB MagSafe cardholder', now:'just now', black:'Black', red:'Burgundy', white:'White', navy:'Navy', title:'Authenticity check — BBC BRAND'}
-};
-var SW = {black:'#141414', red:'#8e0b0b', white:'#f3f1ee', navy:'#1f2a48'};
-var EDGE = {black:['#2a2b2d','#121314'], red:['#7a0606','#4d0303'], white:['#e9e6e2','#cfcac4'], navy:['#2b3656','#161d33']};
-var lang = document.documentElement.lang === 'en' ? 'en' : 'ru';
-var state = 'load', data = null;
-function T(k){ return I18N[lang][k]; }
-
-function pad(n, total){ var w = Math.max(3, String(total).length); return String(n).padStart(w, '0'); }
-function fmtDate(ms){
-  try{ return new Date(ms).toLocaleDateString(lang === 'en' ? 'en-GB' : 'ru-RU', {day:'numeric', month:'long', year:'numeric', timeZone:'Europe/Kyiv'}); }
-  catch(e){ return new Date(ms).toLocaleDateString(); }
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id), stage=$('stage'), gl=$('gl'), motion=matchMedia('(prefers-reduced-motion: reduce)');
+const styles={black:['Onyx','Black','Чёрный','#55575e','#26272b','#111216'],white:['Polar','White','Белый','#50535a','#ededf1','#d6d6d7'],navy:['Midnight','Blue','Тёмно-синий','#364668','#283653','#131b32'],red:['Bordeaux','Red','Бордовый','#63313d','#7a0606','#420209']};
+const smooth=x=>x<=0?0:x>=1?1:x*x*(3-2*x),mix=(a,b,t)=>a+(b-a)*t;
+function artwork(n){
+ const c=document.createElement('canvas');c.width=1536;c.height=960;
+ const g=c.getContext('2d'),gradient=g.createLinearGradient(0,0,1500,970);
+ ['#42454d','#111317','#303138','#07080b','#23242a'].forEach((v,i)=>gradient.addColorStop(i/4,v));g.fillStyle=gradient;g.fillRect(0,0,1536,960);
+ const silver=g.createLinearGradient(150,300,1410,600);
+ ['#959aa4','#fff','#c0c4ce','#f7f9fa','#9296a0'].forEach((v,i)=>silver.addColorStop(i/4,v));
+ g.strokeStyle=silver;g.globalAlpha=.52;g.lineWidth=2;
+ for(let i=0;i<46;i++){g.beginPath();g.ellipse(1315,455,238+i*8,463+i*5,-.8+i*.018,0,2*Math.PI);g.stroke()}
+ g.globalAlpha=1;g.fillStyle=silver;
+ g.font='bold 44px Arial';g.fillText('B I G   B U C K S   C L U B',88,124);
+ g.font='1000 278px Arial';g.fillText('BBC',72,574);
+ g.font='bold 48px Courier New';g.fillText('№ '+String(n).padStart(3,'0'),92,863);
+ g.fillStyle='#fff';g.font='32px Arial';g.fillText('INVITATION',1120,863);
+ g.save();g.translate(1380,296);g.rotate(Math.PI/2);g.font='bold 164px Arial';g.fillText('BBC',0,0);g.restore();
+ return c
 }
-
-function render(){
-  document.title = T('title');
-  document.querySelectorAll('[data-t]').forEach(function(el){ el.textContent = T(el.dataset.t); });
-  $('#langBtn').textContent = lang === 'en' ? 'RU' : 'EN';
-  var v = $('#verdict');
-  if(state === 'load') return;
-  if(state === 'ok'){
-    v.classList.remove('bad');
-    $('#title').innerHTML = esc(T('ok_t')) + ' <span class="silver">BBC</span>';
-    $('#sub').textContent = T('ok_s');
-    $('#name').textContent = T('product') + ' — ' + T(data.color);
-    $('#num').textContent = '№ ' + pad(data.n, data.total);
-    $('#total').textContent = data.n <= data.total ? '/ ' + data.total : '';
-    $('#forName').textContent = data.note || ''; $('#forLine').hidden = !data.note;
-    $('#code').textContent = data.code;
-    if(data.tier){ $('#tierRow').hidden = false; $('#tier').textContent = data.tier.toUpperCase(); $('#name').textContent = T('product') + ' — ' + data.tier.toUpperCase(); }
-    $('#color').innerHTML = '<span class="dot" style="background:'+SW[data.color]+'"></span>' + esc(T(data.color));
-    $('#first').textContent = data.first_scan ? fmtDate(data.first_scan) : T('now');
-    $('#scans').textContent = data.scans;
-  } else {
-    v.classList.add('bad');
-    $('#icon').innerHTML = '<path class="ck" d="M7 7l10 10M17 7 7 17" stroke="var(--bad)"/>';
-    $('#title').textContent = T(state === 'bad' ? 'bad_t' : 'err_t');
-    $('#sub').textContent = T(state === 'bad' ? 'bad_s' : 'err_s');
+function model(data,style,art){
+ const T=window.THREE,renderer=new T.WebGLRenderer({canvas:gl,alpha:true,antialias:true});
+ const scene=new T.Scene(), camera=new T.OrthographicCamera(-1,1,1,-1,.1,3000);
+ camera.position.z=1500;
+ const group=new T.Group();scene.add(group);
+ scene.add(new T.HemisphereLight(0xf2f4ff,0xb9bcc2,2.15));
+ function lamp(x,y,z,s){const l=new T.DirectionalLight(0xffffff,s);l.position.set(x,y,z);scene.add(l)}
+ lamp(-4,5,3,2.15);lamp(3,2,-3,2.2);lamp(6,-3,1,1.3);
+   function shell(w,h,r,depth) {
+    const a=w/2, b=h/2, path=new T.Shape();
+    path.moveTo(-a+r,-b);
+    path.lineTo(a-r,-b);
+    path.quadraticCurveTo(a,-b,a,-b+r);
+    path.lineTo(a,b-r);
+    path.quadraticCurveTo(a,b,a-r,b);
+    path.lineTo(-a+r,b);
+    path.quadraticCurveTo(-a,b,-a,b-r);
+    path.lineTo(-a,-b+r);
+    path.quadraticCurveTo(-a,-b,-a+r,-b);
+    const geometry=new T.ExtrudeGeometry(path,{depth,bevelSize:.019,bevelThickness:.018,bevelSegments:4});
+    geometry.center();
+    const uv=geometry.attributes.uv;
+    const pos=geometry.attributes.position;
+    for(let i=0;i<pos.count;i++){
+      const sign=pos.getZ(i)<0?-1:1;
+      uv.setXY(i,.5+sign*pos.getX(i)/w,.5+pos.getY(i)/h);
+    }
+    return geometry;
   }
-}
-function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  // Width and height follow the 600 x 876 exterior photographs.
+  const halfWidth=1.19, halfHeight=1.745;
+  const windowY=.61;
+  const rim=new T.MeshStandardMaterial({color:0x18181b,roughness:.72});
+  const lining=new T.MeshStandardMaterial({color:0x111113,roughness:.96});
+  const silver=new T.MeshStandardMaterial({color:0xbabcbe,metalness:.46,roughness:.27});
 
-/* 3D */
-var obj = $('#obj'), rx = -12, ry = -30, vx = 0, vy = 0.45, dragging = false, lastX = 0, lastY = 0, idle = 100;
-function setColor(k, tier){
-  $('#tFront').src = tier ? '/img/tier-' + tier + '-front.jpg?v=1' : '/img/' + k + '-front.jpg?v=3';
-  $('#tBack').src = '/img/' + k + '-back.jpg?v=3';
-  document.querySelectorAll('#obj .edge').forEach(function(e){ e.style.background = 'linear-gradient(90deg,'+EDGE[k][1]+','+EDGE[k][0]+','+EDGE[k][1]+')'; });
-}
-function frame(){
-  if(!dragging){
-    idle++;
-    if(idle > 60) vy += (0.45 - vy) * 0.02;
-    ry += vy; rx += vx; vx *= 0.94;
-    rx += (-12 - rx) * 0.03;
+  function outline(pocket){
+    const a=halfWidth, b=halfHeight, r=.33;
+    const path=new T.Shape();
+    path.moveTo(-a,-b+r);
+    path.absarc(-a+r,-b+r,r,Math.PI,1.5*Math.PI,false);
+    path.lineTo(a-r,-b);
+    path.absarc(a-r,-b+r,r,-Math.PI/2,0,false);
+    if(pocket){
+      path.lineTo(a,1.31);
+      path.bezierCurveTo(.93,1.31,1.04,1.475,.82,1.475);
+      path.lineTo(-.82,1.475);
+      path.bezierCurveTo(-1.04,1.475,-.93,1.31,-a,1.31);
+    }else{
+      path.lineTo(a,b-r);
+      path.absarc(a-r,b-r,r,0,Math.PI/2,false);
+      path.lineTo(-a+r,b);
+      path.absarc(-a+r,b-r,r,Math.PI/2,Math.PI,false);
+      const hole=new T.Path();
+      const radius=.333, offset=.213;
+      hole.absarc(0,windowY+offset,radius,Math.PI,0,true);
+      hole.lineTo(radius,windowY-offset);
+      hole.absarc(0,windowY-offset,radius,0,-Math.PI,true);
+      hole.closePath();
+      path.holes.push(hole);
+    }
+    path.closePath();
+    return path;
   }
-  obj.style.transform = 'rotateX(' + rx + 'deg) rotateY(' + ry + 'deg)';
-  var a = ((ry % 360) + 360) % 360;
-  var g = 'radial-gradient(ellipse 60% 80% at ' + (50 + Math.sin(a * Math.PI / 180) * 60) + '% ' + (30 - rx) + '%, rgba(255,255,255,.26), rgba(255,255,255,0) 60%)';
-  $('#glossF').style.background = g; $('#glossB').style.background = g;
-  requestAnimationFrame(frame);
+  function panel(pocket){
+    const depth=pocket ? .035:.073;
+    const geometry=new T.ExtrudeGeometry(outline(pocket),{
+      depth,bevelSize:.014,bevelThickness:.014,bevelSegments:5,curveSegments:24
+    });
+    geometry.translate(0,0,-depth/2);
+    const pos=geometry.attributes.position, uv=geometry.attributes.uv;
+    // Only the outward cap carries ink. The leather inside the slot is plain.
+    const caps=geometry.groups[0], sides=geometry.groups[1];
+    geometry.clearGroups();
+    let start=0, material=-1;
+    for(let i=0;i<caps.count;i+=3){
+      const next=(pos.getZ(i)>0)===pocket?0:2;
+      if(next!==material){
+        if(i>start)geometry.addGroup(start,i-start,material);
+        material=next;
+        start=i;
+      }
+      for(let j=i;j<i+3;j++){
+        const u=.5+(pocket?1:-1)*pos.getX(j)/2.4;
+        const v=.5+pos.getY(j)/3.51;
+        uv.setXY(j,u,v);
+      }
+    }
+    geometry.addGroup(start,caps.count-start,material);
+    geometry.addGroup(sides.start,sides.count,1);
+    const face=new T.MeshStandardMaterial({roughness:.83});
+    const item=new T.Mesh(geometry,[face,rim,lining]);
+    group.add(item);
+    return item;
+  }
+  const front=panel(true),rear=panel(false);
+  // Continuous U-shaped gusset leaves the top open for the cards.
+  const seamPath=new T.Shape();
+  seamPath.moveTo(-1.18,1.30);
+  seamPath.lineTo(-1.18,-1.415);
+  seamPath.absarc(-.86,-1.415,.32,Math.PI,1.5*Math.PI,false);
+  seamPath.lineTo(.86,-1.735);
+  seamPath.absarc(.86,-1.415,.32,-Math.PI/2,0,false);
+  seamPath.lineTo(1.18,1.30);
+  seamPath.lineTo(1.125,1.30);
+  seamPath.lineTo(1.125,-1.415);
+  seamPath.absarc(.86,-1.415,.265,0,-Math.PI/2,true);
+  seamPath.lineTo(-.86,-1.68);
+  seamPath.absarc(-.86,-1.415,.265,-Math.PI/2,-Math.PI,true);
+  seamPath.lineTo(-1.125,1.30);
+  seamPath.closePath();
+  const gusset=new T.Mesh(new T.ExtrudeGeometry(seamPath,{
+    depth:.179,bevelSize:.009,bevelThickness:.009,bevelSegments:3
+  }),rim);
+  gusset.position.z=-.079;
+  group.add(gusset);
+
+ const nfc=new T.Mesh(new T.CylinderGeometry(.46,.46,.02,96),new T.MeshStandardMaterial({color:0xf6f5ef,roughness:.93}));
+ nfc.rotation.x=Math.PI/2;nfc.position.set(0,windowY+.012,-.064);group.add(nfc);
+ front.position.z=.128;rear.position.z=-.128;rim.color.set(style[4]);lining.color.set(style[5]);
+ const loader=new T.TextureLoader();
+ for(const [item,side] of [[front,'front'],[rear,'back']]){
+   const tex=loader.load('/img/'+data.color+'-'+side+'.jpg?v=3',invalidate,undefined,useFallback);
+   tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+   item.material[0].map=tex;item.material[0].color.setScalar(data.color==='black'?.62:1)
+ }
+ const texture=new T.CanvasTexture(art);texture.colorSpace=T.SRGBColorSpace;
+ const card=new T.Mesh(shell(3.52,2.2,.14,.018),[new T.MeshBasicMaterial({map:texture}),silver]);
+ scene.add(card);
+ const shade=document.createElement('canvas');shade.width=shade.height=256;
+ const ctx=shade.getContext('2d'),grad=ctx.createRadialGradient(128,128,0,128,128,128);grad.addColorStop(0,'#0009');grad.addColorStop(1,'#0000');ctx.fillStyle=grad;ctx.fillRect(0,0,256,256);
+ const shadow=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(shade),depthWrite:false}));scene.add(shadow);
+ const blur=document.createElement('canvas');blur.setAttribute('aria-hidden','true');blur.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;filter:blur(13px);opacity:.7;z-index:2';gl.before(blur);
+ let snap=false;
+ function resize(w,h){
+  renderer.setPixelRatio(Math.min(2,devicePixelRatio));renderer.setSize(w,h,false);
+  Object.assign(camera,{left:-w/2,right:w/2,top:h/2,bottom:-h/2});camera.updateProjectionMatrix();snap=false
+ }
+ const local=new T.Vector3(),startQ=new T.Quaternion(),rotation=new T.Quaternion(),target=new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),Math.PI/2);
+ return {resize,draw({x,y,k,angle,pitch,roll,lift,turn,w,h,cw}){
+  group.rotation.set(pitch,angle,roll,'YXZ');group.position.set(x-w/2,h/2-y,0);group.scale.set(k,k,k*.67);
+  group.visible=turn===0;shadow.visible=group.visible;
+  group.updateMatrixWorld();
+  shadow.position.set(x-w/2,h/2-y-1.97*k,-200);shadow.scale.set(3*k,.27*k,1);
+  local.set(0,.52+3.06*lift,.005).applyMatrix4(group.matrixWorld);
+  card.position.set(local.x*(1-turn),local.y*(1-turn),local.z*(1-turn)+turn*300);
+  startQ.copy(group.quaternion).multiply(target);
+  rotation.setFromAxisAngle(new T.Vector3(0,1,0),turn*Math.PI*2);
+  card.quaternion.copy(startQ).slerp(new T.Quaternion(),turn).premultiply(rotation);
+  card.scale.setScalar(mix(k,cw/3.52,turn));
+  if(turn>0&&!snap){
+    card.visible=false;group.visible=true;
+    renderer.render(scene,camera);blur.width=gl.width;blur.height=gl.height;blur.getContext('2d').drawImage(gl,0,0);
+    group.visible=false;card.visible=true;snap=true
+  }
+  if(!turn)snap=false;
+  blur.hidden=!turn;
+  renderer.render(scene,camera)
+ }}
 }
-var stage = $('#stage');
-stage.addEventListener('pointerdown', function(e){ dragging = true; lastX = e.clientX; lastY = e.clientY; vx = vy = 0; stage.setPointerCapture(e.pointerId); });
-stage.addEventListener('pointermove', function(e){
-  if(!dragging) return;
-  var dx = e.clientX - lastX, dy = e.clientY - lastY; lastX = e.clientX; lastY = e.clientY;
-  ry += dx * 0.55; rx = Math.max(-60, Math.min(60, rx - dy * 0.4)); vy = dx * 0.55; vx = -dy * 0.4;
-});
-['pointerup','pointercancel'].forEach(function(t){ stage.addEventListener(t, function(){ dragging = false; idle = 0; }); });
-
-/* controls */
-$('#langBtn').addEventListener('click', function(){ lang = lang === 'en' ? 'ru' : 'en'; document.documentElement.lang = lang; try{ localStorage.setItem('bbc_lang', lang); }catch(e){} render(); });
-$('#themeBtn').addEventListener('click', function(){
-  var t = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-  document.documentElement.setAttribute('data-theme', t); try{ localStorage.setItem('bbc_theme', t); }catch(e){}
-});
-
-/* load */
-var q = new URLSearchParams(location.search);
-var code = q.get('c') || (location.pathname.match(/\/id\/([^/?#]+)/) || [])[1] || '';
-render();
-if(!code){ state = 'bad'; render(); }
-else fetch('/api/tag?c=' + encodeURIComponent(code) + (q.get('peek') === '1' ? '&peek=1' : ''), {cache:'no-store'})
-  .then(function(r){ return r.json().then(function(j){ return [r.status, j]; }); })
-  .then(function(res){
-    if(res[1] && res[1].ok){ data = res[1]; state = 'ok'; setColor(data.color, data.tier); $('#body').classList.remove('hide'); requestAnimationFrame(frame); }
-    else state = res[0] === 404 || res[0] === 400 ? 'bad' : 'err';
-    render();
-  })
-  .catch(function(){ state = 'err'; render(); });
+let viewer,art,dirty=true,raf=0,t=0,goal=0,last=0,yaw=-.39,tilt=.12,drag=null;
+function invalidate(){dirty=true;if(!raf)raf=requestAnimationFrame(frame)}
+function useFallback(){
+ viewer=null;gl.hidden=true;$('fallback').hidden=false;$('mobileCard').src=art.toDataURL();$('mobileCard').hidden=false;invalidate()
+}
+function frame(now){
+ raf=0;
+ const w=gl.clientWidth||innerWidth,h=gl.clientHeight||innerHeight;
+ if(dirty&&viewer)viewer.resize(w,h);
+ dirty=false;
+ const dt=Math.min(55,now-last);last=now;
+ t=motion.matches?goal:Math.max(0,Math.min(1,t+(goal?dt/1520:-dt/1030)));
+ const r=stage.getBoundingClientRect(),lift=smooth((t-.08)/.42),turn=smooth((t-.5)/.5),align=smooth(t/.24);
+ const k=Math.min(r.height/5.1,r.width/3.65)*(1-lift*.12);
+ const x=r.left+r.width/2,y=r.top+r.height*.555+lift*k*.28,cw=Math.min(w*.86,428,h*.72);
+ $('content').style.setProperty('--lift',lift);
+ const angle=mix(yaw,Math.round(yaw/(Math.PI*2))*Math.PI*2-.08,align),pitch=mix(tilt,0,align),roll=-.115*(1-align);
+ if(viewer)viewer.draw({x,y,k,angle,pitch,roll,lift,turn,w,h,cw});
+ else{
+  const parent=turn?document.body:stage;
+  if($('mobileCard').parentNode!==parent)parent.append($('mobileCard'));
+  const scale=mix(k*3.52,cw,turn),top=mix(y-(.52+3.06*lift)*k,h/2,turn);
+  Object.assign($('mobileCard').style,{width:scale+'px',left:mix(x,w/2,turn)+'px',top:top+'px',transform:'translate(-50%,-50%) rotateY('+360*turn+'deg) rotate('+(-97*(1-turn))+'deg)',zIndex:turn?4:0});
+  $('fallback').style.zIndex=turn?0:1;
+ }
+ document.documentElement.style.setProperty('--half',cw*.3125+'px');
+ document.body.classList.toggle('open',turn>0);
+ if(goal&&t>=.96&&!$('invite').classList.contains('show')){
+   $('invite').classList.add('show');$('invite').inert=false;$('join').focus({preventScroll:true})
+ }
+ if(!goal&&!t){$('invite').hidden=true;$('content').inert=false}
+ if(t!==goal)raf=requestAnimationFrame(frame)
+}
+function openCard(){
+ if(goal||t)return;
+ $('invite').hidden=false;$('invite').inert=true;$('content').inert=true;goal=1;last=performance.now();invalidate()
+}
+function closeCard(){
+ if(!goal)return;
+ goal=0;$('invite').classList.remove('show');$('invite').inert=true;
+ $('content').inert=false;$('take').focus({preventScroll:true});last=performance.now();invalidate()
+}
+function init(data){
+ const style=styles[data.color];if(!style||!Number.isSafeInteger(data.n)||data.n<1||data.n>9999999)return failure(false);
+ $('finish').textContent=style[0];$('shade').textContent=style[1];$('color').textContent=style[2];
+ $('number').textContent='№'+data.n;$('total').textContent=data.n<=data.total?' / '+data.total:'';
+ $('count').textContent=data.scans||0;$('date').textContent=data.first_scan?new Date(data.first_scan).toLocaleDateString('ru-RU'):'Ещё не было';
+ $('note').textContent=data.note||'';$('note').hidden=!data.note;
+ $('join').href='https://t.me/bbccoursebot?start=holder_'+data.n;
+ document.title='Картхолдер №'+data.n+' · BBC BRAND';
+ document.documentElement.style.setProperty('--glow',style[3]);
+ $('message').hidden=true;$('content').hidden=false;
+ $('fallback').src='/img/'+data.color+'-front.jpg?v=3';
+ art=artwork(data.n);
+ try{viewer=model(data,style,art)}catch(e){useFallback()}
+ gl.addEventListener('webglcontextlost',useFallback);
+ stage.onpointerdown=e=>{if(!goal){drag=[e.clientX,e.clientY,yaw,tilt];stage.setPointerCapture(e.pointerId)}};
+ stage.onpointermove=e=>{if(drag&&!goal){yaw=drag[2]+(e.clientX-drag[0])*.014;tilt=Math.max(-.6,Math.min(.6,drag[3]+(e.clientY-drag[1])*.008));if(!raf)raf=requestAnimationFrame(frame)}};
+ stage.onpointerup=stage.onpointercancel=()=>drag=null;
+ $('take').onclick=openCard;$('close').onclick=closeCard;
+ $('invite').onclick=e=>{if(e.target===$('invite'))closeCard()};
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCard()});
+ addEventListener('resize',invalidate);addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(frame)},{passive:true});
+ new ResizeObserver(invalidate).observe(stage);invalidate()
+}
+function failure(invalid){
+ $('status').textContent=invalid?'Метка не найдена':'Нет связи с магазином';
+ $('hint').textContent=invalid?'Проверь ссылку или приложи телефон к метке ещё раз.':'Попробуй открыть страницу ещё раз.';
+ $('retry').hidden=false;
+ if(!invalid){$('retry').href=location.href;$('retry').textContent='Попробовать снова'}
+}
+const q=new URLSearchParams(location.search),code=q.get('c')||(location.pathname.match(/^\/id\/([^/]+)/)||[])[1];
+if(!code)failure(true);
+else fetch('/api/tag?c='+encodeURIComponent(code)+(q.get('peek')==='1'?'&peek=1':''),{cache:'no-store'})
+ .then(async r=>{if(!r.ok)return failure([400,404].includes(r.status));const data=await r.json();if(data.ok)init(data);else failure(true)})
+ .catch(()=>failure(false));
 })();
 </script>
-</body>
 </html>

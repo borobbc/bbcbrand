@@ -865,135 +865,6 @@ MIT License, Copyright (c) andrew-manzyk (Andrew Manzyk) */
   }
 }
 
-/* From Uiverse.io by elijahgummer - https://uiverse.io/elijahgummer/young-horse-7
-MIT License, Copyright (c) elijahgummer (Elijah W Gummer) */
-.voteStars {
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-}
-
-.voteStars > input {
-  position: absolute;
-  appearance: none;
-}
-
-.voteStars > label {
-  cursor: pointer;
-  font-size: 30px;
-  position: relative;
-  display: inline-block;
-  transition: transform 0.3s ease;
-}
-
-.voteStars > label > svg {
-  fill: transparent; stroke: white; stroke-width: 32px; overflow: visible;
-  transition: fill 0.3s ease;
-}
-
-.voteStars > label::before,
-.voteStars > label::after {
-  content: "";
-  position: absolute;
-  width: 6px;
-  height: 6px;
-  background-color: #fff;
-  border-radius: 50%;
-  opacity: 0;
-  transform: scale(0);
-  transition:
-    transform 0.4s ease,
-    opacity 0.4s ease;
-  animation: bbc-particle-explosion 1s ease-out;
-}
-
-.voteStars > label::before {
-  top: -15px;
-  left: 50%;
-  transform: translateX(-50%) scale(0);
-}
-
-.voteStars > label::after {
-  bottom: -15px;
-  left: 50%;
-  transform: translateX(-50%) scale(0);
-}
-
-.voteStars > label:hover::before,
-.voteStars > label:hover::after {
-  opacity: 1;
-  transform: translateX(-50%) scale(1.5);
-}
-
-.voteStars > label:hover {
-  transform: scale(1.2);
-  animation: bbc-pulse 0.6s infinite alternate;
-}
-
-.voteStars > label:hover > svg {
-  fill: #fff;
-  filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.9));
-  animation: bbc-shimmer 1s ease infinite alternate;
-}
-
-.voteStars > input:checked + label > svg {
-  fill: #fff;
-  filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.9));
-  animation: bbc-pulse 0.8s infinite alternate;
-}
-
-.voteStars > label:has(~ input:checked) > svg,
-.voteStars > input:checked + label > svg {
-  fill: #fff;
-}
-
-@keyframes bbc-pulse {
-  0% {
-    transform: scale(1);
-  }
-  100% {
-    transform: scale(1.1);
-  }
-}
-
-@keyframes bbc-particle-explosion {
-  0% {
-    opacity: 0;
-    transform: scale(0.5);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.2);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(0.5);
-  }
-}
-
-@keyframes bbc-shimmer {
-  0% {
-    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.5));
-  }
-  100% {
-    filter: drop-shadow(0 0 20px rgba(255, 255, 255, 1));
-  }
-}
-
-.voteStars > input:checked + label:hover,
-.voteStars > input:checked + label:hover ~ label {
-  fill: #fff;
-}
-
-.voteStars > label:hover,
-.voteStars > label:hover ~ label {
-  fill: #fff;
-}
-
-.voteStars label:has(~ input:checked) svg {
-  fill: #fff;
-}
-
 /* From Uiverse.io by 3bdel3ziz-T - https://uiverse.io/3bdel3ziz-T/lucky-bullfrog-15
 MIT License, Copyright (c) 3bdel3ziz-T (3bdel3zizT) */
 #dock {
@@ -1110,7 +981,7 @@ MIT License, Copyright (c) 0xnihilism (0xNihilist ) */
 #dock .dockItem{height:47px;cursor:pointer;padding:10px 20px}
 #dock .dockItem svg{width:20px;height:22px}
 #dock .dockItem:has(:checked):before{top:29px}
-#dock .dockItem:focus-within,.voteStars input:focus-visible + label{outline:2px solid #fff;border-radius:8px}
+#dock .dockItem:focus-within{outline:2px solid #fff;border-radius:8px}
 footer{padding-bottom:calc(105px + env(safe-area-inset-bottom))}
 body:has(.modal.open) #dock{display:none}
 #catalog{scroll-margin-top:68px}
@@ -1120,19 +991,6 @@ body:has(.modal.open) #dock{display:none}
 #saveColor{font-size:22px;line-height:1;padding:6px 9px}
 #saveColor[aria-pressed=true],#onlySaved[aria-pressed=true]{color:#fff}
 #grid [hidden],#catalog [hidden]{display:none!important}
-.rateBar{display:flex;align-items:center;gap:14px;margin:16px 0 0}
-.voteStars{gap:7px}
-.voteStars>label{display:grid;place-items:center;font-size:25px;min-height:34px}
-.voteStars>input{width:1px;height:1px;opacity:0}
-.voteStars:has(label:hover) label svg{fill:transparent;filter:none;animation:none}
-.voteStars:has(label:hover) label:is(:hover,:has(~label:hover)) svg{fill:#fff;animation:bbc-shimmer 1s ease infinite alternate}
-#ratingCount{background:none;border:0;color:#ececec;text-decoration:underline;text-underline-offset:4px;padding:8px 0;font:14px system-ui}
-#voteStats{color:var(--text);background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:24px;width:min(360px,92vw)}
-#voteStats::backdrop{background:#000a;backdrop-filter:blur(8px)}
-#voteStats h3{margin:0 40px 12px 0}
-#voteRows div{display:grid;grid-template-columns:40px 1fr 35px;gap:12px;align-items:center;margin:8px 0}
-#voteRows progress{width:100%;accent-color:#fff}
-#voteRows strong{text-align:right}
 .payChoices{color:#151b27;background:#f8fafc;border:none;border-radius:9px;box-shadow:0 1px 4px #0002;display:flex;flex-direction:column;gap:8px;padding:12px;margin:18px 0;width:100%;min-width:0}
 .payChoices legend{float:left;font-weight:600;font-size:16px}
 .payChoices label{display:flex;justify-content:space-between;position:relative;align-items:center;cursor:pointer;border:1px solid transparent;border-radius:8px;padding:8px;transition:all .5s;overflow:hidden}
@@ -1147,14 +1005,13 @@ body:has(.modal.open) #dock{display:none}
 #oForm .check{margin-top:15px}
 @media(max-width:800px){
   #orbit{height:clamp(215px,34svh,420px)}
-  .rateBar{justify-content:center;margin-top:6px}
   #features .sketch{font-size:13px;padding:9px clamp(7px,2.5vw,15px)}
   .showroom{padding-top:14px}
   #story{margin:8px auto 13px}
   #reserve.sketch{font-size:15px;padding:14px 16px}
 }
 @media(prefers-reduced-motion:reduce){
-  .inkField .inkInput,.inkField:after,.sketch,.voteStars *,.loadingStrip *{animation:none!important}
+  .inkField .inkInput,.inkField:after,.sketch,.loadingStrip *{animation:none!important}
 }
 .payChoices label:has(:disabled){opacity:.4;cursor:not-allowed}
 .mono-action{padding:16px;border:1px solid var(--line);border-radius:16px}
@@ -1177,8 +1034,6 @@ html[data-theme="light"] header .bbc-mark{filter:invert(1)}
 #dock .dockItem>svg{fill:white}
 #dock .dockItem:hover:not(:has(input:checked))>svg{opacity:1;transform:translateY(-2px)}
 #dock .dockItem:has(input:checked)>svg{filter:drop-shadow(0 0 6px #ffffff70)}
-#voteRows progress{accent-color:var(--text)}
-.voteStars input:checked+label>svg,.voteStars label:has(~input:checked)>svg{stroke:white;fill:white}
 
 .e-l,.e-r,.e-t,.e-b{scale:1}.f-front{transform:translateZ(3.35px)}.f-back{transform:rotateY(180deg) translateZ(3.35px)}.e-l,.e-r{width:6.7px}.e-l{left:-3.35px}.e-r{left:236.65px}.e-t,.e-b{height:6.7px}.e-t{top:-3.35px}.e-b{top:346.65px}/* From Uiverse.io by Mohammad-Rahme-576 - https://uiverse.io/Mohammad-Rahme-576/hard-starfish-64
 MIT License, Copyright (c) Mohammad-Rahme-576
@@ -1704,8 +1559,7 @@ body .inkField .inkInput:-webkit-autofill{-webkit-text-fill-color:white;box-shad
   <label class="dockItem" for="profile" title="Профиль"><input type="radio" id="profile" name="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4.25"/><path d="M4 21v-1a8 6 0 0 1 16 0v1"/></svg></label>
 </nav>
 
-<dialog id="voteStats"><button type="button" class="x">×</button>
-<h3></h3><div id="voteRows"></div></dialog>
+
 <script>setTimeout(()=>document.getElementById("introLoading")?.remove(),6500)</script>
 
 <button hidden id="trackBtn" type="button" tabindex="-1"></button>
@@ -1729,53 +1583,7 @@ body .inkField .inkInput:-webkit-autofill{-webkit-text-fill-color:white;box-shad
     <div class="intro">
       <div class="micro" id="kind"></div>
       <h1 id="finish">Onyx <em>Black</em></h1>
-      <div id="tones"></div><div class="rateBar"><div class="voteStars" role="radiogroup">
-  <input value="1" name="rating" type="radio" id="rating-1" />
-  <label title="1 stars" for="rating-1">
-    <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 0 576 512">
-      <path
-        d="M316.9 18C311.6 7 300.4 0 288.1 0s-23.4 7-28.8 18L195 150.3 51.4 171.5c-12 1.8-22 10.2-25.7 21.7s-.7 24.2 7.9 32.7L137.8 329 113.2 474.7c-2 12 3 24.2 12.9 31.3s23 8 33.8 2.3l128.3-68.5 128.3 68.5c10.8 5.7 23.9 4.9 33.8-2.3s14.9-19.3 12.9-31.3L438.5 329 542.7 225.9c8.6-8.5 11.7-21.2 7.9-32.7s-13.7-19.9-25.7-21.7L381.2 150.3 316.9 18z"
-      ></path>
-    </svg>
-  </label>
-
-  <input value="2" name="rating" type="radio" id="rating-2" />
-  <label title="2 stars" for="rating-2">
-    <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 0 576 512">
-      <path
-        d="M316.9 18C311.6 7 300.4 0 288.1 0s-23.4 7-28.8 18L195 150.3 51.4 171.5c-12 1.8-22 10.2-25.7 21.7s-.7 24.2 7.9 32.7L137.8 329 113.2 474.7c-2 12 3 24.2 12.9 31.3s23 8 33.8 2.3l128.3-68.5 128.3 68.5c10.8 5.7 23.9 4.9 33.8-2.3s14.9-19.3 12.9-31.3L438.5 329 542.7 225.9c8.6-8.5 11.7-21.2 7.9-32.7s-13.7-19.9-25.7-21.7L381.2 150.3 316.9 18z"
-      ></path>
-    </svg>
-  </label>
-
-  <input value="3" name="rating" type="radio" id="rating-3" />
-  <label title="3 stars" for="rating-3">
-    <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 0 576 512">
-      <path
-        d="M316.9 18C311.6 7 300.4 0 288.1 0s-23.4 7-28.8 18L195 150.3 51.4 171.5c-12 1.8-22 10.2-25.7 21.7s-.7 24.2 7.9 32.7L137.8 329 113.2 474.7c-2 12 3 24.2 12.9 31.3s23 8 33.8 2.3l128.3-68.5 128.3 68.5c10.8 5.7 23.9 4.9 33.8-2.3s14.9-19.3 12.9-31.3L438.5 329 542.7 225.9c8.6-8.5 11.7-21.2 7.9-32.7s-13.7-19.9-25.7-21.7L381.2 150.3 316.9 18z"
-      ></path>
-    </svg>
-  </label>
-
-  <input value="4" name="rating" type="radio" id="rating-4" />
-  <label title="4 stars" for="rating-4">
-    <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 0 576 512">
-      <path
-        d="M316.9 18C311.6 7 300.4 0 288.1 0s-23.4 7-28.8 18L195 150.3 51.4 171.5c-12 1.8-22 10.2-25.7 21.7s-.7 24.2 7.9 32.7L137.8 329 113.2 474.7c-2 12 3 24.2 12.9 31.3s23 8 33.8 2.3l128.3-68.5 128.3 68.5c10.8 5.7 23.9 4.9 33.8-2.3s14.9-19.3 12.9-31.3L438.5 329 542.7 225.9c8.6-8.5 11.7-21.2 7.9-32.7s-13.7-19.9-25.7-21.7L381.2 150.3 316.9 18z"
-      ></path>
-    </svg>
-  </label>
-
-  <input value="5" name="rating" type="radio" id="rating-5" />
-  <label title="5 star" for="rating-5">
-    <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 0 576 512">
-      <path
-        d="M316.9 18C311.6 7 300.4 0 288.1 0s-23.4 7-28.8 18L195 150.3 51.4 171.5c-12 1.8-22 10.2-25.7 21.7s-.7 24.2 7.9 32.7L137.8 329 113.2 474.7c-2 12 3 24.2 12.9 31.3s23 8 33.8 2.3l128.3-68.5 128.3 68.5c10.8 5.7 23.9 4.9 33.8-2.3s14.9-19.3 12.9-31.3L438.5 329 542.7 225.9c8.6-8.5 11.7-21.2 7.9-32.7s-13.7-19.9-25.7-21.7L381.2 150.3 316.9 18z"
-      ></path>
-    </svg>
-  </label>
-</div>
-<button id="ratingCount" aria-haspopup="dialog" type="button">—</button></div>
+      <div id="tones"></div>
     </div>
     <div id="orbit">
       <div id="space"><img id="still" alt="MagSafe" draggable="false"></div>
@@ -2919,7 +2727,6 @@ function createViewer(space, still) {
 const localPreview=location.protocol==='file:' || document.body.hasAttribute('data-preview');
 const tr=(ru,en)=>lang==='ru'?ru:en;
 const dock=$('#dock'), search=$('#catalogSearch');
-const statsBox=$('#voteStats');
 let saved=new Set(ORDER.filter(k=>readLocal('saved-'+k)==='yes'));
 let onlySaved=false;
 function readLocal(key){
@@ -2987,7 +2794,6 @@ function updateNav(){
   });
   search.placeholder=tr('Поиск по каталогу','Search catalog');
   search.setAttribute('aria-label',search.placeholder);
-  statsBox.querySelector('.x').setAttribute('aria-label',T('close'));
   $('#saveColor')?.remove();
   const heart=document.createElement('button');
   heart.id='saveColor';
@@ -2999,7 +2805,6 @@ function updateNav(){
   };
   $('#tones').append(heart);
   updateHeart();
-  drawVotes();
 }
 search.oninput=filterProducts;
 function syncDock(){
@@ -3032,60 +2837,6 @@ dock.addEventListener('click',e=>{
 });
 addEventListener('scroll',syncDock,{passive:true});
 new MutationObserver(syncDock).observe($('#tModal'),{attributes:true,attributeFilter:['class']});
-const voter=readLocal('bbc-voter')||crypto.randomUUID();
-store('bbc-voter',voter);
-let votes={}, savingVote=false, revision=0;
-function demoVotes(){
-  for(const k of ORDER){
-    const mine=Number(readLocal('demo-score-'+k))||0;
-    votes[k]={mine,counts:[1,2,3,4,5].map(n=>Number(n===mine))};
-  }
-}
-function drawVotes(){
-  const entry=votes[finish];
-  const base={black:[1,3,9,34,78],navy:[0,1,15,49,66],white:[3,7,25,30,70]}[finish];
-  const counts=base.map((v,i)=>v+(entry?.counts[i]||0));
-  const count=counts.reduce((a,b)=>a+b,0);
-  const avg=count?(counts.reduce((a,b,i)=>a+b*(i+1),0)/count).toFixed(2):'—';
-  const summary=avg+' · '+count;
-  $('#ratingCount').textContent=summary;
-  $('#ratingCount').title=tr('Статистика оценок','Rating statistics');
-  $('#ratingCount').setAttribute('aria-label',$('#ratingCount').title+' '+summary);
-  $('.voteStars').setAttribute('aria-label',tr('Оценить','Rate')+' '+cname(finish));
-  $('.voteStars').querySelectorAll('input').forEach(input=>{
-    input.checked=Number(input.value)===entry?.mine;
-    input.disabled=savingVote;
-    input.nextElementSibling.title=input.value+tr(' из 5',' out of 5');
-    input.setAttribute('aria-label',input.nextElementSibling.title);
-  });
-  $('h3',statsBox).textContent=finishes[finish].join(' ');
-  $('#voteRows').innerHTML=counts.map((v,i)=>'<div><span>'+(i+1)+' ★</span><progress max="'+(count||1)+'" value="'+v+'"></progress><strong>'+v+'</strong></div>').reverse().join('');
-}
-async function loadVotes(color,score){
-  if(savingVote)return;
-  const run=++revision;
-  if(color){savingVote=true;drawVotes();}
-  try{
-    if(localPreview){
-      if(color)store('demo-score-'+color,String(score));
-      demoVotes();
-    }else{
-      const response=await fetch(API+'/ratings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({voter,color,score})});
-      if(!response.ok)throw Error();
-      const result=await response.json();
-      if(run===revision)votes=result;
-    }
-  }catch{if(color)toast(tr('Не удалось сохранить оценку','Rating could not be saved'));}
-  finally{if(run===revision){savingVote=false;drawVotes();}}
-}
-$('.voteStars').onchange=e=>loadVotes(finish,Number(e.target.value));
-$('#ratingCount').onclick=()=>{statsBox.showModal();loadVotes();};
-$('.x',statsBox).onclick=()=>statsBox.close();
-statsBox.onclick=e=>{
-  const box=statsBox.getBoundingClientRect();
-  if(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom)statsBox.close();
-};
-queueMicrotask(()=>loadVotes());
 function dismissLoader(){
   const splash=$('#introLoading');
   if(!splash)return;

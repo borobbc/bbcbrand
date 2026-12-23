@@ -34,6 +34,10 @@ export async function onRequestPost({ request, env }) {
   } else {
     o.np = clean(d.np, 60);
   }
+  if (d.online === "apple" || d.online === "google") {
+    if (!env.MONO_TOKEN) return json({error:"Онлайн-оплата недоступна"},409);
+    o.online=d.online;
+  }
   o.prepay = o.delivery === "eu" ? 390 : 150;
   if (!ORDER.includes(o.color)) return json({ error: "Неизвестный цвет" }, 400);
   const need = o.delivery === "eu"
@@ -68,13 +72,14 @@ export async function onRequestPost({ request, env }) {
       if (promo.price) { o.price_full_txt = o.price_txt; o.price = promo.price; o.price_txt = priceTxt({ price: promo.price }); }
     }
     if (o.pay_mode === "full") o.pay_amount = o.price || null;
+    if(o.online && o.pay_mode==="full" && !(o.pay_amount>0))return json({error:"Цена не задана"},409);
     st.orders = [...(st.orders || []), o].slice(-500);
     await save(env, st);
 
     await Promise.all(adminIds(env).map((id) =>
-      tg(env, "sendMessage", { chat_id: id, text: (o.preorder ? "🕓 Новый ПРЕДЗАКАЗ с сайта (полная оплата)!\n\n" : "🔔 Новый заказ с сайта!\n\n") + orderText(o), parse_mode: "HTML", reply_markup: orderKeyboard(o) })
+      tg(env, "sendMessage", { chat_id: id, text: (o.preorder ? "🕓 Новый ПРЕДЗАКАЗ с сайта (полная оплата)!\n\n" : "🔔 Новый заказ с сайта!\n\n") + orderText(o) + (o.online ? "\n💳 mono · "+(o.online==="apple"?"Apple Pay":"Google Pay")+" · ожидается оплата" : ""), parse_mode: "HTML", reply_markup: orderKeyboard(o) })
     ));
-    return json({ ok: true, id: o.id, promo: o.promo || null, discount: o.discount || 0, price_txt: o.price_txt, price_full_txt: o.price_full_txt || null, token: o.token, delivery: o.delivery, prepay: o.prepay, pay_mode: o.pay_mode || "prepay", pay_amount: o.pay_amount || null, preorder: !!o.preorder, payment: st.payment, card: st.card || null });
+    return json({ ok: true, online:o.online, id: o.id, promo: o.promo || null, discount: o.discount || 0, price_txt: o.price_txt, price_full_txt: o.price_full_txt || null, token: o.token, delivery: o.delivery, prepay: o.prepay, pay_mode: o.pay_mode || "prepay", pay_amount: o.pay_amount || null, preorder: !!o.preorder, payment: st.payment, card: st.card || null });
   } catch (e) {
     return json({ error: "Ошибка сервера. Попробуй ещё раз или напиши нам в Telegram." }, 500);
   }

@@ -16,7 +16,6 @@
 <script>
 (function(){
   try{
-    var t = localStorage.getItem('bbc_theme'); if(t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
     var l = localStorage.getItem('bbc_lang'); if(l === 'en' || l === 'ru') document.documentElement.setAttribute('lang', l);
   }catch(e){}
 })();
@@ -1427,6 +1426,62 @@ MIT License, Copyright (c) Mohammad-Rahme-576
 #tList .tl .tx small{font-size:14px;line-height:1.5}
 #tList .tl time{font-size:13px}
 @media(prefers-reduced-motion:reduce){#tList .tl li *,#tList .tl li:after,#shareProduct *,#deliveryHome *,#catalog .prod .ph img{transition:none!important;animation:none!important}#catalog .prod:is(:hover,:active,:focus-visible) .ph img{transform:none}}
+:root{color-scheme:dark}
+body .inkField .inkInput{background:#0b0c0f;color:#fff;caret-color:#fff;border-color:#353639}
+body .inkField .inkInput:focus{background:#07080a;color:#fff;border-color:#fff}
+body .inkField .inkInput::placeholder{color:#c1c2c6;opacity:1}
+body .inkField .inkInput:focus::placeholder,body .inkField::after{color:#fff}
+body .inkField .inkInput.err{border-color:var(--bad)}
+body .inkField .inkInput:-webkit-autofill{-webkit-text-fill-color:white;box-shadow:inset 0 0 0 80px #0b0c0f,8px 8px 0 #000}
+#dock{width:min(330px,calc(100vw - 20px));padding-inline:6px}
+#dock .dockItem{padding:10px 0;flex:1;position:relative;text-align:center}
+#dock .dockItem:has(input:checked)::before{width:20px;left:calc(50% - 10px)}
+#dock .dockItem[for=profile] svg{fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round}
+#trackDot:not([hidden]){position:absolute;top:5px;right:18%;background:white;width:7px;height:7px;box-shadow:0 0 0 2px #000;border-radius:50%}
+#catalog{scroll-margin-top:20px}
+@media(max-width:800px){#studio .showroom{padding-top:max(24px,env(safe-area-inset-top))}}
+#memberView[hidden],#memberView [hidden],body.memberOpen>main,body.memberOpen>footer,#trackBtn{display:none!important}
+#memberView{min-height:100svh;padding:max(36px,env(safe-area-inset-top)) 18px calc(108px + env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% -10%,#24262c 0%,#0a0b0e 52%,#070709 90%);color:#fff}
+.memberPage{margin:0 auto;width:min(100%,470px)}
+.memberHeadingRow,#myParcels,.memberIdentity,.memberLine,.memberMode,.avatarActions{display:flex;align-items:center}
+.memberHeadingRow,#myParcels{justify-content:space-between}
+#memberHeading{font:400 clamp(44px,9vw,64px)/1.12 Georgia,serif;letter-spacing:-.055em;outline:none;margin:0 0 22px;color:#fff}
+.memberLink,#memberView .memberMode button,#myParcels{background:none;border:0;color:#d2d3d8;padding:10px 0;font:500 14px/1.4 system-ui}
+.memberLink:hover,#myParcels:hover{color:#fff}
+#memberView #langBtn{border-radius:100px;border:1px solid #ffffff38;padding:6px 12px;align-self:flex-start;margin-top:10px;font-size:13px}
+.memberPanel{border:1px solid #ffffff20;border-radius:26px;padding:clamp(18px,5vw,28px);background:linear-gradient(148deg,#1d1e22,#111214 60%);box-shadow:0 24px 60px -32px #000}
+.memberMode{padding:4px;gap:4px;border-radius:40px;background:#09090b;border:1px solid #ffffff12}
+#memberView .memberMode button{flex:1;border-radius:35px;transition:background .2s;color:#bdbec1;font-weight:600}
+#memberView .memberMode button[aria-pressed=true]{color:#000;background:#fff}
+#memberView .field{display:block;margin:20px 0 0;min-width:0;color:#e6e6e9;font:500 14px/1.5 system-ui}
+#memberView .inkField{margin-top:6px;max-width:none}
+#memberView .inkInput{height:52px;font-size:16px}
+#memberView .btn{font-weight:bold;min-height:50px;width:100%;margin-top:24px}
+#memberView .btn:disabled{opacity:.6;cursor:wait}
+.memberHint,#memberNotice{font:400 13px/1.5 system-ui;color:#afb0b6;margin:14px 0 0}
+#memberNotice{padding:12px 16px;color:#fff;border:1px solid #ffffff29;border-radius:14px;background:#191a1e}
+#memberNotice[data-error=true]{color:#ffc7c7;border-color:#ec8a8a66}
+.memberIdentity{gap:18px;min-width:0}
+.memberBio{min-width:0;flex:1}
+.memberLine{gap:10px}
+.memberLine h2{font:500 24px/1.2 system-ui;letter-spacing:-.04em;margin:0;overflow-wrap:anywhere;min-width:0}
+.memberEmail{color:#b5b6bc;display:block;font:13px/1.4 system-ui;overflow-wrap:anywhere;margin-top:5px}
+.memberStar{display:inline-flex;align-items:center;gap:6px;flex:none;border-radius:18px;color:#101113;background:white;padding:4px 10px;font:700 14px/1.2 system-ui}
+.memberPic{flex:none;width:clamp(66px,18vw,88px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;overflow:hidden;font:italic 37px/1 Georgia,serif;color:#fff;border:1px solid #ffffff45;background:radial-gradient(ellipse at 30% 15%,#50525c 0%,#191a1d 60%,#050506)}
+.memberPic img{display:block;width:100%;height:100%;object-fit:cover}
+.avatarActions{flex-wrap:wrap;column-gap:16px}
+.avatarActions .memberLink,.memberBio .memberLink{text-decoration:underline;text-underline-offset:4px}
+#memberView .memberTools{border-top:1px solid #ffffff24;margin-top:22px;padding-top:8px}
+#myParcels{width:100%;font:500 19px/1.3 system-ui;letter-spacing:-.025em;color:white;text-align:left}
+#parcelSection{margin-top:26px;padding:16px 4px 0;border-top:1px solid #ffffff2b}
+#memberView #deliveryHome:not([hidden]){padding-top:12px;gap:14px}
+#memberView .parcel footer{padding:0}
+#signOut{margin:20px 0 0;color:#b6b6bd}
+#memberView button:focus-visible{outline:2px solid white;outline-offset:4px}
+#memberView .memberLink:disabled{opacity:.6}
+#memberView .memberPanel.busy{pointer-events:none}
+@media(min-width:800px){#memberView{padding-top:7svh}}
+
 </style>
 </head>
 <body>
@@ -1631,7 +1686,7 @@ MIT License, Copyright (c) Mohammad-Rahme-576
     </svg>
   </label>
   <label title="notifications" for="notifications" class="dockItem">
-    <input id="notifications" name="page" type="radio" />
+    <input id="notifications" name="page" type="radio" /><span id="trackDot" hidden></span>
     <svg
       xmlns="http://www.w3.org/2000/svg"
       fill="inherit"
@@ -1646,35 +1701,30 @@ MIT License, Copyright (c) Mohammad-Rahme-576
       ></path>
     </svg>
   </label>
+  <label class="dockItem" for="profile" title="Профиль"><input type="radio" id="profile" name="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4.25"/><path d="M4 21v-1a8 6 0 0 1 16 0v1"/></svg></label>
 </nav>
 
 <dialog id="voteStats"><button type="button" class="x">×</button>
 <h3></h3><div id="voteRows"></div></dialog>
 <script>setTimeout(()=>document.getElementById("introLoading")?.remove(),6500)</script>
 
-<header>
-  <div class="wrap nav">
-    <a class="brand" href="#top" data-i18n-aria="aria_home" aria-label="BBC BRAND — на главную">
-      <img class="bbc-mark" src="img/bbc.jpg" alt="BBC"></a>
-    <nav class="nav-links" data-i18n-aria="aria_menu" aria-label="Меню">
-      <a class="hide-m" href="#catalog" data-i18n="nav_catalog">Каталог</a>
-      <a class="hide-m" href="#nfc" data-i18n="nav_nfc">Проверка</a>
-      <a class="hide-m" href="#delivery" data-i18n="nav_delivery">Доставка</a>
-      <button class="tgl trk" type="button" id="trackBtn" hidden aria-label="Мои заказы"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg><span class="bd" id="trackDot" hidden></span></button>
-      <button class="tgl" type="button" id="langBtn" aria-label="Switch to English">EN</button>
-      <button class="tgl" type="button" id="themeBtn" aria-label="Светлая тема">
-        <svg id="themeIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
-      </button>
-      <a class="tg-btn" href="https://t.me/bbcbrand" target="_blank" rel="noopener" aria-label="Telegram @bbcbrand">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 4.5 2.8 11.7c-.9.4-.9 1 .1 1.3l4.6 1.4 1.8 5.4c.2.6.4.7.9.3l2.6-2.2 4.9 3.6c.8.5 1.3.2 1.5-.7L22.6 5.6c.3-1.2-.3-1.6-1.1-1.1z"/><path d="m7.5 14.4 9.8-6.2"/></svg>
-        <span class="hide-m">@bbcbrand</span>
-      </a>
-    </nav>
+<button hidden id="trackBtn" type="button" tabindex="-1"></button>
+<section hidden id="memberView" aria-labelledby="memberHeading">
+  <div class="memberPage">
+    <div class="memberHeadingRow"><h1 id="memberHeading" tabindex="-1"></h1><button type="button" id="langBtn" class="memberLink">EN</button></div>
+    <div id="memberContent"></div>
+    <p id="memberNotice" role="status" hidden></p>
+    <div id="parcelSection">
+      <button type="button" id="myParcels"><span></span><span aria-hidden="true">↗</span></button>
+      <aside id="deliveryHome" hidden></aside>
+      <p id="parcelHint" class="memberHint"></p>
+    </div>
+    <button type="button" id="signOut" class="memberLink" hidden></button>
   </div>
-</header>
+</section>
 
 <main id="top">
-<aside id="deliveryHome" hidden></aside><section id="studio">
+<section id="studio">
   <div class="wrap showroom">
     <div class="intro">
       <div class="micro" id="kind"></div>
@@ -2387,7 +2437,7 @@ function syncCard(j){ if(j && 'card' in j && state) state.card = j.card; }
 function submitOrder(e){
   e.preventDefault();
   var f = e.target, err = $('#ferr'), bad = [];
-  var data = {color: current, delivery: dlv, online:chosen};
+  var data = {color: current, delivery: dlv, online:chosen, member:member?.id};
   ['last_name','first_name','phone','country','city','np','zip','address','telegram','comment'].forEach(function(n){ data[n] = (f.elements[n].value||'').trim(); });
   data.promo = (f.elements.promo.value||'').trim().toUpperCase();
   f.querySelectorAll('input').forEach(function(i){ i.classList.remove('err'); });
@@ -2401,6 +2451,7 @@ function submitOrder(e){
   err.textContent = '';
   var sb = $('#fsub'); sb.disabled = true; sb.textContent = T('sending');
   var done = function(res){ res.color = data.color; res.delivery = data.delivery; lastOrder = res; if(res.token){addOrder(res);trackCache[res.id]={...res,status:'new',created:Date.now()};refreshTrack(false)}else if(localPreview)demoOrder(res); formData = null; renderDone(); };
+  if(demo&&!localPreview){err.textContent=T('err_net');sb.disabled=false;sb.textContent=T('submit');return}
   if(demo){ setTimeout(function(){ const p=state.products[data.color];
       done({id:'BBC-DEMO',demo:true,online:chosen==='visa'?null:chosen,pay_mode:'full',pay_amount:p.price,preorder:true,price_txt:priceText(p)}); }, 500); return; }
   fetch(API + '/order', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data)})
@@ -2414,24 +2465,26 @@ function submitOrder(e){
 
 /* my orders + tracking */
 var ORD_KEY = 'bbc_orders', SEEN_KEY = 'bbc_orders_seen', trackCache = {};
-function getOrders(){ try{ var a = JSON.parse(localStorage.getItem(ORD_KEY) || '[]'); return Array.isArray(a) ? a.filter(function(o){ return o && o.id && o.t; }) : []; }catch(e){ return []; } }
-function addOrder(res){ var a = getOrders().filter(function(o){ return o.id !== res.id; }); a.unshift({id:res.id, t:res.token}); store(ORD_KEY, JSON.stringify(a.slice(0,10))); updateTrackBtn(); }
+function getOrders(){return member?member.orders:guestOrders()}
+function guestOrders(){ try{ var a = JSON.parse(localStorage.getItem(ORD_KEY) || '[]'); return Array.isArray(a) ? a.filter(function(o){ return o && o.id && o.t; }) : []; }catch(e){ return []; } }
+function addOrder(res){ var a = getOrders().filter(function(o){ return o.id !== res.id; }); a.unshift({id:res.id, t:res.token}); if(member)member.orders=a.slice(0,10);else store(ORD_KEY, JSON.stringify(a.slice(0,10))); updateTrackBtn(); }
 function sigOf(o){ return [o.status, o.pay || '', o.ttn || '',o.shipment?.status,o.shipment?.city,o.shipment?.eta,o.npUnavailable].join('|'); }
 function updateTrackBtn(){
   var has = getOrders().length > 0, b = $('#trackBtn'); b.hidden = !has; b.setAttribute('aria-label', T('trk_btn')); b.title = T('trk_btn');
-  if(!has) return;
+  if(!has){$('#trackDot').hidden=true;return;}
   var seen = {}; try{ seen = JSON.parse(localStorage.getItem(SEEN_KEY) || '{}'); }catch(e){}
   var changed = Object.keys(trackCache).some(function(id){ return trackCache[id] && !trackCache[id].missing && seen[id] !== sigOf(trackCache[id]); });
   $('#trackDot').hidden = !changed;
 }
 function markSeen(){ var seen = {}; Object.keys(trackCache).forEach(function(id){ if(trackCache[id] && !trackCache[id].missing) seen[id] = sigOf(trackCache[id]); }); store(SEEN_KEY, JSON.stringify(seen)); $('#trackDot').hidden = true; }
 function refreshTrack(render){
-  var a = getOrders(); if(!a.length || demo) return Promise.resolve();
+  const epoch=accountEpoch;var a = getOrders(); if(!a.length || demo) return Promise.resolve();
   return fetch(API + '/track?id=' + encodeURIComponent(a.map(function(o){ return o.id; }).join(',')) + '&t=' + encodeURIComponent(a.map(function(o){ return o.t; }).join(',')), {cache:'no-store'})
     .then(function(r){ return r.json(); })
-    .then(function(j){ if(!j.ok) throw 0; let changed=false;
-      j.orders.forEach(o=>{const old=trackCache[o.id];if(!old||sigOf(old)!==sigOf(o))changed=true;trackCache[o.id]=o});
+    .then(function(j){ if(epoch!==accountEpoch)return;if(!j.ok) throw 0;let paidChanged=false;let changed=false;
+      j.orders.forEach(o=>{const old=trackCache[o.id];if(!old||sigOf(old)!==sigOf(o))changed=true;if(old&&(old.pay!==o.pay||old.status!==o.status))paidChanged=true;trackCache[o.id]=o});
       const active=$('#tModal').classList.contains('open');
+      if(paidChanged&&member)readAccount();
       if(render||changed&&active){renderTrack();if(active)markSeen()}
       if(changed||render)showWidget();else if(pinned&&trackCache[pinned]?.shipment&&$('#deliveryHome small'))$('#deliveryHome small').textContent=tr('Только что','Just now');
       updateTrackBtn(); })
@@ -2442,6 +2495,7 @@ var IC_X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
 function fmtD(ms){ try{ return new Date(ms).toLocaleString(lang==='en'?'en-GB':'ru-RU', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit', timeZone:'Europe/Kyiv'}); }catch(e){ return ''; } }
 function step(cls, title, sub){ return '<li class="'+cls+'"><span class="ic">'+(cls==='done'?IC_OK:cls==='err'?IC_X:'')+'</span><span class="tx"><b>'+title+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</span></li>'; }
 function renderTrack(){
+  if(!getOrders().length){$('#tList').textContent=tr('Здесь появятся статусы твоих заказов.','Order updates will appear here.');return}
   var a = getOrders(), box = $('#tList');
   var got = a.map(function(x){ return trackCache[x.id]; }).filter(function(o){ return o && !o.missing; });
   var paid = got.filter(function(o){ return o.status !== 'cancel' && (o.pay === 'ok' || o.status === 'paid' || o.status === 'sent'); }).length;
@@ -2539,7 +2593,7 @@ function applyLang(){
   document.querySelectorAll('[data-i18n]').forEach(function(el){ el.textContent = T(el.getAttribute('data-i18n')); });
   document.querySelectorAll('[data-i18n-aria]').forEach(function(el){ el.setAttribute('aria-label', T(el.getAttribute('data-i18n-aria'))); });
   var lb = $('#langBtn'); lb.textContent = T('lang_btn'); lb.setAttribute('aria-label', T('lang_to'));
-  applyThemeLabel();
+
   if(state){
     renderGrid(); tick();
     var v = modalView();
@@ -2549,24 +2603,7 @@ function applyLang(){
   updateTrackBtn(); if($('#tModal').classList.contains('open')) renderTrack();
   renderNfcBox();
 }
-$('#langBtn').addEventListener('click', function(){ lang = lang==='ru' ? 'en' : 'ru'; store('bbc_lang', lang); applyLang();showWidget(); });
-
-/* theme */
-var SUN = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
-var MOON = '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>';
-
-function theme(){ return root.getAttribute('data-theme') === 'light' ? 'light' : 'dark'; }
-function applyThemeLabel(){
-  var light = theme()==='light';
-  $('#themeIco').innerHTML = light ? MOON : SUN;
-  $('#themeBtn').setAttribute('aria-label', light ? T('theme_to_dark') : T('theme_to_light'));
-}
-function applyTheme(){
-  var light = theme()==='light';
-  var mt = document.querySelector('meta[name="theme-color"]'); if(mt) mt.setAttribute('content', light ? '#ffffff' : '#0a0a0a');
-  applyThemeLabel();
-}
-$('#themeBtn').addEventListener('click', function(){ root.setAttribute('data-theme', theme()==='light' ? 'dark' : 'light'); store('bbc_theme', theme()); applyTheme(); });
+$('#langBtn').addEventListener('click', function(){ lang = lang==='ru' ? 'en' : 'ru'; store('bbc_lang', lang); applyLang();if(isMemberView())renderAccount();else showWidget(); });
 
 /* 3D viewer */
 var rx = -14, ry = -28, vx = 0, vy = 0.25, dragging = false, raf = 0, lastX = 0, lastY = 0, idleT = 0, cur3d = 'black';
@@ -2943,7 +2980,7 @@ function updateHeart(){
   button.setAttribute('aria-label',liked?tr('Убрать из избранного','Remove favorite'):tr('В избранное','Save favorite'));
 }
 function updateNav(){
-  const names=[tr('Главная','Home'),tr('Каталог','Catalog'),tr('Избранное','Favorites'),T('trk_btn')];
+  const names=[tr('Главная','Home'),tr('Каталог','Catalog'),tr('Избранное','Favorites'),T('trk_btn'),tr('Профиль','Profile')];
   dock.querySelectorAll('label').forEach((el,i)=>{
     el.title=names[i];
     el.querySelector('input').setAttribute('aria-label',names[i]);
@@ -2966,6 +3003,7 @@ function updateNav(){
 }
 search.oninput=filterProducts;
 function syncDock(){
+  if(isMemberView()){$('#profile',dock).checked=true;return}
   const inCatalog=$('#catalog').getBoundingClientRect().top<innerHeight*.48;
   const id=$('#tModal').classList.contains('open')?'notifications':inCatalog?(onlySaved?'favorite':'cart'):'home';
   $('#'+id,dock).checked=true;
@@ -2980,8 +3018,10 @@ function goCatalog(favorites){
 $('#onlySaved').onclick=()=>goCatalog(!onlySaved);
 dock.addEventListener('click',e=>{
   if(e.target.tagName!=='INPUT')return;
+  if(e.target.id==='profile'){if(!isMemberView())openAccount();return}
+  if(isMemberView()){leaveAccount();if(location.hash==='#profile')history.replaceState(null,'',location.pathname+location.search)}
   switch(e.target.id){
-    case 'home':scrollTo({top:0,behavior:'smooth'});break;
+    case 'home':scrollTo({top:0,behavior:'smooth'});syncDock();break;
     case 'cart':goCatalog(false);break;
     case 'favorite':goCatalog(true);break;
     case 'notifications':
@@ -3259,19 +3299,25 @@ function setupOrders(){
   if(ORDER.includes(k)&&state.products[k]){finish=k;paintStudio();openProduct(k)}
   showWidget();
 }
-function pinLabel(id){return pinned===id?tr('Убрать виджет','Remove widget'):tr('Добавить виджет доставки','Add delivery widget')}
+function pinLabel(id){return pinned===id?tr('Убрать виджет','Remove widget'):tr('Добавить виджет в профиль','Pin delivery to profile')}
 function pinButton(id){return '<button type="button" class="pinDelivery" data-pin="'+esc(id)+'">'+pinLabel(id)+'</button>'}
-document.addEventListener('click',e=>{
-  const b=e.target.closest('[data-pin]');if(!b)return;
-  pinned=pinned===b.dataset.pin?'':b.dataset.pin;
-  store(widgetKey,pinned);
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-pin]');if(!b||b.disabled)return;
+  const next=pinned===b.dataset.pin?'':b.dataset.pin;
+  if(member){
+    if(memberBusy)return;
+    memberBusy=true;memberRev++;b.disabled=true;
+    try{swapMember(await profileRequest({action:'pin',pin:next}))}
+    catch(err){toast(accountError(err.message));return}
+    finally{memberBusy=false;b.disabled=false}
+  }else{pinned=next;store(widgetKey,pinned)}
   document.querySelectorAll('.pinDelivery').forEach(n=>n.textContent=pinLabel(n.dataset.pin));
   showWidget();
-  toast(pinned?tr('Виджет добавлен на главную','Widget added to home'):tr('Виджет убран','Widget removed'));
+  toast(pinned?tr('Виджет добавлен в профиль','Widget pinned to profile'):tr('Виджет убран','Widget removed'));
 });
 function showWidget(){
   const el=$('#deliveryHome'),o=trackCache[pinned];
-  if(!pinned||!o||o.missing){el.hidden=true;return}
+  if(!pinned||!o||o.missing||o.status==='cancel'){el.hidden=true;el.replaceChildren();deliveryCopy();return}
   const d=o.shipment,phase=d?.phase;
   const progress=({label:8,moving:53,ready:90,received:100})[phase]??(o.status==='sent'&&!d?25:0);
   const label=({label:tr('ТТН создана','Label created'),moving:tr('В пути','In transit'),ready:tr('Можно забрать','Ready for pickup'),received:tr('Получено','Delivered'),other:tr('Проверь статус','Check status')})[phase]||
@@ -3279,7 +3325,7 @@ function showWidget(){
   const date=phase==='received'?d.actual:phase==='moving'||phase==='label'?d.eta:'';
   const ago=d?Math.max(0,Math.floor((Date.now()-d.checked)/60000)):0;
   const place=d?.city||d?.status||(o.status==='sent'?'ТТН '+(o.ttn||''):cname(o.color));
-  el.hidden=false;
+  el.hidden=false;deliveryCopy();
   el.innerHTML='<button class="parcel" type="button"><span>'+(localPreview?'DEMO · ':'')+(date?phase==='received'?tr('Получено','Delivered'):tr('Ожидается','Expected'):'BBC BRAND')+'</span><strong>'+esc(date?date.replace(/ 00:00:00$/,'').slice(0,16):o.id)+'</strong><b>'+esc(label)+'</b><i><em><svg viewBox="0 0 24 24"><path d="M2 6h12v11H8m-4 0H2V6m12 3h4l4 5v3h-2m-4 0h-2"/><circle cx="6" cy="17" r="2"/><circle cx="18" cy="17" r="2"/></svg></em></i><footer><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg><div><div>'+esc(place)+'</div><small>'+esc(d?(ago?ago+tr(' мин назад',' min ago'):tr('Только что','Just now')):tr('Мои заказы','My orders'))+'</small></div></footer></button>'+pinButton(o.id);
   el.querySelector('.parcel').onclick=()=>{$('#trackBtn').click();document.querySelectorAll('.ocard').forEach(n=>{if(n.dataset.id===pinned)n.scrollIntoView({block:'nearest'})})};
   const bar=el.querySelector('em');bar.getBoundingClientRect();bar.style.width=progress+'%';
@@ -3317,10 +3363,220 @@ function pollOrders(){
 setInterval(pollOrders,20000);
 document.addEventListener('visibilitychange',pollOrders);
 
+// Profile data stays in memory. Only guest order keys are retained in browser storage.
+const memberView=$('#memberView'), memberContent=$('#memberContent');
+let member=null,memberMode='login',memberRev=0,memberBusy=false,accountEpoch=0;
+const isMemberView=()=>!memberView.hidden;
+function memberNotice(message='',error=false){
+  const el=$('#memberNotice');
+  el.textContent=message;el.dataset.error=error;el.hidden=!message;
+}
+function accountError(code){
+  const errors={
+    nick:tr('Укажи ник до 32 символов.','Use a nickname up to 32 characters.'),
+    input:tr('Проверь адрес почты и пароль.','Check your email and password.'),
+    login:tr('Неверная почта или пароль.','Incorrect email or password.'),
+    taken:tr('Этот адрес уже используется. Попробуй войти.','This address is already in use. Try signing in.'),
+    session:tr('Войди снова, чтобы продолжить.','Sign in again to continue.'),
+    limit:tr('Слишком много попыток. Попробуй позже.','Too many attempts. Try again later.'),
+    avatar:tr('Выбери фото в формате JPG, PNG или WebP до 8 МБ.','Choose a JPG, PNG or WebP up to 8 MB.'),
+    short:tr('Придумай пароль от 12 символов.','Use at least 12 characters.'),
+    offline:tr('Вход работает на bbcbrand.pages.dev.','Sign in at bbcbrand.pages.dev.')
+  };
+  return errors[code]||tr('Не удалось обновить профиль. Попробуй ещё раз.','Could not update the profile. Please retry.');
+}
+async function profileRequest(data){
+  if(localPreview)throw Error('offline');
+  const options={cache:'no-store',credentials:'same-origin',signal:AbortSignal.timeout(18000)};
+  if(data)Object.assign(options,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...data,uid:member?.id})});
+  const res=await fetch(API+'/profile',options);
+  const body=await res.json();
+  if(!res.ok)throw Error(body.error||'service');
+  if(!Object.hasOwn(body,'member'))throw Error('service');
+  return body.member;
+}
+function swapMember(next){
+  const switched=member?.id!==next?.id;
+  if(switched){
+    accountEpoch++;trackCache={};lastOrder=null;formData=null;
+    $('#tList').replaceChildren();$('#deliveryHome').replaceChildren();
+    if($('#tModal').classList.contains('open'))closeModal($('#tModal'));
+    if(modalView()==='done')closeModal($('#pModal'));
+    if(!modalView())$('#pBody').replaceChildren();
+  }
+  member=next;
+  SEEN_KEY=localPreview?'sample-seen':member?'bbc_seen_'+member.id:'bbc_orders_seen';
+  pinned=member?member.pin:readLocal(widgetKey);
+  updateTrackBtn();showWidget();
+  if(switched&&state)refreshTrack(false);
+}
+async function readAccount(){
+  if(localPreview||memberBusy)return;
+  const stamp=++memberRev;
+  try{
+    const fresh=await profileRequest();
+    if(stamp!==memberRev)return;
+    const changed=member?.id!==fresh?.id;
+    swapMember(fresh);
+    if(isMemberView()&&(changed||member&&memberMode!=='edit'))renderAccount();
+  }catch(e){if(isMemberView()&&stamp===memberRev)memberNotice(accountError(e.message),true)}
+}
+async function passwordKey(password,email){
+  // Domain separation keeps the verifier specific to this site and normalized login.
+  const bytes=new TextEncoder();
+  const key=await crypto.subtle.importKey('raw',bytes.encode(password),'PBKDF2',false,['deriveBits']);
+  const raw=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',iterations:600000,salt:bytes.encode('bbcbrand-v1:'+email)},key,256);
+  return Array.from(new Uint8Array(raw),b=>b.toString(16).padStart(2,'0')).join('');
+}
+async function avatarJPEG(file){
+  if(!file||!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>8*1024*1024)throw Error('avatar');
+  const url=URL.createObjectURL(file);
+  try{
+    const img=new Image();img.src=url;await img.decode();
+    const side=Math.min(img.naturalWidth,img.naturalHeight);
+    const canvas=document.createElement('canvas');canvas.width=canvas.height=192;
+    const c=canvas.getContext('2d');c.fillStyle='#0b0c0f';c.fillRect(0,0,192,192);
+    c.drawImage(img,(img.naturalWidth-side)/2,(img.naturalHeight-side)/2,side,side,0,0,192,192);
+    return canvas.toDataURL('image/jpeg',.83);
+  }catch{throw Error('avatar')}finally{URL.revokeObjectURL(url)}
+}
+function memberPhoto(value,nick){
+  return value?'<img src="'+esc(value)+'" alt="">':esc(Array.from(nick.trim())[0]?.toUpperCase()||'B');
+}
+function memberField(name,label,type,autocomplete,placeholder,value=''){
+  const size=name==='password'?' minlength="12" maxlength="256"':name==='nick'?' maxlength="32"':' maxlength="254"';
+  return '<div class="field"><label for="member-'+name+'">'+label+'</label><input type="'+type+'" id="member-'+name+'" name="'+name+'" autocomplete="'+autocomplete+'" autocapitalize="none" spellcheck="false" placeholder="'+esc(placeholder)+'" value="'+esc(value)+'"'+size+' required></div>';
+}
+function memberBtn(text){return '<button class="btn btn-silver" type="submit">'+text+'</button>'}
+function deliveryCopy(){
+  const count=getOrders().length;
+  $('#myParcels span').textContent=T('trk_btn');
+  $('#parcelHint').hidden=!$('#deliveryHome').hidden;
+  $('#parcelHint').textContent=count?tr('Открой заказ, чтобы закрепить здесь виджет доставки.','Open an order to pin a delivery widget here.'):tr('Здесь появится доставка после первого заказа.','Delivery details will appear here after your first order.');
+}
+function renderAccount(){
+  $('#memberHeading').textContent=tr('Профиль','Profile');
+  const signOut=$('#signOut');
+  signOut.hidden=!member;signOut.textContent=tr('Выйти из профиля','Sign out');
+  const reg=memberMode==='register',edit=memberMode==='edit'&&member;
+  const login=tr('Войти','Sign in'), signup=tr('Регистрация','Register');
+  const nick=memberField('nick',tr('Ник','Nickname'),'text','nickname',tr('Твой ник','Your nickname'),member?.nick);
+  let panel='';
+  if(!member){
+    panel='<div class="memberMode"><button type="button" data-mode="login" aria-pressed="'+!reg+'">'+login+'</button><button type="button" data-mode="register" aria-pressed="'+reg+'">'+signup+'</button></div>'+
+      '<form method="post" action="/api/profile" id="authMember">'+(reg?nick.replace(' required','').replace(tr('Твой ник','Your nickname'),tr('Необязательно','Optional')):'')+
+      memberField('email',tr('Почта','Email'),'email','username','you@example.com')+
+      memberField('password',reg?tr('Придумай пароль','Create a password'):tr('Пароль','Password'),'password',reg?'new-password':'current-password',reg?tr('От 12 символов','12 characters or more'):tr('Твой пароль','Your password'))+
+      memberBtn(reg?tr('Создать профиль','Create profile'):login)+'</form>';
+  }else{
+    const photo='<div class="memberPic">'+memberPhoto(member.avatar,member.nick)+'</div>';
+    const editName=tr('Редактировать','Edit profile');
+    if(edit){
+      panel='<form id="editMember" method="post" action="/api/profile"><div class="memberIdentity">'+photo+'<div class="avatarActions">'+
+      '<button type="button" id="choosePic" class="memberLink">'+tr('Выбрать фото','Choose photo')+'</button><button type="button" id="removePic" class="memberLink">'+tr('Убрать фото','Remove photo')+'</button><input id="picFile" type="file" hidden accept="image/jpeg,image/png,image/webp"></div></div>'+
+      nick+memberBtn(tr('Сохранить','Save'))+'<button type="button" class="memberLink" data-mode="view">'+tr('Отмена','Cancel')+'</button></form>';
+    }else{
+      const count=member.purchases;
+      const title=tr('Куплено товаров','Items purchased')+' · '+count;
+      const badge=count?'<span class="memberStar" title="'+title+'" aria-label="'+title+'">★ '+count+'</span>':'';
+      panel='<div class="memberIdentity">'+photo+'<div class="memberBio"><div class="memberLine"><h2>'+esc(member.nick)+'</h2>'+badge+'</div><span class="memberEmail">'+esc(member.email)+'</span><button type="button" class="memberLink" data-mode="edit">'+editName+'</button></div></div>';
+      const guest=guestOrders();
+      if(guest.length)panel+='<div class="memberTools"><button class="memberLink" type="button" id="linkOrders">'+tr('Привязать мои заказы с этого устройства','Link my orders from this device')+' · '+guest.length+'</button><p class="memberHint">'+esc(guest.map(o=>o.id).join(' · '))+'</p></div>';
+    }
+  }
+  memberContent.innerHTML='<div class="memberPanel">'+panel+'</div>';
+  enhanceFields(memberContent);
+  memberContent.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{
+    memberMode=b.dataset.mode;memberNotice();renderAccount()
+  });
+  if(!member){
+    if(localPreview){
+      memberContent.innerHTML='<a href="https://bbcbrand.pages.dev/#profile" class="btn btn-silver">'+tr('Войти на сайте','Sign in on the website')+'</a>';
+      showWidget();return;
+    }
+    $('#authMember').onsubmit=async e=>{
+      e.preventDefault();
+      const f=e.currentTarget.elements;
+      const email=f.email.value.trim().toLowerCase(),password=f.password.value;
+      const name=f.nick?.value.trim()||'Onyx';
+      if(password.length<12)return memberNotice(accountError('short'),true);
+      await memberAction(async()=>({action:reg?'register':'login',email,nick:name,secret:await passwordKey(password,email)}));
+    };
+  }else if(edit){
+    let candidate=member.avatar;
+    const file=$('#picFile'),form=$('#editMember'),pic=$('.memberPic',form);
+    $('#choosePic').onclick=()=>file.click();
+    $('#removePic').onclick=()=>{candidate='';file.value='';pic.innerHTML=memberPhoto('',member.nick)};
+    file.onchange=async()=>{
+      if(!file.files.length)return;
+      const save=$('button[type=submit]',form);save.disabled=true;
+      try{candidate=await avatarJPEG(file.files[0]);pic.innerHTML=memberPhoto(candidate,member.nick);memberNotice()}
+      catch(e){memberNotice(accountError(e.message),true)}
+      finally{save.disabled=false}
+    };
+    form.onsubmit=e=>{
+      e.preventDefault();
+      memberAction(()=>({action:'save',nick:form.elements.nick.value.trim(),avatar:candidate}),tr('Профиль обновлён','Profile updated'));
+    };
+  }else if($('#linkOrders'))$('#linkOrders').onclick=()=>memberAction(()=>({action:'claim',orders:guestOrders()}));
+  showWidget();
+  if(isMemberView()&&member&&getOrders().length&&!trackCache[getOrders()[0].id])refreshTrack(false);
+}
+async function memberAction(makeBody,message=''){
+  if(memberBusy)return;
+  memberBusy=true;memberRev++;
+  const form=$('.memberPanel',memberContent);
+  form?.classList.add('busy');form?.setAttribute('aria-busy','true');
+  memberNotice(tr('Секунду…','One moment…'));
+  try{
+    const data=await makeBody();
+    const fresh=await profileRequest(data);
+    if(data.action==='claim'){
+      const linked=new Set(fresh.orders.map(o=>o.id));
+      const remaining=guestOrders().filter(o=>!linked.has(o.id));
+      store(ORD_KEY,JSON.stringify(remaining));
+      message=remaining.length?tr('Часть заказов недоступна для привязки.','Some orders could not be linked.'):tr('Заказы добавлены в профиль.','Orders linked.');
+      if(linked.has(readLocal(widgetKey)))store(widgetKey,'');
+    }
+    swapMember(fresh);
+    memberMode=member?'view':'login';renderAccount();memberNotice(message);
+    if(data.action==='logout')$('#memberHeading').focus();
+    if(data.action==='claim')refreshTrack(false);
+  }catch(err){
+    if(err.message==='session'){swapMember(null);memberMode='login';renderAccount()}
+    memberNotice(accountError(err.message),true);
+  }finally{memberBusy=false;form?.classList.remove('busy');form?.removeAttribute('aria-busy')}
+}
+function openAccount(){
+  memberView.hidden=false;
+  if(location.hash!=='#profile')history.replaceState(null,'',location.pathname+location.search+'#profile');
+  document.body.classList.add('memberOpen');
+  memberMode=member?'view':'login';
+  memberNotice();renderAccount();syncDock();
+  window.scrollTo({top:0,behavior:'instant'});$('#memberHeading').focus({preventScroll:true});
+  readAccount();
+}
+function leaveAccount(){
+  memberView.hidden=true;
+  document.body.classList.remove('memberOpen');
+  memberContent.replaceChildren();
+}
+$('#myParcels').onclick=()=>$('#trackBtn').click();
+$('#signOut').onclick=()=>memberAction(()=>({action:'logout'}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!memberBusy)readAccount()});
+window.addEventListener('pageshow',e=>{if(e.persisted)readAccount()});
+
 /* boot */
 $('#yr').textContent = new Date().getFullYear();
-applyLang(); applyTheme();
-load().then(function(){ setupOrders(); shopReady(); renderGrid(); tick(); if(demo) toast(T('demo_toast')); updateTrackBtn(); refreshTrack(false); });
+applyLang();
+const accountReady=readAccount();
+load().then(function(){
+  setupOrders();renderGrid();tick();
+  if(demo)toast(T('demo_toast'));
+  updateTrackBtn();refreshTrack(false);
+  if(location.hash==='#orders')accountReady.then(shopReady);else shopReady();
+  if(location.hash==='#profile')accountReady.then(()=>{if(location.hash==='#profile')openAccount()});
+});
 var tt;
 function toast(t){ var el = $('#toast'); el.textContent = t; el.classList.add('show'); clearTimeout(tt); tt = setTimeout(function(){ el.classList.remove('show'); }, 4200); }
 })();

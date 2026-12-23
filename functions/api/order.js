@@ -48,6 +48,16 @@ export async function onRequestPost({ request, env }) {
   if (digits.length < (o.delivery === "eu" ? 8 : 10) || digits.length > 15) return json({ error: "Проверь номер телефона" }, 400);
 
   try {
+    // Only attach an order to the account signed in on this origin at checkout.
+    if(d.member){
+      const cookie=request.headers.get('Cookie')?.match(/(?:^|;\s*)__Host-bbc_member=([a-zA-Z0-9]{48})(?:;|$)/)?.[1];
+      if(!cookie||request.headers.get('Origin')!==new URL(request.url).origin)return json({error:'Войди в профиль ещё раз'},401);
+      const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(cookie));
+      const hash=Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('');
+      const session=await env.DB.prepare('SELECT uid FROM member_sessions WHERE hash=? AND expires>?').bind(hash,Date.now()).first();
+      if(!session||session.uid!==d.member)return json({error:'Войди в профиль ещё раз'},401);
+      o.member=session.uid;
+    }
     const st = await load(env);
     const p = st.products[o.color];
     const pe = eff(p);

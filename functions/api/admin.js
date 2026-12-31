@@ -71,6 +71,9 @@ async function tagAction(env, b) {
   const TIERS = ["standard", "mentor", "elite"];
   const cleanTier = (v) => (TIERS.includes(String(v || "").toLowerCase()) ? String(v).toLowerCase() : "");
   const cleanNote = (v) => String(v ?? "").replace(/[\u0000-\u001f<>]/g, "").trim().slice(0, 60);
+  // счётчик всегда считается по сохранённым меткам: удалили последнюю — номер освобождается
+  const lastN = () => Object.values(tags.items).reduce((m, v) => (v.n <= tags.total && v.n > m ? v.n : m), 0);
+  const nextN = () => { let n = lastN() + 1; while (taken(n)) n += 1; return n; };
   if (b.action === "tag_new") {
     if (!COLORS[b.color]) return json({ error: "bad color" }, 400);
     let n;
@@ -79,9 +82,7 @@ async function tagAction(env, b) {
       if (!n) return json({ error: "номер должен быть от 1 до 9999999" }, 400);
       if (taken(n)) return json({ error: `номер ${n} уже занят` }, 409);
     } else {
-      n = tags.seq + 1;
-      while (taken(n)) n += 1;
-      tags.seq = n;
+      n = nextN();
     }
     const c = newCode(tags.items);
     tags.items[c] = { n, color: b.color, note: cleanNote(b.note), tier: cleanTier(b.tier), created: now(), first_scan: null, last_scan: null, scans: 0 };
@@ -108,7 +109,8 @@ async function tagAction(env, b) {
   } else if (b.action !== "tags") {
     return json({ error: "unknown action" }, 400);
   }
+  tags.seq = lastN();
   if (!["tags", "tag_get"].includes(b.action)) await saveTags(env, tags);
   const list = Object.entries(tags.items).map(([code, v]) => ({ code, ...v })).sort((a, z) => z.n - a.n);
-  return json({ ok: true, now: now(), tag, tags: { seq: tags.seq, total: tags.total, count: list.length, items: list } });
+  return json({ ok: true, now: now(), tag, tags: { seq: tags.seq, next: nextN(), total: tags.total, count: list.length, items: list } });
 }
